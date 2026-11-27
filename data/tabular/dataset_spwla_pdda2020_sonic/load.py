@@ -1,0 +1,101 @@
+"""Self-contained loader for dataset_spwla_pdda2020_sonic (built by miner m4_env_agri_bio).
+
+load() -> (X, Y) from local parquets; download_and_build() re-downloads and rebuilds.
+Uses only stdlib + numpy/pandas/pyarrow.
+"""
+import hashlib
+import io
+import json
+import sys
+import urllib.request
+import zipfile
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+SLUG = "spwla_pdda2020_sonic"
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+DL = ROOT / "downloads" / SLUG
+
+
+def _fetch(url, path):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (dataset-builder)"})
+    with urllib.request.urlopen(req, timeout=600) as r, open(path, "wb") as f:
+        while True:
+            b = r.read(1 << 20)
+            if not b:
+                break
+            f.write(b)
+
+
+def _sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def _zip_read(zpath, member):
+    """Read one member of a zip into memory (no extraction to disk)."""
+    with zipfile.ZipFile(zpath) as z:
+        return z.read(member)
+
+URLS = [("https://raw.githubusercontent.com/pddasig/Machine-Learning-Competition-2020/master/Data3_1_2020.zip", "Data3_1_2020.zip"), ("https://raw.githubusercontent.com/pddasig/Machine-Learning-Competition-2020/master/real_test_result.csv", "real_test_result.csv")]
+TARGET_COLS = ["DTC", "DTS"]
+DROP_COLS = ["well (train=Well #1 / test=Well #2 indicator, not stored)"]
+FEATS = ["CAL", "CNC", "GR", "HRD", "HRM", "PE", "ZDEN"]
+def build(paths):
+    tr = pd.read_csv(io.BytesIO(_zip_read(paths["Data3_1_2020.zip"], "train.csv")))
+    te = pd.read_csv(io.BytesIO(_zip_read(paths["Data3_1_2020.zip"], "test.csv")))
+    lab = pd.read_csv(paths["real_test_result.csv"])
+    lab.columns = [c.strip() for c in lab.columns]
+    te = pd.concat([te.reset_index(drop=True), lab[TARGET_COLS].reset_index(drop=True)], axis=1)
+    df = pd.concat([tr, te], ignore_index=True).replace(-999, np.nan)
+    return df[FEATS], df[TARGET_COLS]
+
+
+def download_and_build():
+    DL.mkdir(parents=True, exist_ok=True)
+    paths, shas = {}, {}
+    for url, fn in URLS:
+        p = DL / fn
+        if not p.exists():
+            _fetch(url, p)
+        paths[fn] = p
+        shas[url] = _sha256(p)
+    X, Yr = build(paths)
+    Yr = Yr[TARGET_COLS].apply(pd.to_numeric, errors="coerce").astype(float)
+    keep = Yr.notna().any(axis=1).to_numpy()
+    X, Yr = X.loc[keep], Yr.loc[keep]
+    n_obs = len(X)
+    capped = n_obs > 100000
+    if capped:
+        idx = np.sort(np.random.default_rng(0).choice(n_obs, 100000, replace=False))
+        X, Yr = X.iloc[idx], Yr.iloc[idx]
+    X = X.reset_index(drop=True)
+    Y = Yr.reset_index(drop=True)
+    Y.columns = [f"target_{i}" for i in range(Y.shape[1])]
+    X.columns = [str(c) for c in X.columns]
+    X.to_parquet(HERE / "X.parquet", index=False)
+    Y.to_parquet(HERE / "Y.parquet", index=False)
+    info = {"n_observations": n_obs, "size_capped": capped, "sha256": shas,
+            "feature_cols": list(X.columns), "target_cols": TARGET_COLS, "drop_cols": DROP_COLS}
+    return X, Y, info
+
+
+def load():
+    return pd.read_parquet(HERE / "X.parquet"), pd.read_parquet(HERE / "Y.parquet")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "build":
+        X, Y, info = download_and_build()
+        print("BUILDINFO " + json.dumps(info))
+    else:
+        if not (HERE / "X.parquet").exists():
+            download_and_build()
+        X, Y = load()
+    print("X", X.shape, "Y", Y.shape)

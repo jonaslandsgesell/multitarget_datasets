@@ -1,0 +1,117 @@
+{
+  "dataset_id": "dataset_tropical_tree_agb_bgb_vietnam",
+  "source_id": "mendeley:bwczrk67xh",
+  "name": "Tropical tree biomass, Central Highlands Vietnam: aboveground and belowground biomass",
+  "task_family": "tabular",
+  "n_observations": 175,
+  "n_rows": 175,
+  "d_x": 12,
+  "d_y": 2,
+  "target_cols": [
+    "AGB",
+    "BGB"
+  ],
+  "feature_cols": [
+    "DBH",
+    "CA",
+    "H",
+    "WD",
+    "BA",
+    "Altitude",
+    "P",
+    "Forest type",
+    "Soil type",
+    "T",
+    "Slope",
+    "N"
+  ],
+  "drop_cols": [
+    "ID",
+    "TB",
+    "Forest type code",
+    "Soil type code"
+  ],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://data.mendeley.com/public-files/datasets/bwczrk67xh/files/74e7b032-81c7-4aeb-991b-8fecf1bb518b/file_downloaded"
+    ],
+    "sha256": [
+      "ae676ba6885bc9ef8c14c5a1ad67ed4f5d7a515b56fd720b9c52cde7e7831c81"
+    ],
+    "archive_member": null,
+    "file_format": "csv (UTF-8 with BOM)",
+    "parse_steps": [
+      "pd.read_csv(encoding='utf-8-sig')",
+      "targets = AGB, BGB",
+      "drop ID, TB (= AGB + BGB, total biomass), and the numeric codes duplicating 'Forest type'/'Soil type'",
+      "X = DBH, CA, H, WD, BA, Altitude, P, Forest type, Soil type, T, Slope, N",
+      "Drop rows where all targets are NaN; cast targets to float; rename to target_0..target_{d-1} in target_cols order."
+    ]
+  },
+  "license": "CC BY 4.0",
+  "source_papers": [
+    {
+      "title": "Multi-output deep learning models enhance the reliability of simultaneous above- and belowground biomass predictions in tropical forests (dataset)",
+      "authors": "Mendeley Data bwczrk67xh contributors",
+      "year": 2023,
+      "arxiv_id": null,
+      "doi": "10.17632/bwczrk67xh.1",
+      "url": "https://data.mendeley.com/datasets/bwczrk67xh/1"
+    }
+  ],
+  "target_provenance": {
+    "quote": "The dataset was developed based on a destructive sample of 175 trees ... and was used to develop and cross-validate multi-output Deep Learning (DL) models as an alternative to the conventional Weighted Nonlinear Seemingly Unrelated Regression (WNSUR) method for simultaneous predictions of aboveground (AGB), belowground (BGB) and total tree biomass (TB)",
+    "location": "https://data.mendeley.com/datasets/bwczrk67xh/1 (description)"
+  },
+  "notes": "n=175 destructively sampled trees from 27 plots. TB is exactly AGB + BGB and is dropped to avoid a rank-deficient target; AGB and BGB are kept.",
+  "miner": "m9_data_descriptors",
+  "found_via": {
+    "route": "Mendeley Data public search API (research-data/search?query=...) + public-api/datasets/<id>",
+    "paper": null,
+    "query": "multi-output regression dataset"
+  },
+  "provenance_tier": "A",
+  "verification": {
+    "timestamp": "2026-11-26T23:04:06+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 2,
+      "max_abs_target_corr": 0.92066,
+      "y_fingerprint": "86055c264e6c54de",
+      "n_rows": 175,
+      "d_x": 12,
+      "d_y": 2,
+      "per_target": {
+        "target_0": {
+          "nunique": 161,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 108,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64"
+      },
+      "shape_fingerprint": "175x12+2",
+      "content_hash_X": "9c510b3052ceab55",
+      "content_hash_Y": "28ff95c666df8c8f"
+    }
+  },
+  "audit_status": "ok_A",
+  "audit_note": "Mendeley bwczrk67xh: data used to develop multi-output DL models for simultaneous prediction of AGB, BGB and TB; TB dropped as AGB+BGB.",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "CC BY 4.0",
+    "url": "https://data.mendeley.com/datasets/bwczrk67xh/1",
+    "retrieved": "2026-11-27"
+  }
+}

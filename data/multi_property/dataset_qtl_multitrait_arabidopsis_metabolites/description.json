@@ -1,0 +1,365 @@
+{
+  "dataset_id": "dataset_qtl_multitrait_arabidopsis_metabolites",
+  "source_id": "cran:qtl/data/multitrait.RData",
+  "name": "Arabidopsis Ler x Cvi RILs: 24 metabolite (glucosinolate/flavonoid) phenotypes vs 117 markers",
+  "task_family": "multi_property",
+  "n_observations": 158,
+  "n_rows": 158,
+  "d_x": 117,
+  "d_y": 24,
+  "target_cols": [
+    "X3.Hydroxypropyl",
+    "X4.Hydroxybutyl",
+    "X4.Methylsulfinylbutyl",
+    "X3.Butenyl",
+    "X3.Methylthiopropyl",
+    "X3.Methylsulfinylpropyl",
+    "X7.Methylsulfinylheptyl",
+    "X4.Methylthiobutyl",
+    "X5.Methylsulfinylpentyl",
+    "X5.Methylthiopentyl",
+    "X2.Propenyl",
+    "X3.Benzoyloxypropyl",
+    "X6.Methylthiohexyl",
+    "X6.Methylsulfinylhexyl",
+    "X4.Benzoyloxybutyl",
+    "X7.Methylthioheptyl",
+    "X5.Benzoyloxypentyl",
+    "X6.Benzoyloxyhexyl",
+    "Quercetin.deoxyhexosyl.dihexoside",
+    "Kaempferol.dideoxyhexosyl.dihexoside",
+    "Quercetin.deoxyhexosyl.hexoside",
+    "Isohamnetin.deoxyhesoxyl.dihexoside",
+    "Isohamnetin.deoxyhesoxyl.hexoside",
+    "Kaempferol.dideoxyhexosyl.hexoside"
+  ],
+  "feature_cols": [
+    "chr1_PVV4",
+    "chr1_AXR-1",
+    "chr1_HH.335C-Col",
+    "chr1_DF.162L/164C-Col",
+    "chr1_EC.480C",
+    "chr1_EC.66C",
+    "chr1_GD.86L",
+    "chr1_g2395",
+    "chr1_CC.98L-Col/101C",
+    "chr1_AD.121C",
+    "chr1_AD.106L-Col",
+    "chr1_GB.112L",
+    "chr1_GD.97L",
+    "chr1_EG.113L/115C",
+    "chr1_CD.89C",
+    "chr1_BF.206L-Col",
+    "chr1_CH.200C",
+    "chr1_DF.260L-Col",
+    "chr1_EC.88C",
+    "chr1_GD.160C",
+    "chr1_CH.215L",
+    "chr1_BF.116C",
+    "chr1_GH.157L-Col",
+    "chr1_CC.318C",
+    "chr1_CD.173L/175C-Col",
+    "chr1_FD.90L-Col",
+    "chr1_GH.127L-Col",
+    "chr1_HH.360L-Col",
+    "chr2_AD.156C",
+    "chr2_BF.325L",
+    "chr2_GH.580L",
+    "chr2_GD.145C",
+    "chr2_FD.81L",
+    "chr2_CH.284C",
+    "chr2_FD.222L-Col",
+    "chr2_CH.65C",
+    "chr2_BF.221L",
+    "chr2_FD.85C",
+    "chr2_FD.150C",
+    "chr2_Erecta",
+    "chr2_GD.298C",
+    "chr2_BH.120L-Col",
+    "chr2_DF.140C",
+    "chr2_T6A23",
+    "chr2_EC.235L-Col/247C",
+    "chr2_F4I1",
+    "chr2_MSAT2.22",
+    "chr3_DF.77C",
+    "chr3_GB.120C-Col",
+    "chr3_EG.75L",
+    "chr3_FD.111L-Col/136C",
+    "chr3_BF.270L-Col/271C",
+    "chr3_BH.88C",
+    "chr3_GH.390L",
+    "chr3_EC.83C/84L",
+    "chr3_GD.318C/320L",
+    "chr3_AD.92L",
+    "chr3_HH.410C",
+    "chr3_GB.210L",
+    "chr3_BF.134C-Col",
+    "chr3_BH.225C-Col",
+    "chr3_GB.80C-Col",
+    "chr3_HH.440L",
+    "chr3_HH.117C",
+    "chr3_GD.296C-Col",
+    "chr3_FD.98C",
+    "chr3_AD.182C",
+    "chr3_DF.65L-Col",
+    "chr3_HH.171C-Col/173L",
+    "chr3_AD.112L-Col",
+    "chr3_BH.109L-Col",
+    "chr3_HH.90L-Col",
+    "chr4_ANL2",
+    "chr4_GH.250C",
+    "chr4_GA1",
+    "chr4_C6L9",
+    "chr4_T7M24",
+    "chr4_BF.151L",
+    "chr4_EC.306L",
+    "chr4_BH.92L-Col",
+    "chr4_FD.154L",
+    "chr4_CD.84C-Col/85L",
+    "chr4_g4539",
+    "chr4_CD.329C-Col",
+    "chr4_FD.167L-Col",
+    "chr4_CH.70L/71C-Col",
+    "chr4_HH.159C-Col",
+    "chr4_VPMH47",
+    "chr4_GB.750C",
+    "chr4_BH.342C/347L-Col",
+    "chr5_FD.207L",
+    "chr5_CH.690C",
+    "chr5_BH.144L",
+    "chr5_EC.198L-Col",
+    "chr5_BH.325L",
+    "chr5_BH.107L-Col",
+    "chr5_nga151",
+    "chr5_DF.231C",
+    "chr5_DF.184L-Col",
+    "chr5_GH.117C",
+    "chr5_GH.121L-Col",
+    "chr5_AD.129L-Col",
+    "chr5_HH.480C",
+    "chr5_BH.96L-Col",
+    "chr5_CH.60C",
+    "chr5_CD.179L",
+    "chr5_CD.116L",
+    "chr5_DFR",
+    "chr5_AD.75C-Col",
+    "chr5_GB.223C",
+    "chr5_HH.445L-Col",
+    "chr5_CC.262C",
+    "chr5_GB.102L-Col/105C",
+    "chr5_HH.143C",
+    "chr5_BF.168L-Col",
+    "chr5_DF.119L",
+    "chr5_HH.122C/120L"
+  ],
+  "drop_cols": [],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://github.com/cran/qtl/raw/ae82343c7b28f3aa97a5afec6f07ba6ba917d16f/data/multitrait.RData"
+    ],
+    "sha256": [
+      "87be56a77a5a146bbf6afb2648747a0b53e2fdde6d30e7ac2cde30d054aa93ae"
+    ],
+    "archive_member": null,
+    "file_format": "R .rda (XDR serialization, compressed)",
+    "parse_steps": [
+      "parse with pure-python read_rda(); object 'multitrait' (R/qtl cross object: list with geno and pheno)",
+      "targets = pheno (162 x 24 metabolite abundance phenotypes, original names)",
+      "features = geno[chr]['data'] for chr 1..5 concatenated column-wise (117 marker genotype codes, NaN = missing), columns renamed 'chr<k>_<marker>'",
+      "rows where all 24 phenotypes are NaN are dropped",
+      "Drop rows where all targets are NaN; cast targets to float; rename to target_0..target_{d-1} in target_cols order."
+    ]
+  },
+  "license": "GPL-3 (CRAN package qtl)",
+  "source_papers": [
+    {
+      "title": "The genetics of plant metabolism",
+      "authors": "J.J. Keurentjes, J. Fu, C.H. de Vos, A. Lommen, R.D. Hall, R.J. Bino, L.H. van der Plas, R.C. Jansen, D. Vreugdenhil, M. Koornneef",
+      "year": 2006,
+      "arxiv_id": null,
+      "doi": "10.1038/ng1815",
+      "url": null
+    },
+    {
+      "title": "R/qtl: QTL mapping in experimental crosses",
+      "authors": "K.W. Broman, H. Wu, S. Sen, G.A. Churchill",
+      "year": 2003,
+      "arxiv_id": null,
+      "doi": "10.1093/bioinformatics/btg112",
+      "url": null
+    },
+    {
+      "title": "R/qtl: high-throughput multiple QTL mapping",
+      "authors": "D. Arends, P. Prins, R.C. Jansen, K.W. Broman",
+      "year": 2010,
+      "arxiv_id": null,
+      "doi": "10.1093/bioinformatics/btq565",
+      "url": null
+    }
+  ],
+  "target_provenance": {
+    "quote": "Example Cross object from R/QTL with multiple traits. Arabidopsis recombinant inbred lines by selfing. There are 162 lines, 24 phenotypes, and 117 markers on 5 chromosomes. [example:] result <- mqmscanall(multitrait, logtransform=TRUE) # Analyse all 24 traits",
+    "location": "https://github.com/cran/qtl/blob/master/man/multitrait.Rd (title, details, examples)"
+  },
+  "notes": "Marker genotypes are few-valued codes (features). 4 lines have no phenotype values and are dropped. Metabolite abundances are skewed (authors log-transform); stored untransformed.",
+  "miner": "m10_multivariate_stats",
+  "found_via": {
+    "route": "multi-trait (multivariate response) QTL / genomic regression literature -> R/qtl MQM multiple-phenotype example data",
+    "paper": "Arends et al. (2010) R/qtl: high-throughput multiple QTL mapping, Bioinformatics 26:2990, doi:10.1093/bioinformatics/btq565",
+    "query": "multiple trait QTL mapping multivariate phenotypes"
+  },
+  "provenance_tier": "A",
+  "verification": {
+    "timestamp": "2026-11-26T23:08:07+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 24,
+      "max_abs_target_corr": 0.92216,
+      "y_fingerprint": "1b96ec074a29d51b",
+      "n_rows": 158,
+      "d_x": 117,
+      "d_y": 24,
+      "per_target": {
+        "target_0": {
+          "nunique": 153,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 80,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 144,
+          "finite_share": 1.0
+        },
+        "target_3": {
+          "nunique": 90,
+          "finite_share": 1.0
+        },
+        "target_4": {
+          "nunique": 69,
+          "finite_share": 1.0
+        },
+        "target_5": {
+          "nunique": 108,
+          "finite_share": 1.0
+        },
+        "target_6": {
+          "nunique": 158,
+          "finite_share": 1.0
+        },
+        "target_7": {
+          "nunique": 114,
+          "finite_share": 1.0
+        },
+        "target_8": {
+          "nunique": 96,
+          "finite_share": 1.0
+        },
+        "target_9": {
+          "nunique": 67,
+          "finite_share": 1.0
+        },
+        "target_10": {
+          "nunique": 25,
+          "finite_share": 1.0
+        },
+        "target_11": {
+          "nunique": 155,
+          "finite_share": 1.0
+        },
+        "target_12": {
+          "nunique": 48,
+          "finite_share": 1.0
+        },
+        "target_13": {
+          "nunique": 141,
+          "finite_share": 1.0
+        },
+        "target_14": {
+          "nunique": 111,
+          "finite_share": 1.0
+        },
+        "target_15": {
+          "nunique": 158,
+          "finite_share": 1.0
+        },
+        "target_16": {
+          "nunique": 97,
+          "finite_share": 1.0
+        },
+        "target_17": {
+          "nunique": 53,
+          "finite_share": 1.0
+        },
+        "target_18": {
+          "nunique": 102,
+          "finite_share": 1.0
+        },
+        "target_19": {
+          "nunique": 103,
+          "finite_share": 1.0
+        },
+        "target_20": {
+          "nunique": 150,
+          "finite_share": 1.0
+        },
+        "target_21": {
+          "nunique": 79,
+          "finite_share": 1.0
+        },
+        "target_22": {
+          "nunique": 118,
+          "finite_share": 1.0
+        },
+        "target_23": {
+          "nunique": 67,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64",
+        "target_3": "float64",
+        "target_4": "float64",
+        "target_5": "float64",
+        "target_6": "float64",
+        "target_7": "float64",
+        "target_8": "float64",
+        "target_9": "float64",
+        "target_10": "float64",
+        "target_11": "float64",
+        "target_12": "float64",
+        "target_13": "float64",
+        "target_14": "float64",
+        "target_15": "float64",
+        "target_16": "float64",
+        "target_17": "float64",
+        "target_18": "float64",
+        "target_19": "float64",
+        "target_20": "float64",
+        "target_21": "float64",
+        "target_22": "float64",
+        "target_23": "float64"
+      },
+      "shape_fingerprint": "158x117+24",
+      "content_hash_X": "fc075288b79f6a86",
+      "content_hash_Y": "615d2a819a326524"
+    }
+  },
+  "audit_status": "ok_A",
+  "audit_note": "qtl multitrait.Rd: cross with '24 phenotypes' analysed jointly (mqmscanall over all 24 traits); the target set is the complete phenotype table of the cross, not a subset.",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "GPL-3 (package licence)",
+    "url": "CRAN",
+    "retrieved": "2026-11-27"
+  }
+}

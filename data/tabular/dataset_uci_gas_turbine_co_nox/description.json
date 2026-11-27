@@ -1,0 +1,109 @@
+{
+  "dataset_id": "dataset_uci_gas_turbine_co_nox",
+  "source_id": "uci:551",
+  "name": "Gas Turbine CO and NOx Emission",
+  "task_family": "tabular",
+  "n_observations": 36733,
+  "n_rows": 36733,
+  "d_x": 10,
+  "d_y": 2,
+  "target_cols": [
+    "CO",
+    "NOX"
+  ],
+  "feature_cols": [
+    "year",
+    "AT",
+    "AP",
+    "AH",
+    "AFDP",
+    "GTEP",
+    "TIT",
+    "TAT",
+    "TEY",
+    "CDP"
+  ],
+  "drop_cols": [],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://archive.ics.uci.edu/static/public/551/gas+turbine+co+and+nox+emission+data+set.zip"
+    ],
+    "sha256": {
+      "gt.zip": "55fdb1acc25f05bd9c77aac285c424e9154ffb0dbf1bbadb56b69a1142231295"
+    },
+    "archive_member": "gt_2011.csv ... gt_2015.csv",
+    "file_format": "zip > 5 csv files (gt_2011..gt_2015.csv, header row)",
+    "parse_steps": [
+      "read each zip member gt_<year>.csv with pd.read_csv (default args)",
+      "insert column 'year' from file name (documented train/test protocol is by year)",
+      "concatenate 2011..2015 in order",
+      "targets = CO, NOX; features = year, AT, AP, AH, AFDP, GTEP, TIT, TAT, TEY, CDP"
+    ]
+  },
+  "license": "CC BY 4.0 (UCI)",
+  "source_papers": [
+    {
+      "title": "Predicting CO and NOx emissions from gas turbines: novel data and a benchmark PEMS",
+      "authors": "H. Kaya, P. Tufekci, E. Uzun",
+      "year": 2019,
+      "arxiv_id": null,
+      "doi": "10.3906/elk-1807-87",
+      "url": "https://archive.ics.uci.edu/dataset/551"
+    }
+  ],
+  "target_provenance": {
+    "quote": "The dataset contains 36733 instances of 11 sensor measures aggregated over one hour ... from a gas turbine ... for the purpose of studying flue gas emissions, namely CO and NOx (NO + NO2).",
+    "location": "https://archive.ics.uci.edu/dataset/551 (Dataset information); Kaya et al. 2019 predict CO and NOx from the other measurements"
+  },
+  "notes": "Hourly real plant data. TEY (turbine energy yield) is kept as a feature, as in the PEMS paper (UCI notes it may alternatively be used as a single target, but the dataset's stated purpose is CO and NOx). Rows chronological; 'year' added from file names.",
+  "miner": "m3_engineering_sim",
+  "verification": {
+    "timestamp": "2026-11-26T22:33:16+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 2,
+      "max_abs_target_corr": 0.34061,
+      "y_fingerprint": "ad038d357633e4e2",
+      "n_rows": 36733,
+      "d_x": 10,
+      "d_y": 2,
+      "per_target": {
+        "target_0": {
+          "nunique": 26185,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 23637,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64"
+      },
+      "shape_fingerprint": "36733x10+2",
+      "content_hash_X": "c03f9fc2ac75d7f1",
+      "content_hash_Y": "0678e839889b0e89"
+    }
+  },
+  "provenance_tier": "A",
+  "audit_status": "ok_A",
+  "audit_note": "UCI 551: data collected 'for the purpose of studying flue gas emissions, namely CO and NOx'; Kaya et al. 2019 (creators) predict CO and NOx.",
+  "found_via": {
+    "route": "paper-first search by m3_engineering_sim (ledger source_paper: Kaya et al. 2019); data at https://archive.ics.uci.edu/dataset/551",
+    "paper": "Predicting CO and NOx emissions from gas turbines: novel data and a benchmark PEMS (10.3906/elk-1807-87)",
+    "query": null
+  },
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "CC BY 4.0",
+    "url": "https://archive.ics.uci.edu/dataset/551/gas+turbine+co+and+nox+emission+data+set",
+    "retrieved": "2026-11-27"
+  }
+}

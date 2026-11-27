@@ -1,0 +1,135 @@
+{
+  "dataset_id": "dataset_icub_dyn_2",
+  "source_id": "zenodo:344894",
+  "name": "iCubDyn 2.0 (iCub arm inverse dynamics, F/T sensor)",
+  "task_family": "multi_output_sim",
+  "n_observations": 20000,
+  "n_rows": 20000,
+  "d_x": 12,
+  "d_y": 6,
+  "target_cols": [
+    "Fx",
+    "Fy",
+    "Fz",
+    "Tx",
+    "Ty",
+    "Tz"
+  ],
+  "feature_cols": [
+    "pos_shoulder1",
+    "pos_shoulder2",
+    "pos_shoulder3",
+    "pos_elbow",
+    "vel_shoulder1",
+    "vel_shoulder2",
+    "vel_shoulder3",
+    "vel_elbow",
+    "acc_shoulder1",
+    "acc_shoulder2",
+    "acc_shoulder3",
+    "acc_elbow"
+  ],
+  "drop_cols": [],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://zenodo.org/api/records/344894/files/iCubDyn_2.0.mat/content"
+    ],
+    "sha256": {
+      "iCubDyn_2.0.mat": "2adb2b232d839e8f678e156bec8bf8887befa2f7342947dba108bc3a60235423"
+    },
+    "archive_member": null,
+    "file_format": "MATLAB v5 .mat (variables Xtr, Ytr, Xte, Yte; real double matrices)",
+    "parse_steps": [
+      "read iCubDyn_2.0.mat with the bundled minimal numpy MAT-v5 reader (zlib-compressed miMATRIX elements, column-major reshape); identical to scipy.io.loadmat",
+      "X = vstack(Xtr, Xte) (12 cols: positions, velocities, accelerations of 3 shoulder + elbow joints)",
+      "Y = vstack(Ytr, Yte) (6 cols: F/T sensor forces Fx,Fy,Fz [N] and torques Tx,Ty,Tz [Nm])",
+      "train/test splits concatenated (they are one dataset)"
+    ]
+  },
+  "license": "CC BY 4.0",
+  "source_papers": [
+    {
+      "title": "Incremental Semiparametric Inverse Dynamics Learning",
+      "authors": "R. Camoriano, S. Traversaro, L. Rosasco, G. Metta, F. Nori",
+      "year": 2016,
+      "arxiv_id": "1601.04549",
+      "doi": "10.1109/ICRA.2016.7487177",
+      "url": "https://zenodo.org/records/344894"
+    }
+  ],
+  "target_provenance": {
+    "quote": "considering as input the positions, velocities and accelerations of the 3 shoulder joints and of the elbow joint, and as outputs the 3 force and 3 torque components measured by the six-axis F/T sensor in-built in the upper arm. ... Output (Y) Columns 1-3: Measured forces (N) ... Columns 4-6: Measured torques (N*m)",
+    "location": "https://zenodo.org/records/344894 (description) and readme.txt"
+  },
+  "notes": "Real iCub robot right arm, 20 Hz trajectory data (rows are time-ordered samples). Not SARCOS.",
+  "miner": "m3_engineering_sim",
+  "verification": {
+    "timestamp": "2026-11-26T22:33:31+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 6,
+      "max_abs_target_corr": 0.93868,
+      "y_fingerprint": "23ff28be60555e3f",
+      "n_rows": 20000,
+      "d_x": 12,
+      "d_y": 6,
+      "per_target": {
+        "target_0": {
+          "nunique": 20000,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 20000,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 20000,
+          "finite_share": 1.0
+        },
+        "target_3": {
+          "nunique": 20000,
+          "finite_share": 1.0
+        },
+        "target_4": {
+          "nunique": 20000,
+          "finite_share": 1.0
+        },
+        "target_5": {
+          "nunique": 20000,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64",
+        "target_3": "float64",
+        "target_4": "float64",
+        "target_5": "float64"
+      },
+      "shape_fingerprint": "20000x12+6",
+      "content_hash_X": "ddd6dcee4291c45a",
+      "content_hash_Y": "2ecbab6d9409a1b6"
+    }
+  },
+  "provenance_tier": "A",
+  "audit_status": "ok_A",
+  "audit_note": "Zenodo 344894 readme: joint positions/velocities/accelerations are input, 'as outputs the 3 force and 3 torque components measured by the six-axis F/T sensor'.",
+  "found_via": {
+    "route": "paper-first search by m3_engineering_sim (ledger source_paper: Camoriano et al. 2016 ICRA); data at https://zenodo.org/records/344894",
+    "paper": "Incremental Semiparametric Inverse Dynamics Learning (1601.04549)",
+    "query": null
+  },
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "CC-BY-4.0",
+    "url": "https://zenodo.org/records/344894",
+    "retrieved": "2026-11-27"
+  }
+}

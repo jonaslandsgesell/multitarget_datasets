@@ -1,0 +1,111 @@
+{
+  "dataset_id": "dataset_ule_residential_ann_egy",
+  "source_id": "mendeley:63mxmz4swd.1",
+  "name": "Ultra-low energy residential building design ANN dataset (Nanchang + Guangzhou)",
+  "task_family": "multi_output_sim",
+  "n_observations": 147,
+  "n_rows": 147,
+  "d_x": 9,
+  "d_y": 3,
+  "target_cols": [
+    "Y1",
+    "Y2",
+    "Y3"
+  ],
+  "feature_cols": [
+    "city",
+    "X1",
+    "X2",
+    "X3",
+    "X4",
+    "X5",
+    "X6",
+    "X7",
+    "X8"
+  ],
+  "drop_cols": [
+    "No."
+  ],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://data.mendeley.com/public-files/datasets/63mxmz4swd/files/c33704c9-0169-4e2a-8126-6e9e04f53029/file_downloaded"
+    ],
+    "sha256": {
+      "data.xlsx": "f058fad7efe584025f09130362c5c8e38cb1fca611b2ffd386e7919c224db78a"
+    },
+    "archive_member": null,
+    "file_format": "xlsx (sheets 'Nanchang', 'Guangzhou')",
+    "parse_steps": "For sheets 'Nanchang' and 'Guangzhou': header = row index 1 (No., X1..X8, Y1..Y3), row 2 holds units and is dropped (non-numeric 'No.'); add a 'city' column; concatenate. X = city, X1..X8; Y = Y1 (kWh/(m2.a)), Y2 (%), Y3 (yuan)."
+  },
+  "license": "CC BY 4.0",
+  "source_papers": [
+    {
+      "title": "A multi-objective optimization strategy for ultra-low energy residential buildings based on a hybrid machine learning algorithm (ANN dataset, Mendeley Data)",
+      "authors": "dataset authors (Mendeley Data 63mxmz4swd)",
+      "year": null,
+      "arxiv_id": null,
+      "doi": "10.17632/63mxmz4swd.1",
+      "url": "https://data.mendeley.com/datasets/63mxmz4swd/1"
+    }
+  ],
+  "target_provenance": {
+    "quote": "This is the initial dataset used for training the ANN model in the study of 'A multi-objective optimization strategy for ultra-low energy residential buildings based on a hybrid machine learning algorithm'. [sheet header: No., X1..X8 (inputs, units mm, mm, /, ..., W/(m2K)), Y1 (kWh/(m2a)), Y2 (%), Y3 (yuan)]",
+    "location": "https://data.mendeley.com/datasets/63mxmz4swd/1 (description + xlsx header with X/Y labelling)"
+  },
+  "notes": "Simulation-based design samples for two climate cities combined (site subsets counted as one dataset, city kept as a feature). The workbook labels inputs X1..X8 and outputs Y1..Y3 (energy intensity, a percentage indicator, a cost in yuan); semantic names of X are given only by units.",
+  "miner": "m6_process_energy_repo",
+  "verification": {
+    "timestamp": "2026-11-26T22:35:56+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 3,
+      "max_abs_target_corr": 0.16864,
+      "y_fingerprint": "626d9ad2e098c5fc",
+      "n_rows": 147,
+      "d_x": 9,
+      "d_y": 3,
+      "per_target": {
+        "target_0": {
+          "nunique": 98,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 81,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 98,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64"
+      },
+      "shape_fingerprint": "147x9+3",
+      "content_hash_X": "11a14e1653886f9b",
+      "content_hash_Y": "7b54c902ba0c5e9a"
+    }
+  },
+  "provenance_tier": "A",
+  "audit_status": "ok_A",
+  "audit_note": "Mendeley 63mxmz4swd: initial ANN training set of a multi-objective optimisation; the authors' header labels inputs X1..X8 and outputs Y1..Y3. Borderline: Y semantics are given only by units.",
+  "found_via": {
+    "route": "paper-first search by m6_process_energy_repo (ledger source_paper: Mendeley 63mxmz4swd); data at https://data.mendeley.com/datasets/63mxmz4swd/1",
+    "paper": "A multi-objective optimization strategy for ultra-low energy residential buildings based on a hybrid machine learning algorithm (ANN dataset, Mendeley Data) (10.17632/63mxmz4swd.1)",
+    "query": null
+  },
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "CC BY 4.0",
+    "url": "https://data.mendeley.com/datasets/63mxmz4swd/1",
+    "retrieved": "2026-11-27"
+  }
+}

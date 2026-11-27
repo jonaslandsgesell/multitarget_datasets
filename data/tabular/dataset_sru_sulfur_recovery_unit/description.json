@@ -1,0 +1,109 @@
+{
+  "dataset_id": "dataset_sru_sulfur_recovery_unit",
+  "source_id": "mendeley:kcpnnrn67p.1",
+  "name": "Sulfur Recovery Unit (SRU) soft-sensor data, Patane & Xibilia",
+  "task_family": "tabular",
+  "n_observations": 14401,
+  "n_rows": 14401,
+  "d_x": 5,
+  "d_y": 2,
+  "target_cols": [
+    "Out1",
+    "Out2"
+  ],
+  "feature_cols": [
+    "IN1",
+    "IN2",
+    "IN3",
+    "IN4",
+    "IN5"
+  ],
+  "drop_cols": [],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://data.mendeley.com/public-files/datasets/kcpnnrn67p/files/f132a70d-11b8-43d1-aaef-facbb6e667ac/file_downloaded",
+      "https://data.mendeley.com/public-files/datasets/kcpnnrn67p/files/e62b3119-5435-4810-a96f-e40be1904777/file_downloaded"
+    ],
+    "sha256": {
+      "IN_Table.csv": "67708e588c13e4243abc85d975130b5f9ca32078d4f9acc771a1656b26d435c9",
+      "OUT_Table.csv": "1bb0713fc2fb3abea8e5f4dbd32ca27006738c2bed379d747f420d2eb0cbc506"
+    },
+    "archive_member": null,
+    "file_format": "csv (two files: inputs, outputs; row-aligned)",
+    "parse_steps": "pd.read_csv(IN_Table.csv, skipinitialspace=True) -> X (IN1..IN5); pd.read_csv(OUT_Table.csv, skipinitialspace=True) -> Y (Out1, Out2); rows aligned by position; values are normalized as published."
+  },
+  "license": "CC BY 4.0",
+  "source_papers": [
+    {
+      "title": "Echo-state networks for soft sensor design in an SRU process",
+      "authors": "L. Patane, M.G. Xibilia",
+      "year": 2021,
+      "arxiv_id": null,
+      "doi": "10.1016/j.ins.2021.03.013",
+      "url": "https://doi.org/10.1016/j.ins.2021.03.013"
+    },
+    {
+      "title": "Soft analyzers for a sulfur recovery unit",
+      "authors": "L. Fortuna, A. Rizzo, M. Sinatra, M.G. Xibilia",
+      "year": 2003,
+      "arxiv_id": null,
+      "doi": "10.1016/S0967-0661(03)00079-0",
+      "url": "https://doi.org/10.1016/S0967-0661(03)00079-0"
+    }
+  ],
+  "target_provenance": {
+    "quote": "Normalized Input and output variable from a nonlinear dynamical MIMO SRU process of a refinery. [files IN_Table.csv (IN1..IN5) and OUT_Table.csv (Out1, Out2)]",
+    "location": "https://data.mendeley.com/datasets/kcpnnrn67p/1 (dataset description + file split)"
+  },
+  "notes": "Classic SRU soft-sensor benchmark (Fortuna et al.): 5 gas/air flow inputs, 2 outputs = H2S and SO2 concentrations in the tail gas (Out1, Out2). Dynamic time-ordered process data; rows kept in original order. Not the debutanizer column. Values normalized by the authors.",
+  "miner": "m6_process_energy_repo",
+  "verification": {
+    "timestamp": "2026-11-26T22:35:29+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 2,
+      "max_abs_target_corr": 0.15174,
+      "y_fingerprint": "090552fa36fc68e7",
+      "n_rows": 14401,
+      "d_x": 5,
+      "d_y": 2,
+      "per_target": {
+        "target_0": {
+          "nunique": 102,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 92,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64"
+      },
+      "shape_fingerprint": "14401x5+2",
+      "content_hash_X": "7448f2777593da36",
+      "content_hash_Y": "d9c75e2a9dcc1850"
+    }
+  },
+  "provenance_tier": "A",
+  "audit_status": "ok_A",
+  "audit_note": "Mendeley kcpnnrn67p: 'Input and output variable from a nonlinear dynamical MIMO SRU process', shipped as IN_Table (5 inputs) and OUT_Table (Out1, Out2).",
+  "found_via": {
+    "route": "paper-first search by m6_process_energy_repo (ledger source_paper: 10.1016/j.ins.2021.03.013); data at https://data.mendeley.com/datasets/kcpnnrn67p/1",
+    "paper": "Echo-state networks for soft sensor design in an SRU process (10.1016/j.ins.2021.03.013)",
+    "query": null
+  },
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "CC BY 4.0",
+    "url": "https://data.mendeley.com/datasets/kcpnnrn67p/1",
+    "retrieved": "2026-11-27"
+  }
+}

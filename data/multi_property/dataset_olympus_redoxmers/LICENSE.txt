@@ -1,0 +1,60 @@
+Dataset: olympus_redoxmers
+Source licence page: GitHub repository https://github.com/the-matter-lab/olympus (LICENSE; GitHub API https://api.github.com/repos/the-matter-lab/olympus/license reports file LICENSE)
+Retrieved: 2026-11-27
+Licence as stated by source: MIT (repository LICENSE; copyright Aspuru-Guzik group repo)
+Verification: VERIFIED - licence statement taken directly from the source (see below)
+Previous description.json license field: MIT (Olympus repository)
+Mismatch with previous description.json: no
+Note: Scope caveat: repo-level licence; no per-dataset licence declared.
+==============================================================================
+LICENCE STATEMENT AS PUBLISHED BY THE SOURCE (verbatim)
+==============================================================================
+Repository-level LICENSE file (verbatim):
+
+MIT License
+
+Copyright (c) 2020 Aspuru-Guzik group repo
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Note: the directory src/olympus/datasets/dataset_redoxmers contains config.json, data.csv, description.txt, scales.csv etc. and NO separate licence file; the repository LICENSE is the only licence stated. The MIT licence is the licence of the Olympus repository; no distinct data-level licence is declared for the underlying experimental data.
+
+==============================================================================
+CANONICAL LICENCE TEXT: MIT License canonical text (SPDX list data)
+==============================================================================
+MIT License
+
+Copyright (c) <year> <copyright holders>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.
+

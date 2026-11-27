@@ -1,0 +1,161 @@
+{
+  "dataset_id": "dataset_nuclear_subsized_tensile",
+  "source_id": "materialscloud:vywsz-wxn79",
+  "name": "Tensile properties of sub-sized specimens of nuclear structural materials",
+  "task_family": "multi_property",
+  "n_observations": 305,
+  "n_rows": 305,
+  "d_x": 50,
+  "d_y": 4,
+  "target_cols": [
+    "Yield Strength (MPa)",
+    "Ultimate Tensile Strength (MPa)",
+    "Uniform Elongation (%)",
+    "Total Elongation (%)"
+  ],
+  "feature_cols": [
+    "Material",
+    "Material Group",
+    "C (wt.%)",
+    "Si (wt.%)",
+    "Mn (wt.%)",
+    "P (wt.%)",
+    "S (wt.%)",
+    "Ni (wt.%)",
+    "Cr (wt.%)",
+    "Mo (wt.%)",
+    "Al (wt.%)",
+    "N (wt.%)",
+    "Ti (wt.%)",
+    "Fe (wt.%)",
+    "Nb (wt.%)",
+    "B (wt.%)",
+    "Cu (wt.%)",
+    "V (wt.%)",
+    "Mg (wt.%)",
+    "Y (wt.%)",
+    "Zr (wt.%)",
+    "Zn (wt.%)",
+    "W (wt.%)",
+    "Sn (wt.%)",
+    "Co (wt.%)",
+    "O (wt.,%)",
+    "Ta (wt.%)",
+    "H (wt.%)",
+    "Manufacturing",
+    "Specimen Preparation",
+    "Treatment",
+    "Treatment \u2013 Three Categories",
+    "Post Treatment Temperature (C)",
+    "Post Treatment Time (h)",
+    "Cooling",
+    "Microstructure",
+    "Grain size (um)",
+    "Irradiation Dose (mdpa)",
+    "Irradiation Temperature (C)",
+    "Irradiation Time (h)",
+    "Specimen Size Type",
+    "Gauge Length (mm)",
+    "Thickness (mm)",
+    "Fillet Radius (mm)",
+    "Width (mm)",
+    "Aspect Ratio (L/W)",
+    "Aspect Ratio (R/W)",
+    "Aspect Ratio (T/W)",
+    "Test Temperature (C)",
+    "Strain Rate (1/s)"
+  ],
+  "drop_cols": [
+    "Reference"
+  ],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://archive.materialscloud.org/api/records/vywsz-wxn79/files/Tensile_Properties_of_Sub-sized_Specimens.xlsx/content"
+    ],
+    "local_files": [
+      "Tensile_Properties_of_Sub-sized_Specimens.xlsx"
+    ],
+    "sha256": {
+      "Tensile_Properties_of_Sub-sized_Specimens.xlsx": "9741f826f6a97db7c2c0efa89820d3bdae43e8beb53cafd893ccdf0bb74f64fa"
+    },
+    "archive_member": null,
+    "file_format": "xlsx, sheet 'Tensile Data' with a group-header row and a column-name row",
+    "parse_steps": "pd.read_excel(sheet_name='Tensile Data', header=1); strip names; coerce the four 'Tensile Properties' columns to numeric; keep rows where at least 2 of the 4 tensile properties are reported (305 of 1025 records with any property; most remaining records report a single property, which would leave UTS/uniform elongation <50% populated); X = all remaining columns except Reference: material/group, composition (wt.%), manufacturing/treatment/cooling/microstructure (strings), post-treatment T/time, grain size, irradiation dose/temperature/time, specimen size type and dimensions/aspect ratios, test temperature, strain rate; a column is cast to float if >=90% of its non-missing cells are numeric, otherwise kept as string."
+  },
+  "license": "CC BY 4.0",
+  "source_papers": [
+    {
+      "title": "Dataset of tensile properties for sub-sized specimens of nuclear structural materials",
+      "authors": "Materials Cloud Archive record vywsz-wxn79",
+      "year": 2025,
+      "arxiv_id": null,
+      "doi": null,
+      "url": "https://archive.materialscloud.org/records/vywsz-wxn79"
+    }
+  ],
+  "target_provenance": {
+    "quote": "The focus is on studying the influence of specimen dimensions and geometry on mechanical properties such as yield strength, ultimate tensile strength, uniform elongation, and total elongation. ... 1,070 tensile testing records with 54 parameters, including material type and composition, manufacturing information, irradiation conditions, specimen size and dimensions, and tensile properties.",
+    "location": "https://archive.materialscloud.org/records/vywsz-wxn79 (description); sheet group header 'Tensile Properties'"
+  },
+  "notes": "Uniform and total elongation are related but separately measured. Aspect-ratio columns are ratios of dimension columns (shipped by authors). Row filter: >=2 of 4 targets present.",
+  "miner": "m2_materials_chem",
+  "verification": {
+    "timestamp": "2026-11-26T22:32:56+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 4,
+      "max_abs_target_corr": 0.93647,
+      "y_fingerprint": "2297c2d7cc50a14c",
+      "n_rows": 305,
+      "d_x": 50,
+      "d_y": 4,
+      "per_target": {
+        "target_0": {
+          "nunique": 272,
+          "finite_share": 0.9738
+        },
+        "target_1": {
+          "nunique": 272,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 201,
+          "finite_share": 0.8295
+        },
+        "target_3": {
+          "nunique": 221,
+          "finite_share": 0.9607
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64",
+        "target_3": "float64"
+      },
+      "shape_fingerprint": "305x50+4",
+      "content_hash_X": "b3e0f03b513f156a",
+      "content_hash_Y": "dc155ea6710f370e"
+    }
+  },
+  "provenance_tier": "A",
+  "audit_status": "ok_A",
+  "audit_note": "Materials Cloud record studies 'the influence of specimen dimensions and geometry on mechanical properties such as yield strength, ultimate tensile strength, uniform elongation, and total elongation' (exactly the four targets).",
+  "found_via": {
+    "route": "paper-first search by m2_materials_chem (ledger source_paper: Materials Cloud vywsz-wxn79); data at https://archive.materialscloud.org/records/vywsz-wxn79",
+    "paper": "Dataset of tensile properties for sub-sized specimens of nuclear structural materials (https://archive.materialscloud.org/records/vywsz-wxn79)",
+    "query": null
+  },
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "Creative Commons Attribution 4.0 International (cc-by-4.0)",
+    "url": "Materials",
+    "retrieved": "2026-11-27"
+  }
+}

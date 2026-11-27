@@ -1,0 +1,102 @@
+{
+  "dataset_id": "dataset_shanghai_residential_cooling_heating",
+  "source_id": "mendeley:mwvbgrjs3b.1",
+  "name": "Shanghai residential EnergyPlus cooling and heating loads (MICT source domain)",
+  "task_family": "multi_output_sim",
+  "n_observations": 2560,
+  "n_rows": 2560,
+  "d_x": 5,
+  "d_y": 2,
+  "target_cols": [
+    "CoolingLoad",
+    "HeatingLoad"
+  ],
+  "feature_cols": [
+    "WK",
+    "NWWR",
+    "SWWR",
+    "EAWWR",
+    "SHGC"
+  ],
+  "drop_cols": [
+    "City",
+    "SampleID"
+  ],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://data.mendeley.com/public-files/datasets/mwvbgrjs3b/files/f58a0e87-d9c5-40e4-bc8f-6fc07f3a63a6/file_downloaded"
+    ],
+    "sha256": {
+      "MICT.zip": "3c7a80020ff0b436865ec9b03ce2bdc52fad2d659624feb340db4753fa0a0ee3"
+    },
+    "archive_member": "MICT_Data_and_Code/data/source_domain/shanghai_training.csv + shanghai_test.csv",
+    "file_format": "zip -> csv",
+    "parse_steps": "Read zip members MICT_Data_and_Code/data/source_domain/shanghai_training.csv (2048 rows) and shanghai_test.csv (512 rows) in memory; concatenate (author train/test split merged), sort by SampleID; X = WK, NWWR, SWWR, EAWWR, SHGC; Y = CoolingLoad, HeatingLoad; drop City (constant) and SampleID."
+  },
+  "license": "CC BY 4.0",
+  "source_papers": [
+    {
+      "title": "A Shanghai-based model for cross-city transfer of residential cooling and heating loads with building-climate interactions (data package, Mendeley Data)",
+      "authors": "H. Chen, Y. Qiao, J. Wang, L. Yang",
+      "year": 2026,
+      "arxiv_id": null,
+      "doi": "10.17632/mwvbgrjs3b.1",
+      "url": "https://data.mendeley.com/datasets/mwvbgrjs3b/1"
+    }
+  ],
+  "target_provenance": {
+    "quote": "Cooling and heating are two targets for the same cases. They do not double the number of unique building configurations.",
+    "location": "README.txt section 1 'Study and data roles', https://data.mendeley.com/datasets/mwvbgrjs3b/1"
+  },
+  "notes": "EnergyPlus annual ideal loads (kWh/m2/yr) for 2,560 Shanghai tower-type residential configurations (5 envelope inputs). The 50-city development and 15-case external sets of the same package measure the same targets and are not included separately (distinctness rule).",
+  "miner": "m6_process_energy_repo",
+  "verification": {
+    "timestamp": "2026-11-26T22:35:45+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 2,
+      "max_abs_target_corr": 0.7312,
+      "y_fingerprint": "c73fd76e2359fe02",
+      "n_rows": 2560,
+      "d_x": 5,
+      "d_y": 2,
+      "per_target": {
+        "target_0": {
+          "nunique": 2558,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 2560,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64"
+      },
+      "shape_fingerprint": "2560x5+2",
+      "content_hash_X": "ce330d03c470635e",
+      "content_hash_Y": "f34ff9cec5154b19"
+    }
+  },
+  "provenance_tier": "A",
+  "audit_status": "ok_A",
+  "audit_note": "README section 1: 'Cooling and heating are two targets for the same cases'.",
+  "found_via": {
+    "route": "paper-first search by m6_process_energy_repo (ledger source_paper: Mendeley mwvbgrjs3b); data at https://data.mendeley.com/datasets/mwvbgrjs3b/1",
+    "paper": "A Shanghai-based model for cross-city transfer of residential cooling and heating loads with building-climate interactions (data package, Mendeley Data) (10.17632/mwvbgrjs3b.1)",
+    "query": null
+  },
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "CC BY 4.0",
+    "url": "Mendeley",
+    "retrieved": "2026-11-27"
+  }
+}

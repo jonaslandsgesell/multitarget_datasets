@@ -1,0 +1,118 @@
+{
+  "dataset_id": "dataset_olympus_lnp3_formulation",
+  "source_id": "github:the-matter-lab/olympus/dataset_lnp3",
+  "name": "Olympus LNP3 lipid nanoparticle formulation (CBD) - encapsulation efficiency, particle size",
+  "task_family": "multi_property",
+  "n_observations": 128,
+  "n_rows": 128,
+  "d_x": 5,
+  "d_y": 2,
+  "target_cols": [
+    "Encapsulation_efficiency",
+    "Particle_diameter_(nm)"
+  ],
+  "feature_cols": [
+    "Drug_input_(\u00b5g/well)",
+    "Solid_lipid",
+    "Solid_lipid_input_(\u00b5g/well)",
+    "Liquid_lipid_input_(\u00b5g/well)",
+    "Surfactant_input"
+  ],
+  "drop_cols": [
+    "Drug",
+    "Drug_SMILES",
+    "Solid_lipid_SMILES",
+    "Liquid_lipid",
+    "Liquid_lipid_SMILES",
+    "Surfactant",
+    "Drug_loading"
+  ],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://raw.githubusercontent.com/the-matter-lab/olympus/main/src/olympus/datasets/dataset_lnp3/raw/LNP_Automation_Dataset_three_objectives.xlsx"
+    ],
+    "local_files": [
+      "LNP_Automation_Dataset_three_objectives.xlsx"
+    ],
+    "sha256": {
+      "LNP_Automation_Dataset_three_objectives.xlsx": "4c19c7bc23771b2b2d58a4bdd37d7802369c45bfe9d75ab68309a92ed50af23f"
+    },
+    "archive_member": null,
+    "file_format": "xlsx (single sheet; row 0 = Inputs/Results group header, row 1 = column names)",
+    "parse_steps": "pd.read_excel(file, skiprows=1); drop fully empty trailing rows (NaN Drug_input); X = [Drug_input_(\u00b5g/well), Solid_lipid (categorical string, 3 levels), Solid_lipid_input_(\u00b5g/well), Liquid_lipid_input_(\u00b5g/well), Surfactant_input]; Y = [Encapsulation_efficiency, Particle_diameter_(nm)] (raw values, not the |d-300| transform used in Olympus data.csv). Dropped constant identity/SMILES columns (Drug=CBD, Liquid_lipid=Transcutol, Surfactant=P407 are constant). Drug_loading dropped: it is a deterministic function of encapsulation efficiency and the inputs (DL = EE*D/(EE*D+S+L) to within 0.2%), i.e. a derived target."
+  },
+  "license": "MIT (Olympus repository)",
+  "source_papers": [
+    {
+      "title": "Olympus, enhanced: benchmarking mixed-parameter and multi-objective optimization in chemistry and materials science",
+      "authors": "Hickman, R. J.; Sim, M.; Pablo-Garcia, S.; ... Aspuru-Guzik, A.",
+      "year": 2023,
+      "arxiv_id": null,
+      "doi": "10.26434/chemrxiv-2023-74w8d",
+      "url": "https://github.com/the-matter-lab/olympus"
+    },
+    {
+      "title": "Olympus: a benchmarking framework for noisy optimization and experiment planning",
+      "authors": "H\u00e4se, F.; Aldeghi, M.; Hickman, R. J.; Roch, L. M.; Christensen, M.; Liles, E.; Hein, J. E.; Aspuru-Guzik, A.",
+      "year": 2021,
+      "arxiv_id": "2010.04153",
+      "doi": "10.1088/2632-2153/abedc8",
+      "url": "https://arxiv.org/abs/2010.04153"
+    }
+  ],
+  "target_provenance": {
+    "quote": "description.txt: 'This dataset reports the particle size and drug loading capacity for formualtions of lipid nanoparticles for the drug CBD ... Targets: drug_loading continuous (max), encap_efficiency continuous (max), particle_diameter continuous (min)'; raw xlsx header groups columns as 'Inputs' vs 'Results' (Drug_loading, Encapsulation_efficiency, Particle_diameter_(nm)).",
+    "location": "https://github.com/the-matter-lab/olympus/tree/main/src/olympus/datasets/dataset_lnp3 (description.txt, config.json 'measurements', raw/LNP_Automation_Dataset_three_objectives.xlsx)"
+  },
+  "notes": "Automated (robotic) LNP formulation experiments, 128 formulations in a factorial design. Olympus data.csv (768 rows) is not used; the raw measured table is used. Drug loading and encapsulation efficiency are related but not deterministic given inputs. The declared third target Drug_loading was removed because DL = EE*Drug_input/(EE*Drug_input+Solid_lipid_input+Liquid_lipid_input) holds to 0.16% CV, so it adds no independent dimension.",
+  "miner": "m2_materials_chem",
+  "verification": {
+    "timestamp": "2026-11-26T22:32:07+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 2,
+      "max_abs_target_corr": 0.09205,
+      "y_fingerprint": "dae352f70dfd915f",
+      "n_rows": 128,
+      "d_x": 5,
+      "d_y": 2,
+      "per_target": {
+        "target_0": {
+          "nunique": 128,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 128,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64"
+      },
+      "shape_fingerprint": "128x5+2",
+      "content_hash_X": "3324011ad4191221",
+      "content_hash_Y": "f36a4f7b4990bd45"
+    }
+  },
+  "provenance_tier": "A",
+  "audit_status": "ok_A",
+  "audit_note": "Olympus description.txt/config.json declare drug_loading, encap_efficiency and particle_diameter as targets; drug_loading dropped as an exact function of EE and input amounts (documented).",
+  "found_via": {
+    "route": "paper-first search by m2_materials_chem (ledger source_paper: Hickman et al. 2023 Olympus enhanced); data at https://github.com/the-matter-lab/olympus",
+    "paper": "Olympus, enhanced: benchmarking mixed-parameter and multi-objective optimization in chemistry and materials science (10.26434/chemrxiv-2023-74w8d)",
+    "query": null
+  },
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "MIT (repository LICENSE; copyright Aspuru-Guzik group repo)",
+    "url": "GitHub",
+    "retrieved": "2026-11-27"
+  }
+}

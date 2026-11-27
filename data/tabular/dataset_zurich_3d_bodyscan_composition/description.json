@@ -1,0 +1,145 @@
+{
+  "dataset_id": "dataset_zurich_3d_bodyscan_composition",
+  "source_id": "zenodo:7108758",
+  "name": "3D body-scan anthropometrics -> BIA relative fat mass, visceral adipose tissue, skeletal muscle mass (Zurich adults)",
+  "task_family": "tabular",
+  "n_observations": 235,
+  "n_rows": 235,
+  "d_x": 34,
+  "d_y": 3,
+  "target_cols": [
+    "Relative.fat.mass.value",
+    "visceral.adipose.tissue.value",
+    "Skeletal.muscle.mass.value"
+  ],
+  "feature_cols": [
+    "Sex",
+    "Age",
+    "PArec",
+    "education",
+    "Body.height..cm.",
+    "Distance.waist.knee..cm.",
+    "Hip.height..cm.",
+    "Breast.height..cm.",
+    "Mid.neck.girth..cm.",
+    "Cross.shoulder.over.neck..cm.",
+    "Bust.chest.girth..horizontal...cm.",
+    "Neck.to.waist.center.back..cm.",
+    "Waist.girth..cm.",
+    "High.waist.girth..cm.",
+    "Hip.girth..cm.",
+    "Maximum.belly.circumference..cm.",
+    "Arm.length.left..cm.",
+    "Upper.arm.girth.left..cm.",
+    "Elbow.girth.left..cm.",
+    "Forearm.girth.left..cm.",
+    "Thigh.girth.left..horizontal...cm.",
+    "Knee.girth.left..cm.",
+    "calf.girth.left..cm.",
+    "min..leg.girth.left..cm.",
+    "Weight..kg.",
+    "WHtR",
+    "WHR",
+    "Volume Upperarm Left (l)",
+    "Volume Forearm Left (l)",
+    "Volume Thigh Left (l)",
+    "Volume Lower Leg Left (l)",
+    "Volume Chest (l)",
+    "Volume Belly (l)",
+    "Volume Hip (l)"
+  ],
+  "drop_cols": [
+    "ID",
+    "Absolute.fat.mass.value (=RFM x Weight/100)",
+    "Fat.free.mass.value (=Weight - fat mass)",
+    "healthscore.csv (not joined)"
+  ],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://zenodo.org/api/records/7108758/files/data_study.csv/content"
+    ],
+    "sha256": {
+      "https://zenodo.org/api/records/7108758/files/data_study.csv/content": "630cfa9aabd38ed1522138f625aa6878ee5e37ddcffb9b33d518611eb28c240f"
+    },
+    "archive_member": null,
+    "file_format": "CSV (semicolon-separated, UTF-8 BOM)",
+    "parse_steps": [
+      "pd.read_csv(data_study.csv, sep=';', encoding='utf-8-sig')",
+      "Sex mapped M->1, F/W->0",
+      "X = Sex, Age, PArec, education, 3D-scan lengths/girths/volumes, Weight, WHtR, WHR",
+      "Y = Relative.fat.mass.value, visceral.adipose.tissue.value, Skeletal.muscle.mass.value (BIA)",
+      "dropped ID, absolute fat mass and fat-free mass (deterministic given RFM and weight)"
+    ]
+  },
+  "license": "CC-BY-4.0",
+  "source_papers": [
+    {
+      "title": "Associations between 3D surface scanner derived anthropometric measurements and body composition in a cross-sectional study",
+      "authors": "M. Guarnieri Lopez, K. Matthes, C. Sob, N. Bender, K. Staub",
+      "year": 2023,
+      "arxiv_id": null,
+      "doi": "10.1038/s41430-023-01309-4",
+      "url": "https://zenodo.org/records/7108758"
+    }
+  ],
+  "target_provenance": {
+    "quote": "Abstract: 'Bioelectrical Impedance Analysis was used to estimate whole relative fat mass (RFM), visceral adipose tissue (VAT) and skeletal muscle mass index (SMI). An Anthroscan VITUSbodyscan was used to obtain 3D body scans (e.g. volumes, circumferences, lengths). To reduce the number of possible predictors that could predict RFM, VAT and SMI backward elimination was performed. With these selected predictors linear regression on the respective body compositions was performed'",
+    "location": "https://doi.org/10.1038/s41430-023-01309-4 (Abstract, Methods); data: https://zenodo.org/records/7108758"
+  },
+  "notes": "Skeletal muscle mass (kg) is shipped instead of the index SMI (=SMM/height^2); height is in X. VAT unit as exported by the BIA device (see paper).",
+  "found_via": {
+    "route": "Zenodo API search",
+    "paper": "Guarnieri Lopez et al. 2023, Associations between 3D surface scanner derived anthropometric measurements and body composition in a cross-sectional study, Eur. J. Clin. Nutr. doi:10.1038/s41430-023-01309-4",
+    "query": "body composition anthropometric DXA dataset"
+  },
+  "miner": "m4_env_agri_bio",
+  "provenance_tier": "A",
+  "verification": {
+    "timestamp": "2026-11-26T23:38:08+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 3,
+      "max_abs_target_corr": 0.48549,
+      "y_fingerprint": "dfbfb2880b5e2db2",
+      "n_rows": 235,
+      "d_x": 34,
+      "d_y": 3,
+      "per_target": {
+        "target_0": {
+          "nunique": 228,
+          "finite_share": 0.9957
+        },
+        "target_1": {
+          "nunique": 173,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 217,
+          "finite_share": 0.9957
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64"
+      },
+      "shape_fingerprint": "235x34+3",
+      "content_hash_X": "4c61d816aa350432",
+      "content_hash_Y": "c3f02b10de2d93a7"
+    }
+  },
+  "audit_status": "ok_A",
+  "audit_note": "Nature EJCN 10.1038/s41430-023-01309-4 abstract: 'BIA was used to estimate whole relative fat mass (RFM), visceral adipose tissue (VAT) and skeletal muscle mass index (SMI) ... linear regression on the respective body compositions'. Borderline: skeletal muscle mass (kg) is stored instead of the declared SMI (=SMM/height^2); BIA device estimates.",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "CC BY 4.0",
+    "url": "https://zenodo.org/records/7108758",
+    "retrieved": "2026-11-27"
+  }
+}

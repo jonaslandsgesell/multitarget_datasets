@@ -1,0 +1,139 @@
+{
+  "dataset_id": "dataset_htgr_microreactor_quadrant_flux",
+  "source_id": "github:deanrp2/MicroControl/pmdata/qpower_full.csv (lossless copy in paulcon/as-data-sets)",
+  "name": "HOLOS-Quad HTGR microreactor control drums -> quadrant neutron flux (Serpent)",
+  "task_family": "multi_output_sim",
+  "n_observations": 751,
+  "n_rows": 751,
+  "d_x": 8,
+  "d_y": 4,
+  "target_cols": [
+    "fluxQ1",
+    "fluxQ2",
+    "fluxQ3",
+    "fluxQ4"
+  ],
+  "feature_cols": [
+    "theta1",
+    "theta2",
+    "theta3",
+    "theta4",
+    "theta5",
+    "theta6",
+    "theta7",
+    "theta8"
+  ],
+  "drop_cols": [
+    "sample",
+    "k",
+    "k_uncert",
+    "cpu_time",
+    "runtime",
+    "fissQ1-4",
+    "fissEQ1-4",
+    "flux_runcertQ1-4",
+    "fiss_runcertQ1-4",
+    "fissE_runcertQ1-4"
+  ],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://raw.githubusercontent.com/paulcon/as-data-sets/a463bb39f4b7602c697a0cb2d3465259a8ef8a50/energy/HTGR_Microreactor_Control_Drums/microreactor_runs.csv"
+    ],
+    "sha256": {
+      "microreactor_runs.csv": "860870206ea69ec07ec04bcb0bfa169a4b82d1710f09668d3ec499d210ba5689"
+    },
+    "archive_member": null,
+    "file_format": "csv with two leading '#' comment lines (last = column names with units)",
+    "parse_steps": [
+      "read lines; column names from the last '#' line, units in brackets/parentheses stripped",
+      "pd.read_csv(comment='#', header=None, names=...)",
+      "X = theta1..theta8 (control drum angles, rad)",
+      "Y = fluxQ1..fluxQ4 (quadrant neutron flux) as declared outputs in the pyMAISE HTGR benchmark",
+      "dropped: sample, k, k_uncert, cpu_time, runtime, fissQ*, fissEQ*, all *_runcert* columns (other outcomes / Monte Carlo uncertainties / run diagnostics)"
+    ]
+  },
+  "license": "MIT repository licence (MicroControl), data hosted with credit; pyMAISE copy CC BY 4.0",
+  "source_papers": [
+    {
+      "title": "Multiobjective optimization of nuclear microreactor reactivity control system operation with swarm and evolutionary algorithms",
+      "authors": "D. Price, M. I. Radaideh, B. Kochunas",
+      "year": 2022,
+      "arxiv_id": null,
+      "doi": "10.1016/j.nucengdes.2022.111776",
+      "url": "https://github.com/deanrp2/MicroControl"
+    },
+    {
+      "title": "pyMAISE benchmark: HTGR Micro-Core Quadrant Power",
+      "authors": "P. Myers, N. Dianatdar, M. I. Radaideh",
+      "year": 2024,
+      "arxiv_id": "2402.09440",
+      "doi": "10.5281/zenodo.20140559",
+      "url": "https://pymaise.readthedocs.io/en/latest/benchmarks/HTGR_microreactor.html"
+    }
+  ],
+  "target_provenance": {
+    "quote": "Input theta1 : Angle of control drum in quadrant 1 (radians) ... theta8 ... Output fluxQ1 : Neutron flux in quadrant 1 ... fluxQ2 ... fluxQ3 ... fluxQ4 : Neutron flux in quadrant 4. ... Using machine learning (ML), we aim to predict the neutron distribution given the angles of each of the control drums",
+    "location": "https://pymaise.readthedocs.io/en/latest/benchmarks/HTGR_microreactor.html (Input/Output section)"
+  },
+  "notes": "751 Serpent Monte Carlo runs. Full-precision copy (6 significant digits) used instead of the 3-digit-rounded pyMAISE csv. The paper normalises fluxes to quadrant fractions; raw fluxes stored here.",
+  "miner": "m3_engineering_sim",
+  "verification": {
+    "timestamp": "2026-11-26T22:33:47+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 4,
+      "max_abs_target_corr": 0.32211,
+      "y_fingerprint": "e481caebe94606da",
+      "n_rows": 751,
+      "d_x": 8,
+      "d_y": 4,
+      "per_target": {
+        "target_0": {
+          "nunique": 731,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 733,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 742,
+          "finite_share": 1.0
+        },
+        "target_3": {
+          "nunique": 737,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64",
+        "target_3": "float64"
+      },
+      "shape_fingerprint": "751x8+4",
+      "content_hash_X": "e46b16e9b5e54b31",
+      "content_hash_Y": "6e0353f38b4affc0"
+    }
+  },
+  "provenance_tier": "A",
+  "audit_status": "ok_A",
+  "audit_note": "pyMAISE HTGR docs: inputs theta1..theta8, 'Output fluxQ1..fluxQ4'; data from Price et al. 2022 (MicroControl), full-precision copy.",
+  "found_via": {
+    "route": "paper-first search by m3_engineering_sim (ledger source_paper: Price, Radaideh, Kochunas 2022); data at https://github.com/deanrp2/MicroControl",
+    "paper": "Multiobjective optimization of nuclear microreactor reactivity control system operation with swarm and evolutionary algorithms (10.1016/j.nucengdes.2022.111776)",
+    "query": null
+  },
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "MIT (original repo) / CC-BY-4.0 (as-data-sets, pyMAISE copy)",
+    "url": "https://github.com/deanrp2/MicroControl/blob/main/LICENSE",
+    "retrieved": "2026-11-27"
+  }
+}

@@ -1,0 +1,13 @@
+{"dataset": "dataset_asds_kurchatov_sr90_wells", "license": "NO LICENCE STATED AT SOURCE", "reason": "no licence stated at source: no right to redistribute granted"}
+{"dataset": "dataset_asds_transonic_airfoil_cst", "license": "NO LICENCE STATED AT SOURCE (zgrey/ASAP); hosting repo lists outputs as no-licence exception", "reason": "no licence stated at source: no right to redistribute granted"}
+{"dataset": "dataset_equadratures_fan_blades", "license": "NO LICENCE STATED AT SOURCE", "reason": "no licence stated at source: no right to redistribute granted"}
+{"dataset": "dataset_equadratures_kiel_probe", "license": "NO LICENCE STATED AT SOURCE", "reason": "no licence stated at source: no right to redistribute granted"}
+{"dataset": "dataset_bayessur_gdsc_drugs", "license": "MIT + file LICENSE (package); underlying GDSC data: CC BY-NC-ND 4.0 per Sanger data usage policy", "reason": "underlying GDSC data is CC BY-NC-ND 4.0: no-derivatives forbids sharing our converted/subset copy"}
+{"dataset": "dataset_ecosis_belgian_dune_rosa_rugosa_leaf", "license": "NO LICENCE STATED AT SOURCE", "reason": "no licence stated at source: no right to redistribute granted"}
+{"dataset": "dataset_ecosis_california_leaf_traits", "license": "NO LICENCE STATED AT SOURCE", "reason": "no licence stated at source: no right to redistribute granted"}
+{"dataset": "dataset_ecosis_maize_nstress_leaf", "license": "NO LICENCE STATED AT SOURCE", "reason": "no licence stated at source: no right to redistribute granted"}
+{"dataset": "dataset_hivdb_nrti_resistance", "license": "NO LICENCE STATED AT SOURCE (publicly downloadable; cite Rhee et al. 2006)", "reason": "no licence stated at source: no right to redistribute granted"}
+{"dataset": "dataset_idrc2002_tablet_shootout", "license": "NO LICENCE STATED AT SOURCE", "reason": "no licence stated at source: no right to redistribute granted"}
+{"dataset": "dataset_qm7b_multitask", "license": "NO LICENCE STATED AT SOURCE (citation request only)", "reason": "no licence stated at source: no right to redistribute granted"}
+{"dataset": "dataset_rice_diversity_44k_traits", "license": "NO LICENCE STATED AT SOURCE (data pages); article is CC BY-NC-ND 3.0", "reason": "no licence stated at source: no right to redistribute granted"}
+{"dataset": "dataset_tomato_leaf_elements_hsi", "license": "NO LICENCE STATED AT SOURCE", "reason": "no licence stated at source: no right to redistribute granted"}

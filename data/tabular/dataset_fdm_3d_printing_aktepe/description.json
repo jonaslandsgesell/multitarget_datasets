@@ -1,0 +1,136 @@
+{
+  "dataset_id": "dataset_fdm_3d_printing_aktepe",
+  "source_id": "mendeley:zd6td6svd6.2",
+  "name": "FDM 3D printing process parameters vs tensile/hardness/roughness (Aktepe & Ergun)",
+  "task_family": "tabular",
+  "n_observations": 500,
+  "n_rows": 500,
+  "d_x": 8,
+  "d_y": 6,
+  "target_cols": [
+    "Roughness AVG",
+    "Hardness AVG",
+    "Peak Load (N)",
+    "Peak Stress (kPa)",
+    "Strain at Break (mm/mm)",
+    "Modulus (MPa)"
+  ],
+  "feature_cols": [
+    "Printer Type",
+    "Material",
+    "Layer Thickness (mm)",
+    "Infill Density (%)",
+    "Infill Pattern",
+    "Speed (mm/s)",
+    "Width (mm)",
+    "Thickness (mm)"
+  ],
+  "drop_cols": [
+    "Sample No"
+  ],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://data.mendeley.com/public-files/datasets/zd6td6svd6/files/d25c271e-dfb9-4448-99ad-25eb6a7dd965/file_downloaded"
+    ],
+    "sha256": {
+      "data.xlsx": "fc85cbbe019090c55740d86e8bb451159443fa68100cd0a7c99dbdd75330a591"
+    },
+    "archive_member": null,
+    "file_format": "xlsx (sheet 'Sayfa1')",
+    "parse_steps": "Read sheet 'Sayfa1' with header row 0 (stdlib xlsx reader); remove zero-width spaces from column names; strip whitespace in string cells; drop 'Sample No'; Y = Roughness AVG, Hardness AVG, Peak Load (N), Peak Stress (kPa), Strain at Break (mm/mm), Modulus (MPa); X = Printer Type, Material, Layer Thickness, Infill Density, Infill Pattern, Speed, Width, Thickness (categoricals kept as strings)."
+  },
+  "license": "CC BY 4.0",
+  "source_papers": [
+    {
+      "title": "HMQ-ES-Stack-GBR: A Hybrid Ensemble Learning Model for Mechanical and Physical Quality Prediction in FDM 3D Printing",
+      "authors": "E. Aktepe, U. Ergun",
+      "year": 2026,
+      "arxiv_id": null,
+      "doi": "10.3390/mi17070859",
+      "url": "https://doi.org/10.3390/mi17070859"
+    },
+    {
+      "title": "FDM 3D Printing Dataset: Printer Type, Materials, Process Parameters, and Tensile, Hardness and Roughness Test Results (Mendeley Data v2)",
+      "authors": "E. Aktepe, U. Ergun",
+      "year": 2026,
+      "arxiv_id": null,
+      "doi": "10.17632/zd6td6svd6.2",
+      "url": "https://data.mendeley.com/datasets/zd6td6svd6/2"
+    }
+  ],
+  "target_provenance": {
+    "quote": "1. Input / Process Parameters: Printer Type ... Material Types ... Layer Thickness ... Infill Density ... Infill Pattern ... Printing Speed ... Specimen Dimensions: Width (mm) and Thickness (mm). 2. Output / Characterization Results: Surface Roughness (Roughness AVG - um) ... Hardness (Hardness AVG) ... Tensile Properties: Peak Load (N), Peak Stress (kPa), Strain at Break (mm/mm), and Elastic Modulus (MPa).",
+    "location": "https://data.mendeley.com/datasets/zd6td6svd6/2 (dataset description, 'Dataset Structure & Parameters')"
+  },
+  "notes": "500 experimental FDM runs, 10 filaments, 15 infill patterns. Peak Stress is Peak Load divided by measured cross-section (Width x Thickness are features), so it is related but not a linear function of the other targets.",
+  "miner": "m6_process_energy_repo",
+  "verification": {
+    "timestamp": "2026-11-26T22:35:34+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 6,
+      "max_abs_target_corr": 0.97221,
+      "y_fingerprint": "3eb2b69661ea5630",
+      "n_rows": 500,
+      "d_x": 8,
+      "d_y": 6,
+      "per_target": {
+        "target_0": {
+          "nunique": 477,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 215,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 500,
+          "finite_share": 1.0
+        },
+        "target_3": {
+          "nunique": 500,
+          "finite_share": 1.0
+        },
+        "target_4": {
+          "nunique": 72,
+          "finite_share": 0.906
+        },
+        "target_5": {
+          "nunique": 500,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64",
+        "target_3": "float64",
+        "target_4": "float64",
+        "target_5": "float64"
+      },
+      "shape_fingerprint": "500x8+6",
+      "content_hash_X": "a7d05c0ed7b5e39b",
+      "content_hash_Y": "24f3db9c79216c4b"
+    }
+  },
+  "provenance_tier": "A",
+  "audit_status": "ok_A",
+  "audit_note": "Mendeley zd6td6svd6 description section '2. Output / Characterization Results' lists roughness, hardness, peak load, peak stress, strain at break, modulus.",
+  "found_via": {
+    "route": "paper-first search by m6_process_energy_repo (ledger source_paper: 10.3390/mi17070859); data at https://data.mendeley.com/datasets/zd6td6svd6/2",
+    "paper": "HMQ-ES-Stack-GBR: A Hybrid Ensemble Learning Model for Mechanical and Physical Quality Prediction in FDM 3D Printing (10.3390/mi17070859)",
+    "query": null
+  },
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "CC-BY-4.0",
+    "url": "https://data.mendeley.com/datasets/zd6td6svd6/2",
+    "retrieved": "2026-11-27"
+  }
+}

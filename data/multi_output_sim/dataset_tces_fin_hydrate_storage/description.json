@@ -1,0 +1,100 @@
+{
+  "dataset_id": "dataset_tces_fin_hydrate_storage",
+  "source_id": "mendeley:69k294mhkh.1",
+  "name": "Branched-fin salt-hydrate TCES module COMSOL surrogate dataset (320 cases)",
+  "task_family": "multi_output_sim",
+  "n_observations": 320,
+  "n_rows": 320,
+  "d_x": 6,
+  "d_y": 2,
+  "target_cols": [
+    "Q(J/m)",
+    "P(W/m)"
+  ],
+  "feature_cols": [
+    "a",
+    "b",
+    "c",
+    "d1",
+    "d2",
+    "d3"
+  ],
+  "drop_cols": [],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://data.mendeley.com/public-files/datasets/69k294mhkh/files/8758ae91-ec01-448e-bf5f-bec773228e6b/file_downloaded"
+    ],
+    "sha256": {
+      "data.zip": "223c1fa66ab29f429128608fb81e72d1cd1ef56c574a8e6b83c2f08acfbb066c"
+    },
+    "archive_member": "TCES surrogate dataset 320cases/dataset.xlsx",
+    "file_format": "zip -> xlsx (Sheet1)",
+    "parse_steps": "Read zip member 'TCES surrogate dataset 320cases/dataset.xlsx' (ignore __MACOSX); Sheet1 header row 0; X = a, b, c, d1, d2, d3 (fin geometry); Y = Q(J/m) heat storage capacity, P(W/m) time-averaged thermal power."
+  },
+  "license": "CC BY 4.0",
+  "source_papers": [
+    {
+      "title": "Dataset for surrogate-assisted multi-objective optimization of fin geometries in hydrate-based thermochemical energy storage (Mendeley Data)",
+      "authors": "dataset authors (Mendeley Data 69k294mhkh)",
+      "year": null,
+      "arxiv_id": null,
+      "doi": "10.17632/69k294mhkh.1",
+      "url": "https://data.mendeley.com/datasets/69k294mhkh/1"
+    }
+  ],
+  "target_provenance": {
+    "quote": "1. Geometric input parameters ... 2. Thermal performance outputs. The outputs are obtained from high-fidelity finite-element simulations and include: - Q : total heat storage capacity - P : time-averaged thermal power",
+    "location": "readme.rtf inside 'TCES surrogate dataset 320-case.zip', https://data.mendeley.com/datasets/69k294mhkh/1"
+  },
+  "notes": "COMSOL 2D-axisymmetric simulations; per-unit-depth quantities. readme says Q in kJ/m but the column header says J/m; values kept as published.",
+  "miner": "m6_process_energy_repo",
+  "verification": {
+    "timestamp": "2026-11-26T22:35:59+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 2,
+      "max_abs_target_corr": 0.40453,
+      "y_fingerprint": "96c6620906dba8e3",
+      "n_rows": 320,
+      "d_x": 6,
+      "d_y": 2,
+      "per_target": {
+        "target_0": {
+          "nunique": 316,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 320,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64"
+      },
+      "shape_fingerprint": "320x6+2",
+      "content_hash_X": "8cb4d49d070d3462",
+      "content_hash_Y": "376bf4a3b9c06218"
+    }
+  },
+  "provenance_tier": "A",
+  "audit_status": "ok_A",
+  "audit_note": "readme.rtf: '2. Thermal performance outputs ... Q: total heat storage capacity, P: time-averaged thermal power' from FE simulations.",
+  "found_via": {
+    "route": "paper-first search by m6_process_energy_repo (ledger source_paper: Mendeley 69k294mhkh); data at https://data.mendeley.com/datasets/69k294mhkh/1",
+    "paper": "Dataset for surrogate-assisted multi-objective optimization of fin geometries in hydrate-based thermochemical energy storage (Mendeley Data) (10.17632/69k294mhkh.1)",
+    "query": null
+  },
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "CC BY 4.0",
+    "url": "https://data.mendeley.com/datasets/69k294mhkh/1",
+    "retrieved": "2026-11-27"
+  }
+}

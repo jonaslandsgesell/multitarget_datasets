@@ -1,0 +1,121 @@
+{
+  "dataset_id": "dataset_uci_optical_interconnection",
+  "source_id": "uci:449",
+  "name": "Optical Interconnection Network performance",
+  "task_family": "multi_output_sim",
+  "n_observations": 640,
+  "n_rows": 640,
+  "d_x": 5,
+  "d_y": 5,
+  "target_cols": [
+    "Processor Utilization",
+    "Channel Waiting Time",
+    "Input Waiting Time",
+    "Network Response Time",
+    "Channel Utilization"
+  ],
+  "feature_cols": [
+    "Node Number",
+    "Thread Number",
+    "Spatial Distribution",
+    "Temporal Distribution",
+    "T/R"
+  ],
+  "drop_cols": [],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://archive.ics.uci.edu/static/public/449/optical+interconnection+network.zip"
+    ],
+    "sha256": {
+      "oin.zip": "e9f45052ecb47c406d1f201d6c7e0aac7fe8a02568266a1f1d93002f7d2907af"
+    },
+    "archive_member": "optical_interconnection_network.csv",
+    "file_format": "zip > csv (';' separated, decimal ',')",
+    "parse_steps": [
+      "pd.read_csv(sep=';', decimal=',')",
+      "strip column names; drop empty trailing 'Unnamed' columns and all-empty rows",
+      "features: Node Number, Thread Number, Spatial Distribution, Temporal Distribution, T/R; targets: the 5 simulated performance measures"
+    ]
+  },
+  "license": "CC BY 4.0 (UCI)",
+  "source_papers": [
+    {
+      "title": "A hybrid congestion control algorithm for broadcast-based architectures with multiple input queues",
+      "authors": "C. I. Aci, M. F. Akay",
+      "year": 2015,
+      "arxiv_id": null,
+      "doi": "10.1007/s11227-015-1384-1",
+      "url": "https://archive.ics.uci.edu/dataset/449"
+    }
+  ],
+  "target_provenance": {
+    "quote": "All simulations have done under the software named OPNET Modeler... The performance of the network is evaluated using synthetic traffic workloads... Processor Utilization: The average processor utilization measures the percent of time that threads are running... Channel Waiting Time... Input Waiting Time... Network Response Time... Channel Utilization",
+    "location": "https://archive.ics.uci.edu/dataset/449 (Dataset + Variable information): 5 simulation settings (node number, thread number, spatial/temporal distribution, T/R) and 5 measured performance metrics"
+  },
+  "notes": "OPNET simulation; inputs are the simulation configuration, outputs are the 5 measured performance metrics. n=640.",
+  "miner": "m3_engineering_sim",
+  "verification": {
+    "timestamp": "2026-11-26T22:33:27+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 5,
+      "max_abs_target_corr": 0.71367,
+      "y_fingerprint": "ab6bf7a440e38ad8",
+      "n_rows": 640,
+      "d_x": 5,
+      "d_y": 5,
+      "per_target": {
+        "target_0": {
+          "nunique": 624,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 640,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 640,
+          "finite_share": 1.0
+        },
+        "target_3": {
+          "nunique": 640,
+          "finite_share": 1.0
+        },
+        "target_4": {
+          "nunique": 627,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64",
+        "target_3": "float64",
+        "target_4": "float64"
+      },
+      "shape_fingerprint": "640x5+5",
+      "content_hash_X": "7e7e973a51bd06bd",
+      "content_hash_Y": "08bd785426ed2f00"
+    }
+  },
+  "provenance_tier": "A",
+  "audit_status": "ok_A",
+  "audit_note": "UCI 449 describes 5 simulation settings and 5 measured OPNET performance metrics (processor utilization, waiting times, response time, channel utilization) as the evaluated outputs.",
+  "found_via": {
+    "route": "paper-first search by m3_engineering_sim (ledger source_paper: Aci & Akay 2015); data at https://archive.ics.uci.edu/dataset/449",
+    "paper": "A hybrid congestion control algorithm for broadcast-based architectures with multiple input queues (10.1007/s11227-015-1384-1)",
+    "query": null
+  },
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "CC BY 4.0",
+    "url": "https://archive.ics.uci.edu/dataset/449/optical+interconnection+network",
+    "retrieved": "2026-11-27"
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "dataset_id": "dataset_rrr_combo17_galaxy_izenman",
+  "source_id": "cran:rrr/data/COMBO17.rda",
+  "name": "COMBO-17 galaxies: 6 R-band/redshift responses vs 23 band magnitudes (Izenman RRR example)",
+  "task_family": "tabular",
+  "n_observations": 3438,
+  "n_rows": 3438,
+  "d_x": 23,
+  "d_y": 6,
+  "target_cols": [
+    "Rmag",
+    "ApDRmag",
+    "mumax",
+    "Mcz",
+    "MCzml",
+    "chi2red"
+  ],
+  "feature_cols": [
+    "UjMAG",
+    "BjMAG",
+    "VjMAG",
+    "usMAG",
+    "gsMAG",
+    "rsMAG",
+    "UbMAG",
+    "BbMAG",
+    "VnMAG",
+    "S280MAG",
+    "W420FE",
+    "W462FE",
+    "W485FD",
+    "W518FE",
+    "W571FS",
+    "W604FE",
+    "W646FD",
+    "W696FE",
+    "W753FE",
+    "W815FS",
+    "W856FD",
+    "W914FD",
+    "W914FE"
+  ],
+  "drop_cols": [
+    "Nr",
+    "e.* (measurement errors)",
+    "UFS",
+    "BFS",
+    "VFD",
+    "RFS",
+    "IFD"
+  ],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://github.com/cran/rrr/raw/630da34520b04ac204e02e496630222d031c7b51/data/COMBO17.rda"
+    ],
+    "sha256": [
+      "e28c8aa29f63de5ce8f9ae6cfcd0e88249101678729a08722b7dfc8f17febf61"
+    ],
+    "archive_member": null,
+    "file_format": "R .rda (XDR serialization, compressed)",
+    "parse_steps": [
+      "parse with pure-python read_rda(); object 'COMBO17' (data.frame 3462x65)",
+      "as in the rrr vignette: drop measurement-error columns (names starting 'e.'), 'Nr' (object ID) and the columns UFS..IFD (5 redundant flux columns); rows with any NaN in any of the 65 original columns are dropped first (as in Pintado et al.: 'no missing values for any of the 65 variables') -> 3438 galaxies",
+      "targets = Rmag, ApDRmag, mumax, Mcz, MCzml, chi2red (Izenman's q=6 responses)",
+      "features = the remaining 23 columns (10 absolute magnitudes UjMAG..S280MAG and 13 observed band fluxes W420FE..W914FE)",
+      "Drop rows where all targets are NaN; cast targets to float; rename to target_0..target_{d-1} in target_cols order."
+    ]
+  },
+  "license": "GPL-2 (CRAN package rrr); COMBO-17 catalogue public (Wolf et al. 2004)",
+  "source_papers": [
+    {
+      "title": "Uncertainty Quantification in Bayesian Reduced-Rank Sparse Regressions",
+      "authors": "M.F. Pintado, M. Iacopini, L. Rossini, A.Y. Shestopaloff",
+      "year": 2023,
+      "arxiv_id": "2306.01521",
+      "doi": null,
+      "url": "https://arxiv.org/abs/2306.01521"
+    },
+    {
+      "title": "Modern Multivariate Statistical Techniques: Regression, Classification, and Manifold Learning",
+      "authors": "Alan J. Izenman",
+      "year": 2008,
+      "arxiv_id": null,
+      "doi": "10.1007/978-0-387-78189-1",
+      "url": null
+    },
+    {
+      "title": "A catalogue of the Chandra Deep Field South with multi-colour classification and photometric redshifts from COMBO-17",
+      "authors": "C. Wolf et al.",
+      "year": 2004,
+      "arxiv_id": "astro-ph/0403666",
+      "doi": "10.1051/0004-6361:20040034",
+      "url": null
+    }
+  ],
+  "target_provenance": {
+    "quote": "We restrict the analysis to 3,438 objects, all classified as 'Galaxies' by Wolf et al. (2004), and with no missing values for any of the 65 variables. The measurement errors and five redundant variables were omitted, resulting in a total of 29 variables divided into p = 23 covariates and q = 6 responses, as done in Izenman (2008). Regarding the covariates, 10 variables correspond to the absolute magnitudes of the galaxy in 10 bands, while the remaining variables are the observed brightness in 13 bands across the range 420-915 nm. Meanwhile, the responses are the total R-band magnitude, the aperture difference of the R-band, the central surface brightness in the R-band, two redshift estimates, and the reduced chi-squared value of the best-fitting template galaxy spectrum.",
+    "location": "https://arxiv.org/html/2306.01521 Sec. 5.2 'COMBO-17 galaxy photometric data'; rrr vignette (galaxy_y <- select(galaxy, Rmag:chi2red)) https://github.com/cran/rrr/blob/master/vignettes/rrr.Rmd"
+  },
+  "notes": "Observational astronomy catalogue (measured data). 2nd dataset from package rrr (1st: tobacco). Mcz and MCzml are two redshift estimates (declared separately by the source).",
+  "miner": "m10_multivariate_stats",
+  "found_via": {
+    "route": "arXiv API search 'reduced-rank regression' + 'real data' -> arXiv HTML real-data section",
+    "paper": "Pintado et al. (2023) Uncertainty Quantification in Bayesian Reduced-Rank Sparse Regressions, arXiv:2306.01521",
+    "query": "abs:\"reduced-rank regression\" AND abs:\"real data\""
+  },
+  "provenance_tier": "B",
+  "verification": {
+    "timestamp": "2026-11-26T23:08:14+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 6,
+      "max_abs_target_corr": 0.93225,
+      "y_fingerprint": "f4af2bb4ca1c0e64",
+      "n_rows": 3438,
+      "d_x": 23,
+      "d_y": 6,
+      "per_target": {
+        "target_0": {
+          "nunique": 2504,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 1444,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 2113,
+          "finite_share": 1.0
+        },
+        "target_3": {
+          "nunique": 1052,
+          "finite_share": 1.0
+        },
+        "target_4": {
+          "nunique": 1050,
+          "finite_share": 1.0
+        },
+        "target_5": {
+          "nunique": 319,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64",
+        "target_3": "float64",
+        "target_4": "float64",
+        "target_5": "float64"
+      },
+      "shape_fingerprint": "3438x23+6",
+      "content_hash_X": "ef8ec9f3ab17b0da",
+      "content_hash_Y": "3564557f24d74b8e"
+    }
+  },
+  "audit_status": "ok_B",
+  "audit_note": "Verified in arXiv:2306.01521 Sec 5.2: '29 variables divided into p=23 covariates and q=6 responses, as done in Izenman (2008)'; responses are total R mag, aperture difference, central surface brightness, two redshift estimates, reduced chi2 = the stored 6. rrr cap: 2 of 3 (with tobacco).",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "GPL-3 (package licence)",
+    "url": "CRAN",
+    "retrieved": "2026-11-27"
+  }
+}

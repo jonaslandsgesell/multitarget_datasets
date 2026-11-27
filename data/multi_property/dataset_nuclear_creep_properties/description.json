@@ -1,0 +1,175 @@
+{
+  "dataset_id": "dataset_nuclear_creep_properties",
+  "source_id": "materialscloud:s60kq-qg914",
+  "name": "Creep dataset of nuclear structural materials (rupture life, minimum creep rate, strain to rupture)",
+  "task_family": "multi_property",
+  "n_observations": 779,
+  "n_rows": 779,
+  "d_x": 60,
+  "d_y": 3,
+  "target_cols": [
+    "Creep Rupture Life (h)",
+    "Minimum Creep Rate (%/h)",
+    "Strain to Rupture (%)"
+  ],
+  "feature_cols": [
+    "Alloy Group",
+    "Alloy Designation",
+    "Alloy Grade",
+    "Class",
+    "C, wt.%",
+    "Si, wt.%",
+    "Mn, wt.%",
+    "P, wt.%",
+    "S, wt.%",
+    "Ni, wt.%",
+    "Cr, wt.%",
+    "Mo, wt.%",
+    "Al, wt.%",
+    "N, wt.%",
+    "Ti, wt.%",
+    "Fe, wt.%",
+    "Nb, wt.%",
+    "B, wt.%",
+    "Cu, wt.%",
+    "V, wt.%",
+    "Mg, wt.%",
+    "Y, wt.%",
+    "Zr, wt.%",
+    "Zn, wt.%",
+    "W, wt.%",
+    "Sn, wt.%",
+    "Co, wt.%",
+    "O, wt.%",
+    "Ta, wt.%",
+    "H, wt.%",
+    "Manufacturing",
+    "Treatment",
+    "Treatment categories",
+    "Treatment temperature, C",
+    "Post treatment temperature, C",
+    "Post treatment time, h",
+    "Cooling",
+    "Finishing process",
+    "Microstructure",
+    "Morphology",
+    "Grain size (\u00ce\u00bcm)",
+    "Irradiation Dose",
+    "Irradiation Temperature",
+    "Irradiated Specimen",
+    "Irradiation Time (h)",
+    "Specimen Stock Type",
+    "Specimen Shape",
+    "Specimen Size",
+    "Creep Test Type",
+    "Length (mm)",
+    "Thickness (mm)",
+    "Fillet radius R (mm)",
+    "Width (mm)",
+    "Notch",
+    "Aspect ratio (L/w)",
+    "Aspect ratio (t/w)",
+    "Creep Test Type.1",
+    "Stress (Mpa)",
+    "Temperature of Creep Test (C)",
+    "Vacuum"
+  ],
+  "drop_cols": [
+    "Reference",
+    "Heat",
+    "Reduction of Area (%)",
+    "Time (h)",
+    "Strain (%)",
+    "Comments and Notes",
+    "Sample Identiefiers",
+    "Source"
+  ],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://archive.materialscloud.org/api/records/s60kq-qg914/files/Creep_Data.csv/content",
+      "https://archive.materialscloud.org/api/records/s60kq-qg914/files/Column_Descriptions.csv/content"
+    ],
+    "local_files": [
+      "Creep_Data.csv",
+      "Column_Descriptions.csv"
+    ],
+    "sha256": {
+      "Creep_Data.csv": "51d37980b17bda2905fbced5b3c7a80dfc6b34f69030ab35cfb4de971fce8642",
+      "Column_Descriptions.csv": "435160a3f2c6a1e4636fcb6a684f08168ecd9e8cd461e0e67f91299339f89a5c"
+    },
+    "archive_member": null,
+    "file_format": "csv (latin-1) with a group-header row and a column-name row",
+    "parse_steps": "pd.read_csv(encoding='latin1', header=1); strip names; coerce the three targets to numeric; keep rows with at least 2 of the 3 targets (779 of 1413; single-property records would leave strain to rupture <50% populated); X = alloy group/designation/grade/class, composition (wt.%), manufacturing/treatment/cooling/finishing/microstructure/morphology, grain size, irradiation, specimen stock/shape/size/test type and dimensions, notch, aspect ratios, creep test type, stress, test temperature, vacuum; columns cast to float when >=90% of non-missing cells are numeric else string. Dropped: references/IDs/notes, reduction of area (sparse other outcome), interrupted-test time/strain (outcomes)."
+  },
+  "license": "CC BY 4.0",
+  "source_papers": [
+    {
+      "title": "Creep dataset from peer-reviewed literature of nuclear structural materials",
+      "authors": "Materials Cloud Archive record s60kq-qg914",
+      "year": 2025,
+      "arxiv_id": null,
+      "doi": null,
+      "url": "https://archive.materialscloud.org/records/s60kq-qg914"
+    }
+  ],
+  "target_provenance": {
+    "quote": "The compiled database contains 1,413 creep testing records covering parameters that include alloy type and grade, chemical composition, thermal and mechanical treatment history, irradiation conditions, specimen geometry and dimensions, and measured creep properties. Column descriptions: Creep Rupture Life (h): Time it takes for specimen to rupture; Minimum Creep Rate: steady-state creep rate; Strain to Rupture (%)",
+    "location": "https://archive.materialscloud.org/records/s60kq-qg914 (description) and Column_Descriptions.csv; header group 'Creep properties'"
+  },
+  "notes": "Rupture life and minimum creep rate span orders of magnitude (heavy-tailed); left untransformed. Same group as the sub-sized tensile dataset but a separate published dataset with different targets.",
+  "miner": "m2_materials_chem",
+  "verification": {
+    "timestamp": "2026-11-26T22:32:59+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 3,
+      "max_abs_target_corr": 0.19661,
+      "y_fingerprint": "34831f9f7e4d2a13",
+      "n_rows": 779,
+      "d_x": 60,
+      "d_y": 3,
+      "per_target": {
+        "target_0": {
+          "nunique": 642,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 436,
+          "finite_share": 0.8036
+        },
+        "target_2": {
+          "nunique": 335,
+          "finite_share": 0.6303
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64"
+      },
+      "shape_fingerprint": "779x60+3",
+      "content_hash_X": "251a619c46b8cf72",
+      "content_hash_Y": "66efc838876a36ce"
+    }
+  },
+  "provenance_tier": "A",
+  "audit_status": "ok_A",
+  "audit_note": "Materials Cloud record and Column_Descriptions.csv group 'measured creep properties' (rupture life, minimum creep rate, strain to rupture) versus alloy/treatment/test conditions.",
+  "found_via": {
+    "route": "paper-first search by m2_materials_chem (ledger source_paper: Materials Cloud s60kq-qg914); data at https://archive.materialscloud.org/records/s60kq-qg914",
+    "paper": "Creep dataset from peer-reviewed literature of nuclear structural materials (https://archive.materialscloud.org/records/s60kq-qg914)",
+    "query": null
+  },
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "Creative Commons Attribution 4.0 International (cc-by-4.0)",
+    "url": "Materials",
+    "retrieved": "2026-11-27"
+  }
+}

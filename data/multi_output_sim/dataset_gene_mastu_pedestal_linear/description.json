@@ -1,0 +1,133 @@
+{
+  "dataset_id": "dataset_gene_mastu_pedestal_linear",
+  "source_id": "zenodo:21937872",
+  "name": "Local linear GENE gyrokinetic simulations of the MAST-U pedestal (growth rate, frequency, transport ratios)",
+  "task_family": "multi_output_sim",
+  "n_observations": 7434,
+  "n_rows": 7434,
+  "d_x": 17,
+  "d_y": 4,
+  "target_cols": [
+    "gamma",
+    "omega",
+    "D_e/Chi_e",
+    "Chi_i/Chi_e"
+  ],
+  "feature_cols": [
+    "x0",
+    "kymin",
+    "beta",
+    "coll",
+    "q0",
+    "shat",
+    "rhostar",
+    "dpdx_pm",
+    "Bref",
+    "Tref",
+    "nref",
+    "Lref",
+    "omn_e",
+    "omt_e",
+    "omn_i",
+    "omt_i",
+    "omegatorref"
+  ],
+  "drop_cols": [
+    "sample_id",
+    "pred_mhmlp_gamma",
+    "pred_mhmlp_omega",
+    "pred_mhmlp_Chi_i/Chi_e",
+    "pred_mhmlp_D_e/Chi_e",
+    "class_omega_name",
+    "pred_classreg_omega",
+    "pred_classreg_Chi_i/Chi_e",
+    "pred_classreg_D_e/Chi_e"
+  ],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://zenodo.org/api/records/21937872/files/gene_nn_mastu_db_v1.0.0.csv/content"
+    ],
+    "sha256": {
+      "data.csv": "028386090a002b9716f1ec1d318d22c671297519658f4393261c147fe7691295"
+    },
+    "archive_member": null,
+    "file_format": "csv",
+    "parse_steps": "pd.read_csv(gene_nn_mastu_db_v1.0.0.csv); Y = gamma, omega, D_e/Chi_e, Chi_i/Chi_e (true GENE outputs); X = x0, kymin, beta, coll, q0, shat, rhostar, dpdx_pm, Bref, Tref, nref, Lref, omn_e, omt_e, omn_i, omt_i, omegatorref; dropped sample_id and all surrogate-model prediction columns (pred_*, class_omega_name) to avoid leakage."
+  },
+  "license": "CC BY 4.0",
+  "source_papers": [
+    {
+      "title": "Dataset of local linear GENE simulation parameters, outputs, and surrogate-model predictions (Zenodo)",
+      "authors": "dataset authors (Zenodo 21937872)",
+      "year": 2026,
+      "arxiv_id": null,
+      "doi": "10.5281/zenodo.21937872",
+      "url": "https://zenodo.org/records/21937872"
+    }
+  ],
+  "target_provenance": {
+    "quote": "The true GENE outputs included in the dataset are the linear growth rate gamma, real frequency omega, and the transport ratios D_e/Chi_e and Chi_i/Chi_e. ... The MH-MLP predicts gamma, omega, D_e/Chi_e, and Chi_i/Chi_e.",
+    "location": "https://zenodo.org/records/21937872 (record description)"
+  },
+  "notes": "7434 flux-tube simulations; rows sharing sample_id come from the same pedestal equilibrium at different x0/kymin (group structure; sample_id dropped but rows kept in file order).",
+  "miner": "m6_process_energy_repo",
+  "verification": {
+    "timestamp": "2026-11-26T22:36:13+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 4,
+      "max_abs_target_corr": 0.68655,
+      "y_fingerprint": "c7928fb5af96f853",
+      "n_rows": 7434,
+      "d_x": 17,
+      "d_y": 4,
+      "per_target": {
+        "target_0": {
+          "nunique": 3637,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 6126,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 7318,
+          "finite_share": 1.0
+        },
+        "target_3": {
+          "nunique": 7318,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64",
+        "target_3": "float64"
+      },
+      "shape_fingerprint": "7434x17+4",
+      "content_hash_X": "b8d5905cb7a36503",
+      "content_hash_Y": "96ed05d6cb991610"
+    }
+  },
+  "provenance_tier": "A",
+  "audit_status": "ok_A",
+  "audit_note": "Zenodo 21937872: 'The true GENE outputs included in the dataset are gamma, omega, D_e/Chi_e and Chi_i/Chi_e'.",
+  "found_via": {
+    "route": "paper-first search by m6_process_energy_repo (ledger source_paper: Zenodo 21937872); data at https://zenodo.org/records/21937872",
+    "paper": "Dataset of local linear GENE simulation parameters, outputs, and surrogate-model predictions (Zenodo) (10.5281/zenodo.21937872)",
+    "query": null
+  },
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "CC-BY-4.0",
+    "url": "https://zenodo.org/records/21937872",
+    "retrieved": "2026-11-27"
+  }
+}

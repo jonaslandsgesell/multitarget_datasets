@@ -1,0 +1,182 @@
+{
+  "dataset_id": "dataset_asds_kaesbach_catchment_flow",
+  "source_id": "github:paulcon/as-data-sets@a463bb3/hydrology_subsurface_geoscience/Kaesbach_Catchment_Subsurface_Flow",
+  "name": "Kaesbach catchment HydroGeoSphere subsurface-flow ensemble (Erdal & Cirpka 2019)",
+  "task_family": "multi_output_sim",
+  "n_observations": 10050,
+  "n_rows": 10050,
+  "d_x": 32,
+  "d_y": 9,
+  "target_cols": [
+    "flooding",
+    "discharge_gauge_C",
+    "flow_stream_A",
+    "flow_stream_B",
+    "ratio_stream_to_recharge",
+    "net_boundary_outflow",
+    "residence_time_ku",
+    "residence_time_km1",
+    "residence_time_km1w"
+  ],
+  "feature_cols": [
+    "bottom_head_offset",
+    "fault_offset",
+    "contact_offset_ku_km1",
+    "km1w_thickness",
+    "K_km1w",
+    "aniso_km1w",
+    "K_ku",
+    "aniso_ku",
+    "K_km1",
+    "aniso_km1",
+    "K_mo",
+    "K_Q",
+    "alpha_km1w",
+    "alpha_ku",
+    "alpha_km1",
+    "alpha_mo",
+    "alpha_Q",
+    "n_km1w",
+    "n_ku",
+    "n_km1",
+    "n_mo",
+    "n_Q",
+    "Ss_km1w",
+    "Ss_ku",
+    "Ss_km1",
+    "Ss_mo",
+    "Ss_Q",
+    "riverbed_thickness",
+    "cauchy_head",
+    "recharge_crop",
+    "recharge_grass",
+    "recharge_forest"
+  ],
+  "drop_cols": [],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://raw.githubusercontent.com/paulcon/as-data-sets/a463bb39f4b7602c697a0cb2d3465259a8ef8a50/hydrology_subsurface_geoscience/Kaesbach_Catchment_Subsurface_Flow/inputs_unit.csv",
+      "https://raw.githubusercontent.com/paulcon/as-data-sets/a463bb39f4b7602c697a0cb2d3465259a8ef8a50/hydrology_subsurface_geoscience/Kaesbach_Catchment_Subsurface_Flow/outputs.csv"
+    ],
+    "sha256": {
+      "inputs_unit.csv": "da74f6c6f163ebcacb7bc8f7d5edddf48a0416d8fa3cde2f4030262db9d37d7a",
+      "outputs.csv": "26491540f60f4eb0b20aa08facbbbfb15ef0ca0081a1f1b6bccf96e05229e1e2"
+    },
+    "archive_member": null,
+    "file_format": "csv with leading '#' comment lines (last = column names with units)",
+    "parse_steps": [
+      "column names from the last '#' line (units in brackets/parentheses stripped); pd.read_csv(path, comment='#', header=None, names=...)",
+      "X = 32 inputs of inputs_unit.csv (authors' Rorg, unit coordinate u in [0,1])",
+      "Y = all 9 outputs of outputs.csv (authors' obsMTRX), values unchanged (zeros stored as -0.0 kept; residence times in the authors' stored unit, yr = value/17520)"
+    ]
+  },
+  "license": "CC BY 4.0",
+  "source_papers": [
+    {
+      "title": "Global sensitivity analysis and adaptive stochastic sampling of a subsurface-flow model using active subspaces",
+      "authors": "D. Erdal, O. A. Cirpka",
+      "year": 2019,
+      "arxiv_id": null,
+      "doi": "10.5194/hess-23-3787-2019",
+      "url": "https://doi.org/10.5194/hess-23-3787-2019"
+    },
+    {
+      "title": "as-data-sets: active subspaces data sets (hydrology_subsurface_geoscience/Kaesbach_Catchment_Subsurface_Flow/DATA.md)",
+      "authors": "P. G. Constantine et al. (curators)",
+      "year": 2026,
+      "arxiv_id": null,
+      "doi": null,
+      "url": "https://github.com/paulcon/as-data-sets/tree/a463bb39f4b7602c697a0cb2d3465259a8ef8a50/hydrology_subsurface_geoscience/Kaesbach_Catchment_Subsurface_Flow"
+    }
+  ],
+  "target_provenance": {
+    "quote": "| `outputs.csv` | 10,050 \u00d7 9: the outputs exactly as stored by the authors (variable `obsMTRX`); row i matches row i of `inputs_unit.csv` | ... **Quantities of interest.** Discharge at gauge C and net boundary outflow (paper Fig. 6), plus residence times in ku, km1 and km1-w (Fig. 8). The other outputs define the behavioral targets.",
+    "location": "https://github.com/paulcon/as-data-sets/blob/a463bb39f4b7602c697a0cb2d3465259a8ef8a50/hydrology_subsurface_geoscience/Kaesbach_Catchment_Subsurface_Flow/DATA.md (Files table and Model / Quantities of interest)"
+  },
+  "notes": "Tier A: the 9 columns are the authors' stored output matrix obsMTRX of the HydroGeoSphere runs (supplement of HESS 23:3787); rows 501+ are adaptively sampled, so the design density is not the uniform prior.",
+  "miner": "m8_leads_followup",
+  "found_via": {
+    "route": "orchestrator lead: GitHub curated collection paulcon/as-data-sets (pinned commit a463bb3), per-dataset DATA.md read, original paper checked via DATA.md citation",
+    "paper": null,
+    "query": null
+  },
+  "provenance_tier": "A",
+  "verification": {
+    "timestamp": "2026-11-26T22:50:03+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 9,
+      "max_abs_target_corr": 0.88141,
+      "y_fingerprint": "4d7bbd030c971721",
+      "n_rows": 10050,
+      "d_x": 32,
+      "d_y": 9,
+      "per_target": {
+        "target_0": {
+          "nunique": 9658,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 10027,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 8962,
+          "finite_share": 1.0
+        },
+        "target_3": {
+          "nunique": 8989,
+          "finite_share": 1.0
+        },
+        "target_4": {
+          "nunique": 10047,
+          "finite_share": 1.0
+        },
+        "target_5": {
+          "nunique": 10050,
+          "finite_share": 1.0
+        },
+        "target_6": {
+          "nunique": 9945,
+          "finite_share": 1.0
+        },
+        "target_7": {
+          "nunique": 10031,
+          "finite_share": 1.0
+        },
+        "target_8": {
+          "nunique": 9837,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64",
+        "target_3": "float64",
+        "target_4": "float64",
+        "target_5": "float64",
+        "target_6": "float64",
+        "target_7": "float64",
+        "target_8": "float64"
+      },
+      "shape_fingerprint": "10050x32+9",
+      "content_hash_X": "69afc14e69b9cd2c",
+      "content_hash_Y": "acc593acd77a69ee"
+    }
+  },
+  "audit_status": "ok_A",
+  "audit_note": "outputs.csv is the authors' stored obsMTRX from the HESS 2019 supplement; paper names discharge, net outflow and residence times as QoIs. Borderline: other outputs are 'behavioral targets' not main QoIs.",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "CC BY 4.0 (\"This work is distributed under the Creative Commons Attribution 4.0 License\")",
+    "url": "https://hess.copernicus.org/articles/23/3787/2019/ (article and supplement title page)",
+    "retrieved": "2026-11-27"
+  }
+}

@@ -1,0 +1,62 @@
+Dataset: nyc_taxi_dropoff
+Source licence page: GitHub repo https://github.com/Vekteur/multi-output-conformal-regression (LICENSE) and NYC TLC page https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page
+Retrieved: 2026-11-27
+Licence as stated by source: MIT for the GitHub repository copy (code); NO LICENCE STATED AT SOURCE (NYC TLC page) for the underlying trip data
+Verification: VERIFIED - licence statement taken directly from the source (see below)
+Previous description.json license field: NYC TLC trip record data, public (NYC Open Data terms); repository code MIT
+Mismatch with previous description.json: partially: description.json cites NYC Open Data terms (not confirmed); repo MIT confirmed
+
+==============================================================================
+LICENCE STATEMENT AS PUBLISHED BY THE SOURCE (verbatim)
+==============================================================================
+Repository LICENSE file of Vekteur/multi-output-conformal-regression (verbatim):
+
+MIT License
+
+Copyright (c) 2024 Victor Dheur
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+This licence covers the repository (code and the redistributed copy data/wang/taxi.csv as part of the repo). The file is a copy of the taxi data used by Wang et al. (https://github.com/Zhendong-Wang/Probabilistic-Conformal-Prediction), derived from NYC TLC trip records.
+
+NYC TLC source page, statement on data (verbatim): "The data used in the attached datasets were collected and provided to the NYC Taxi and Limousine Commission (TLC) by technology providers authorized under the Taxicab & Livery Passenger Enhancement Programs (TPEP/LPEP). The trip data was not created by the TLC, and TLC makes no representations as to the accuracy of these data."
+The TLC page footer links only the generic nyc.gov Terms of use (https://www.nyc.gov/home/terms-of-use.page); the TLC page itself names NO data licence. The NYC Open Data Terms of Use page (opendata.cityofnewyork.us) could not be retrieved (HTTP 403), so the "NYC Open Data terms" claim in description.json is NOT verified.
+
+==============================================================================
+CANONICAL LICENCE TEXT: MIT License canonical text (SPDX list data)
+==============================================================================
+MIT License
+
+Copyright (c) <year> <copyright holders>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.
+

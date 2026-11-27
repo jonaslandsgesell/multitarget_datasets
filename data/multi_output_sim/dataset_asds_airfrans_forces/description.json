@@ -1,0 +1,123 @@
+{
+  "dataset_id": "dataset_asds_airfrans_forces",
+  "source_id": "github:paulcon/as-data-sets@a463bb3/aerospace_cfd/AirfRANS_Airfoil_RANS_Forces",
+  "name": "AirfRANS NACA airfoil RANS lift and drag coefficients",
+  "task_family": "multi_output_sim",
+  "n_observations": 1000,
+  "n_rows": 1000,
+  "d_x": 7,
+  "d_y": 2,
+  "target_cols": [
+    "CL",
+    "CD"
+  ],
+  "feature_cols": [
+    "family",
+    "U_inf",
+    "alpha",
+    "M_or_L",
+    "P",
+    "Q",
+    "XX"
+  ],
+  "drop_cols": [
+    "CD_p",
+    "CD_v",
+    "CL_p",
+    "CL_v",
+    "full_train",
+    "scarce_train",
+    "reynolds_train",
+    "aoa_train"
+  ],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://raw.githubusercontent.com/paulcon/as-data-sets/a463bb39f4b7602c697a0cb2d3465259a8ef8a50/aerospace_cfd/AirfRANS_Airfoil_RANS_Forces/airfrans_forces.csv"
+    ],
+    "sha256": {
+      "airfrans_forces.csv": "df97e2b8fd69d54be79b17246d7586487731ecad9c75c664fce43754092f9fe4"
+    },
+    "archive_member": null,
+    "file_format": "csv with leading '#' comment lines (last = column names with units)",
+    "parse_steps": [
+      "column names from the last '#' line (units in brackets/parentheses stripped); pd.read_csv(comment='#', header=None, names=...)",
+      "X = family, U_inf, alpha, M_or_L, P, Q (NaN for 4-digit), XX",
+      "Y = CL, CD (the paper's quantities of interest)",
+      "dropped: pressure/viscous parts CD_p, CD_v, CL_p, CL_v (CD = CD_p + CD_v, CL = CL_p + CL_v) and the four split flags"
+    ]
+  },
+  "license": "ODbL v1.0 (AirfRANS data)",
+  "source_papers": [
+    {
+      "title": "AirfRANS: High Fidelity Computational Fluid Dynamics Dataset for Approximating Reynolds-Averaged Navier-Stokes Solutions",
+      "authors": "F. Bonnet, J. A. Mazari, P. Cinnella, P. Gallinari",
+      "year": 2022,
+      "arxiv_id": "2212.07564",
+      "doi": "10.52202/068431-1705",
+      "url": "https://arxiv.org/abs/2212.07564"
+    },
+    {
+      "title": "as-data-sets: active subspaces data sets (aerospace_cfd/AirfRANS_Airfoil_RANS_Forces/DATA.md)",
+      "authors": "P. G. Constantine et al. (curators)",
+      "year": 2026,
+      "arxiv_id": null,
+      "doi": null,
+      "url": "https://github.com/paulcon/as-data-sets/tree/a463bb39f4b7602c697a0cb2d3465259a8ef8a50/aerospace_cfd/AirfRANS_Airfoil_RANS_Forces"
+    }
+  ],
+  "target_provenance": {
+    "quote": "Quantities of interest. C_D = D/q_inf and C_L = L/q_inf, q_inf = rho U_inf^2 A/2, A = 1 m^2 (p. 5), and their pressure and viscous parts.",
+    "location": "https://github.com/paulcon/as-data-sets/blob/a463bb39f4b7602c697a0cb2d3465259a8ef8a50/aerospace_cfd/AirfRANS_Airfoil_RANS_Forces/DATA.md (section 'Model', Quantities of interest)"
+  },
+  "notes": "1000 OpenFOAM k-omega SST RANS simulations; coefficients computed from the stored fields with the authors' airfrans library (force_coefficient). Components dropped to avoid an exactly rank-deficient Y.",
+  "miner": "m3_engineering_sim",
+  "verification": {
+    "timestamp": "2026-11-26T22:33:55+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 2,
+      "max_abs_target_corr": 0.74749,
+      "y_fingerprint": "4f57e8e38bdf1fa3",
+      "n_rows": 1000,
+      "d_x": 7,
+      "d_y": 2,
+      "per_target": {
+        "target_0": {
+          "nunique": 1000,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 1000,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64"
+      },
+      "shape_fingerprint": "1000x7+2",
+      "content_hash_X": "d1d21bf96ad21534",
+      "content_hash_Y": "4c4c07566f3ae628"
+    }
+  },
+  "provenance_tier": "A",
+  "audit_status": "ok_A",
+  "audit_note": "AirfRANS (NeurIPS D&B 2022) defines C_D and C_L as its quantities of interest; values computed from the released fields with the authors' airfrans library. Borderline: coefficients computed by the curator, not shipped by the creators.",
+  "found_via": {
+    "route": "paper-first search by m3_engineering_sim (ledger source_paper: Bonnet et al. 2022 NeurIPS); data at https://github.com/paulcon/as-data-sets",
+    "paper": "AirfRANS: High Fidelity Computational Fluid Dynamics Dataset for Approximating Reynolds-Averaged Navier-Stokes Solutions (2212.07564)",
+    "query": null
+  },
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "ODbL v1.0 (Open Data Commons Open Database License)",
+    "url": "https://github.com/Extrality/AirfRANS/blob/main/LICENSE",
+    "retrieved": "2026-11-27"
+  }
+}

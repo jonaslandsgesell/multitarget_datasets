@@ -1,0 +1,16 @@
+Dataset: scpf (Mulan multi-target benchmark via OpenML 41487) [mulan_scpf]
+Source licence page: https://www.openml.org/d/41487
+Retrieved: 2026-11-27
+Licence as stated by source: Public (OpenML field 'licence')
+Verification: VERIFIED - licence statement taken directly from the source (see below)
+
+==============================================================================
+SOURCE'S OWN LICENCE STATEMENT (verbatim, as retrieved)
+==============================================================================
+OpenML dataset 41487 (https://www.openml.org/d/41487; API https://www.openml.org/api/v1/json/data/41487), field values verbatim:
+  name: scpf
+  licence: "Public"
+  citation: https://link.springer.com/article/10.1007%2Fs10994-016-5546-z
+  description (excerpt): "Multivariate regression data set from: https://link.springer.com/article/10.1007%2Fs10994-016-5546-z : This is a pre-processed version of the dataset used in Kaggles ... competition ..."
+
+OpenML's 'Public' is a generic access flag, not a named licence with terms. The data is a pre-processed version of the Kaggle See Click Predict Fix competition (2013); the Kaggle competition rules/terms could not be retrieved without login. NO NAMED LICENCE STATED AT SOURCE beyond OpenML's 'Public'.

@@ -1,0 +1,149 @@
+{
+  "dataset_id": "dataset_e3sm_elm_wetland_methane",
+  "source_id": "zenodo:12738074",
+  "name": "E3SM Land Model wetland methane fluxes, CH-CHA site perturbed-parameter ensemble",
+  "task_family": "multi_output_sim",
+  "n_observations": 240,
+  "n_rows": 240,
+  "d_x": 19,
+  "d_y": 5,
+  "target_cols": [
+    "EM",
+    "PR",
+    "DF",
+    "EB",
+    "AR"
+  ],
+  "feature_cols": [
+    "Q10",
+    "beta",
+    "f_ch4",
+    "z_tau",
+    "tau_cwd",
+    "tau_l1",
+    "tau_l1_l2",
+    "tau_s1",
+    "tau_s2",
+    "tau_s3",
+    "Ce,max",
+    "f_do",
+    "p",
+    "R",
+    "r_L",
+    "F_a",
+    "K_ch4 (k_m)",
+    "K_o2",
+    "R_o,max (vmax_ch4_oxid)"
+  ],
+  "drop_cols": [
+    "Parameter"
+  ],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://zenodo.org/api/records/12738074/files/190-elm-samples.csv/content",
+      "https://zenodo.org/api/records/12738074/files/50-elm-test-samples.csv/content",
+      "https://zenodo.org/api/records/12738074/files/train_CH-CHA.csv/content"
+    ],
+    "sha256": {
+      "190-elm-samples.csv": "98483ba2f38a4f732d2a73ddc712df5546fc8ba4d13aa784107b82e480e934ec",
+      "50-elm-test-samples.csv": "337a8f2fd9cf9bb8985c17170bd754d4881606f8ad397aa1718bfd709846ebb1",
+      "train_CH-CHA.csv": "c0afc4f0d438c028694e345f6fd28bd1c2d9fa5af40758a481740f0086fe1354"
+    },
+    "archive_member": null,
+    "file_format": "CSV (header row)",
+    "parse_steps": [
+      "190-elm-samples.csv and 50-elm-test-samples.csv: pd.read_csv; drop the two bounds rows (Parameter == 'Min Val' / 'Maxval'); drop the sample-index column 'Parameter'; concatenate train then test (190 + 50 rows) -> X (19 perturbed ELM parameters, physical values); whitespace/newlines in column names collapsed to single spaces",
+      "train_CH-CHA.csv: pd.read_csv, column names stripped -> Y = EM, PR, DF, EB, AR (emission, production, diffusion, ebullition, aerenchyma CH4 fluxes), 240 rows in the same train+test order (as in the authors' gpr-fit-new.py: first 190 train, last 50 test)",
+      "a few slightly negative flux values are kept as stored"
+    ]
+  },
+  "license": "CC BY 4.0",
+  "source_papers": [
+    {
+      "title": "Machine Learning Driven Sensitivity Analysis of E3SM Land Model Parameters for Wetland Methane Emissions",
+      "authors": "S. Chinta et al. (Zenodo creator: Chinta, Sandeep)",
+      "year": 2024,
+      "arxiv_id": null,
+      "doi": null,
+      "url": "https://zenodo.org/records/12738074"
+    },
+    {
+      "title": "Dataset for 'Machine Learning Driven Sensitivity Analysis of E3SM Land Model Parameters for Wetland Methane Emissions'",
+      "authors": "S. Chinta",
+      "year": 2024,
+      "arxiv_id": null,
+      "doi": "10.5281/zenodo.12738074",
+      "url": "https://zenodo.org/records/12738074"
+    }
+  ],
+  "target_provenance": {
+    "quote": "190-elm-samples.csv : Training input perturbed parameter samples for performing ELM simulations. 50-elm-test-samples.csv : Test input perturbed parameter samples for performing ELM simulations. train_CH-CHA.csv : Contains the five ELM simulation output flux values for 240 samples (190 train + 50 test). [gpr-fit-new.py:] This file contains training and test output ELM values for 5 different fluxes in 5 columns: Emission, Production, Diffusion, Ebullition, and Aerenchyma.",
+    "location": "https://zenodo.org/records/12738074 (record description and gpr-fit-new.py comments)"
+  },
+  "notes": "Authors' ELM simulations at the CH-CHA FLUXNET-CH4 site; physical parameter values (190-elm-samples / 50-elm-test-samples) rather than the unit LHS files. PR/EB correlated 0.95 in log space.",
+  "miner": "m8_leads_followup",
+  "found_via": {
+    "route": "Zenodo API search 'sensitivity analysis training dataset electromechanics' (snowball from GPE-training-set datasets)",
+    "paper": null,
+    "query": "sensitivity analysis training dataset electromechanics"
+  },
+  "provenance_tier": "A",
+  "verification": {
+    "timestamp": "2026-11-26T22:50:38+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 5,
+      "max_abs_target_corr": 0.9645,
+      "y_fingerprint": "6a2c24a34163a28a",
+      "n_rows": 240,
+      "d_x": 19,
+      "d_y": 5,
+      "per_target": {
+        "target_0": {
+          "nunique": 239,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 234,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 238,
+          "finite_share": 1.0
+        },
+        "target_3": {
+          "nunique": 233,
+          "finite_share": 1.0
+        },
+        "target_4": {
+          "nunique": 238,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64",
+        "target_3": "float64",
+        "target_4": "float64"
+      },
+      "shape_fingerprint": "240x19+5",
+      "content_hash_X": "70cce2f4efc129ce",
+      "content_hash_Y": "154bc639a12c414b"
+    }
+  },
+  "audit_status": "ok_A",
+  "audit_note": "Authors' Zenodo 12738074 train_CH-CHA.csv holds the five ELM flux outputs (EM, PR, DF, EB, AR) per sample, as declared in the record and gpr-fit script.",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "CC-BY-4.0",
+    "url": "https://zenodo.org/records/12738074",
+    "retrieved": "2026-11-27"
+  }
+}

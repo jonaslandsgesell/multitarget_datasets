@@ -1,0 +1,129 @@
+{
+  "dataset_id": "dataset_meuse_heavy_metals",
+  "source_id": "github:edzer/sp/data/meuse.rda",
+  "name": "Meuse river floodplain topsoil heavy metals (Cd, Cu, Pb, Zn)",
+  "task_family": "tabular",
+  "n_observations": 155,
+  "n_rows": 155,
+  "d_x": 10,
+  "d_y": 4,
+  "target_cols": [
+    "cadmium",
+    "copper",
+    "lead",
+    "zinc"
+  ],
+  "feature_cols": [
+    "x",
+    "y",
+    "elev",
+    "dist",
+    "om",
+    "ffreq",
+    "soil",
+    "lime",
+    "landuse",
+    "dist.m"
+  ],
+  "drop_cols": [],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://github.com/edzer/sp/raw/eae4821e83b8b9eb5fc46c9f05bb9523747c8598/data/meuse.rda"
+    ],
+    "sha256": [
+      "851505e553ccc0bb0f3c750fdc7ab8594bc2f45e095f98e66d51e74b9ceda80e"
+    ],
+    "archive_member": null,
+    "file_format": "R .rda (XDR serialization, compressed)",
+    "parse_steps": [
+      "decompress and parse the R serialization with the pure-python read_rda() in load.py (no R needed, no code execution); object 'meuse' (data.frame 155 x 14)",
+      "targets = cadmium, copper, lead, zinc (mg/kg topsoil)",
+      "features = x, y, elev, dist, om, ffreq, soil, lime, landuse, dist.m (factors ffreq/soil/lime/landuse as strings)",
+      "Drop rows where all targets are NaN; cast targets to float; rename to target_0..target_{d-1} in target_cols order."
+    ]
+  },
+  "license": "GPL (>= 2) (R package sp data)",
+  "source_papers": [
+    {
+      "title": "Gaussian Process Regression Networks (Jura heavy-metal multi-output benchmark; Meuse is the companion heavy-metal cokriging data set)",
+      "authors": "Andrew Gordon Wilson, David A. Knowles, Zoubin Ghahramani",
+      "year": 2012,
+      "arxiv_id": "1110.4411",
+      "doi": null,
+      "url": "https://arxiv.org/abs/1110.4411"
+    },
+    {
+      "title": "Soil pollution with heavy metals - an inquiry into spatial variation, cost of mapping and the risk evaluation of copper, cadmium, lead and zinc in the floodplains of the Meuse west of Stein, the Netherlands",
+      "authors": "M.G.J. Rikken, R.P.G. Van Rijn",
+      "year": 1993,
+      "arxiv_id": null,
+      "doi": null,
+      "url": "https://github.com/edzer/sp/blob/main/man/meuse.Rd"
+    }
+  ],
+  "target_provenance": {
+    "quote": "This data set gives locations and topsoil heavy metal concentrations, along with a number of soil and landscape variables at the observation locations ... [original study:] risk evaluation of copper, cadmium, lead and zinc in the floodplains of the Meuse",
+    "location": "https://github.com/edzer/sp/blob/main/man/meuse.Rd (description, references)"
+  },
+  "notes": "Classic multivariate geostatistics (cokriging) data set; the four heavy metals are the study's response variables, soil/landscape variables are covariates. Small n=155. Zero cadmium values were shifted to 0.2 upstream.",
+  "miner": "m5_prob_mogp",
+  "verification": {
+    "timestamp": "2026-11-26T22:34:38+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 4,
+      "max_abs_target_corr": 0.95469,
+      "y_fingerprint": "81f8dac4be6b6f6c",
+      "n_rows": 155,
+      "d_x": 10,
+      "d_y": 4,
+      "per_target": {
+        "target_0": {
+          "nunique": 63,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 60,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 114,
+          "finite_share": 1.0
+        },
+        "target_3": {
+          "nunique": 140,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64",
+        "target_3": "float64"
+      },
+      "shape_fingerprint": "155x10+4",
+      "content_hash_X": "5d027d322dec3f3e",
+      "content_hash_Y": "8c11defa29c7645c"
+    }
+  },
+  "provenance_tier": "A",
+  "audit_status": "ok_A",
+  "audit_note": "sp::meuse documents topsoil heavy-metal concentrations 'along with a number of soil and landscape variables'; the original study (Rikken & Van Rijn 1993) is on heavy-metal pollution. Borderline: role implied by study design, no formal target label.",
+  "found_via": {
+    "route": "paper-first search by m5_prob_mogp (ledger source_paper: GPRN / Jura MOGP lit -> R sp meuse); data at https://github.com/edzer/sp",
+    "paper": "Gaussian Process Regression Networks (Jura heavy-metal multi-output benchmark; Meuse is the companion heavy-metal cokriging data set) (1110.4411)",
+    "query": null
+  },
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "GPL-2.0-or-later",
+    "url": "https://cran.r-project.org/web/packages/sp/index.html",
+    "retrieved": "2026-11-27"
+  }
+}

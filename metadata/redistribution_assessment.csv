@@ -1,0 +1,126 @@
+dataset_id,assessment,license_as_stated_at_source
+dataset_mulan_osales,"kept: source labels data open/public, no explicit redistribution terms",Public (OpenML 'licence' field; no further terms stated)
+dataset_airgap_windage_heat_transfer_cfd,ok: permissive (attribution/public domain),CC BY 4.0 (Creative Commons Attribution 4.0 International)
+dataset_asds_airfrans_forces,"ok: share-alike - keep licence, attribute",ODbL v1.0 (Open Data Commons Open Database License)
+dataset_asds_courtemanche_atrial_biomarkers,ok: permissive (attribution/public domain),CC BY 4.0
+dataset_asds_fourchamber_heart_pv,ok: permissive (attribution/public domain),CC BY 4.0 (cc-by-4.0)
+dataset_asds_glads_subglacial_drainage,ok: permissive (attribution/public domain),MIT (mit-license)
+dataset_asds_kaesbach_catchment_flow,ok: permissive (attribution/public domain),"CC BY 4.0 (""This work is distributed under the Creative Commons Attribution 4.0 License"")"
+dataset_asds_maleckar_atrial_biomarkers,ok: permissive (attribution/public domain),CC BY 4.0
+dataset_asds_naca0012_cl_cd,ok: permissive (attribution/public domain),"CC BY 4.0 (data), MIT (code) - paulcon/as-data-sets"
+dataset_asds_torord_ionic_calcium,ok: permissive (attribution/public domain),CC BY 4.0 (cc-by-4.0)
+dataset_cst_wearable_antenna_dualband,ok: permissive (attribution/public domain),CC-BY-4.0
+dataset_cts_cylinder_buckling_doe,ok: permissive (attribution/public domain),CC-BY-4.0
+dataset_e3sm_elm_wetland_methane,ok: permissive (attribution/public domain),CC-BY-4.0
+dataset_edboplus_virtual_kinetics,ok: permissive (attribution/public domain),MIT
+dataset_fbpic_lpa_multiobjective,ok: permissive (attribution/public domain),CC-BY-4.0
+dataset_gene_mastu_pedestal_linear,ok: permissive (attribution/public domain),CC-BY-4.0
+dataset_hip_implant_contact_fem,ok: permissive (attribution/public domain),CC-BY-4.0
+dataset_htgr_microreactor_quadrant_flux,ok: permissive (attribution/public domain),"MIT (original repo) / CC-BY-4.0 (as-data-sets, pyMAISE copy)"
+dataset_icub_dyn_2,ok: permissive (attribution/public domain),CC-BY-4.0
+dataset_kerman_office_energyplus_eui,ok: permissive (attribution/public domain),CC-BY-4.0
+dataset_nh3_h2_combustion_jsr,ok: permissive (attribution/public domain),CC BY 4.0
+dataset_nrel_fowt_fatigue_del,ok: permissive (attribution/public domain),Creative Commons Attribution 4.0 International (cc-by-4.0)
+dataset_piezo_quadfinger_harvester,ok: permissive (attribution/public domain),CC BY 4.0
+dataset_plate_bolted_natural_frequencies,ok: permissive (attribution/public domain),CC BY 4.0
+dataset_pymaise_bison_fuel_performance,ok: permissive (attribution/public domain),Creative Commons Attribution 4.0 International (cc-by-4.0)
+dataset_pymaise_neacrp_rod_ejection,ok: permissive (attribution/public domain),Creative Commons Attribution 4.0 International (cc-by-4.0)
+dataset_shanghai_residential_cooling_heating,ok: permissive (attribution/public domain),CC BY 4.0
+dataset_strocchi_circadapt_pv,ok: permissive (attribution/public domain),CC BY 4.0
+dataset_tces_fin_hydrate_storage,ok: permissive (attribution/public domain),CC BY 4.0
+dataset_u3a_cold_region_design_12obj,ok: permissive (attribution/public domain),CC BY 4.0
+dataset_uci_naval_propulsion_cbm,ok: permissive (attribution/public domain),CC BY 4.0 (UCI page); README: any commercial use prohibited
+dataset_uci_optical_interconnection,ok: permissive (attribution/public domain),CC BY 4.0
+dataset_ule_residential_ann_egy,ok: permissive (attribution/public domain),CC BY 4.0
+dataset_aflow_agl_debye_thermal_conductivity,ok: permissive (attribution/public domain),cc-by-4.0 (Creative Commons Attribution 4.0 International)
+dataset_aluminum_alloy_textmined_tensile,ok: permissive (attribution/public domain),Creative Commons Attribution 4.0 International (cc-by-4.0)
+dataset_austrian_nir_soil_spectral_library,ok: permissive (attribution/public domain),cc-by-4.0 (Creative Commons Attribution 4.0 International)
+dataset_azodi_white_spruce_gp,ok: permissive (attribution/public domain),cc-zero (CC0 1.0 Universal)
+dataset_bglr_mice_hs_traits,"ok: copyleft (GPL) - keep licence, share alike",GPL-3
+dataset_biomass_pyrolysis_bioliquid_water,ok: permissive (attribution/public domain),cc-by-4.0 (Creative Commons Attribution 4.0 International)
+dataset_brgoch_superhard_moduli,ok: permissive (attribution/public domain),MIT
+dataset_chemometrics_nir_glucose_ethanol,"ok: copyleft (GPL) - keep licence, share alike",GPL (>= 3)
+dataset_copolymer_md_properties,ok: permissive (attribution/public domain),cc-by-4.0 (Creative Commons Attribution 4.0 International)
+dataset_ecosis_angers2003_leaf,"kept: source labels data open/public, no explicit redistribution terms",Other (Open) (EcoSIS licence category; no further terms stated)
+dataset_ecosis_bnl_eight_crops_leaf,ok: permissive (attribution/public domain),ODC-By-1.0
+dataset_ecosis_cucurbita_pepo_stress,ok: permissive (attribution/public domain),CC BY (version unspecified)
+dataset_ecosis_macrophytes_photophysiology,ok: non-commercial use only (NC) - attribution; SA where marked,CC BY-NC (version unspecified)
+dataset_ecosis_nasa_fft_leaf_biochem,ok: permissive (attribution/public domain),CC BY (version unspecified)
+dataset_ecosis_neon_fresh_leaf_pigments,"ok: share-alike - keep licence, attribute",ODbL-1.0
+dataset_ecosis_ngee_arctic_teller_leaf,ok: permissive (attribution/public domain),CC BY (version unspecified)
+dataset_ecosis_pepper_leaf_n_k,"kept: source labels data open/public, no explicit redistribution terms",Other (Open) (EcoSIS licence category; no further terms stated)
+dataset_ecosis_wheat_canopy_gilat,"kept: source labels data open/public, no explicit redistribution terms",Other (Open) (EcoSIS licence category; no further terms stated)
+dataset_eucalyptus_f2_hybrid_gs,ok: permissive (attribution/public domain),CC0-1.0
+dataset_hea_alcocrfenita_strength_ductility,ok: permissive (attribution/public domain),CC-BY-4.0
+dataset_kothari_leaf_litter_chemistry,ok: permissive (attribution/public domain),CC0-1.0
+dataset_ksu_wheat_enduse_quality_gs,ok: permissive (attribution/public domain),CC0-1.0
+dataset_lipodb_liposome_physchem,ok: permissive (attribution/public domain),CC-BY-4.0
+dataset_lnp_atlas_size_pdi_ee,ok: permissive (attribution/public domain),CC-BY-4.0
+dataset_lpbf_process_tensile,ok: permissive (attribution/public domain),CC-BY-4.0
+dataset_matminer_steel_strength,ok: permissive (attribution/public domain),MIT
+dataset_milk_nir_transmittance_composition,ok: permissive (attribution/public domain),CC-BY-4.0
+dataset_mpea_borg_tensile,ok: permissive (attribution/public domain),CC-BY-4.0
+dataset_nuclear_creep_properties,ok: permissive (attribution/public domain),Creative Commons Attribution 4.0 International (cc-by-4.0)
+dataset_nuclear_subsized_tensile,ok: permissive (attribution/public domain),Creative Commons Attribution 4.0 International (cc-by-4.0)
+dataset_olympus_lnp3_formulation,ok: permissive (attribution/public domain),MIT (repository LICENSE; copyright Aspuru-Guzik group repo)
+dataset_olympus_redoxmers,ok: permissive (attribution/public domain),MIT (repository LICENSE; copyright Aspuru-Guzik group repo)
+dataset_perovskite_modules_voc_jsc_ff,ok: permissive (attribution/public domain),Creative Commons Attribution 4.0 International (cc-by-4.0)
+dataset_prospectr_nirsoil_chimiometrie2006,ok: permissive (attribution/public domain),MIT + file LICENSE (copyright 2014-2026 Leonardo Ramirez Lopez)
+dataset_qtl2_iron_f2_liver_spleen,"ok: copyleft (GPL) - keep licence, share alike",GPL-3 (package licence; GitHub: LICENSE.md)
+dataset_qtl_multitrait_arabidopsis_metabolites,"ok: copyleft (GPL) - keep licence, share alike",GPL-3 (package licence)
+dataset_recycled_aggregate_concrete_mech,ok: permissive (attribution/public domain),CC BY 4.0
+dataset_sensaifood_grainit_cereal_nir,ok: permissive (attribution/public domain),Creative Commons Attribution 4.0 International (cc-by-4.0)
+dataset_soil_p_adsorption_isotherm,ok: permissive (attribution/public domain),Creative Commons Attribution 4.0 International (cc-by-4.0)
+dataset_soynam_purdue_yield_components,"ok: copyleft (GPL) - keep licence, share alike",GPL-3 (package licence)
+dataset_steel_pp_metals_literature,ok: permissive (attribution/public domain),CC BY 4.0
+dataset_tomato_nir_taste_compounds,"ok: share-alike - keep licence, attribute",CC BY-SA 4.0
+dataset_ucph_sugar_process_fluorescence,"kept: source labels data open/public, no explicit redistribution terms","No formal licence; ""available for public use"", provided ""as is"" (ucphchemometrics.com datasets page)"
+dataset_agridat_australia_soybean_traits,ok: permissive (attribution/public domain),MIT + file LICENSE
+dataset_agridat_lehner_soybean_white_mold,ok: permissive (attribution/public domain),MIT + file LICENSE
+dataset_aisi12l14_turning_roughness_descriptors,ok: permissive (attribution/public domain),cc-by-4.0 (Creative Commons Attribution 4.0 International)
+dataset_blasechem_black_tea_sensory,ok: permissive (attribution/public domain),cc-by-4.0 (Creative Commons Attribution 4.0 International)
+dataset_camels_us_signatures,ok: permissive (attribution/public domain),cc-by-4.0 (Creative Commons Attribution 4.0 International)
+dataset_candisc_hsb_scores,"ok: copyleft (GPL) - keep licence, share alike",GPL (>= 2)
+dataset_drf_births_natality,ok: non-commercial use only (NC) - attribution; SA where marked,MIT (repository) + NCHS Data User Agreement (underlying CDC natality data)
+dataset_drf_us_air_pollutants,kept: repository licence (MIT) redistributes it; separate data terms/DUA apply - see LICENSE.txt,"MIT (repository LICENSE, verbatim in LICENSE.txt); no separate licence stated for the EPA AQS data"
+dataset_edboplus_suzuki_conv_sel,ok: permissive (attribution/public domain),MIT
+dataset_fdm_3d_printing_aktepe,ok: permissive (attribution/public domain),CC-BY-4.0
+dataset_fdm_asa_acetone_hardness_roughness,ok: permissive (attribution/public domain),CC-BY-4.0
+dataset_heplots_nlsy_achievement,"ok: copyleft (GPL) - keep licence, share alike",GPL-2.0-or-later
+dataset_hlsyn_v18_gemm_p,"ok: share-alike - keep licence, attribute",CC-BY-SA-4.0
+dataset_infrared_thermography_temperature,ok: permissive (attribution/public domain),CC0-1.0
+dataset_injection_pp_parts_weight_energy,ok: permissive (attribution/public domain),CC-BY-4.0
+dataset_inputsens_gcc,ok: permissive (attribution/public domain),CC-BY-4.0
+dataset_inputsens_poppler,ok: permissive (attribution/public domain),CC-BY-4.0
+dataset_inputsens_x264,ok: permissive (attribution/public domain),CC-BY-4.0
+dataset_knee_contact_force,ok: permissive (attribution/public domain),CC-BY-4.0
+dataset_maison_llf_recovery,ok: permissive (attribution/public domain),CC0-1.0
+dataset_mcglm_soil_chemistry_grid,"ok: copyleft (GPL) - keep licence, share alike",GPL-3.0
+dataset_mcmcglmm_bluetit_tarsus_back,"ok: copyleft (GPL) - keep licence, share alike",GPL-2.0-or-later
+dataset_meuse_heavy_metals,"ok: copyleft (GPL) - keep licence, share alike",GPL-2.0-or-later
+dataset_mlmrev_gcse_written_course,"ok: copyleft (GPL) - keep licence, share alike",GPL-2.0-or-later
+dataset_mulan_scpf,"kept: source labels data open/public, no explicit redistribution terms",Public (OpenML 'licence' field; no further terms stated)
+dataset_nao_drifter_velocity,ok: permissive (attribution/public domain),CC-BY-4.0
+dataset_nyc_taxi_dropoff,kept: repository licence (MIT) redistributes it; separate data terms/DUA apply - see LICENSE.txt,"MIT (repository LICENSE, verbatim in LICENSE.txt); no separate licence stated for the NYC TLC trip data"
+dataset_pvd_alcu_apc_spc_metrology,ok: permissive (attribution/public domain),Creative Commons Attribution 4.0 International (cc-by-4.0)
+dataset_rrr_combo17_galaxy_izenman,"ok: copyleft (GPL) - keep licence, share alike",GPL-3 (package licence)
+dataset_single_jersey_fabric_width_gsm,ok: non-commercial use only (NC) - attribution; SA where marked,CC BY NC 3.0
+dataset_soccer_jump_sprint_speed,ok: permissive (attribution/public domain),CC BY 4.0
+dataset_spector_sobel,ok: permissive (attribution/public domain),BSD-3-Clause (repository LICENSE; (c) 2016 The Regents of the University of California)
+dataset_spwla_pdda2020_sonic,ok: non-commercial use only (NC) - attribution; SA where marked,"CC BY-NC-SA (version unspecified; README ""Data Licensing"" statement; data owned by Equinor, VOLVE)"
+dataset_sru_sulfur_recovery_unit,ok: permissive (attribution/public domain),CC BY 4.0
+dataset_systemfit_ppine_growth,"ok: copyleft (GPL) - keep licence, share alike",GPL (>= 2)
+dataset_tamu_maize_uav_growth_n,ok: permissive (attribution/public domain),CC BY 4.0
+dataset_teabiosens_tea_sensory,ok: permissive (attribution/public domain),CC BY 4.0
+dataset_tropical_tree_agb_bgb_vietnam,ok: permissive (attribution/public domain),CC BY 4.0
+dataset_uci_air_quality_italy,ok: permissive (attribution/public domain),"CC BY 4.0 (UCI page); additional note: research purposes only, commercial excluded"
+dataset_uci_communities_crime_unnorm,ok: permissive (attribution/public domain),CC BY 4.0
+dataset_uci_gas_turbine_co_nox,ok: permissive (attribution/public domain),CC BY 4.0
+dataset_uci_residential_building,ok: permissive (attribution/public domain),CC BY 4.0
+dataset_uci_stock_portfolio,ok: permissive (attribution/public domain),CC BY 4.0
+dataset_uci_tetouan_power,ok: permissive (attribution/public domain),CC BY 4.0
+dataset_uci_ujiindoorloc,ok: permissive (attribution/public domain),CC BY 4.0
+dataset_wahls4ml_exemplar_fpga,ok: non-commercial use only (NC) - attribution; SA where marked,CC BY-NC 4.0
+dataset_wonji_biomass_boiler_mimo,ok: permissive (attribution/public domain),CC BY 4.0
+dataset_zeus_gpu_power_trace,ok: permissive (attribution/public domain),Apache-2.0
+dataset_zurich_3d_bodyscan_composition,ok: permissive (attribution/public domain),CC BY 4.0

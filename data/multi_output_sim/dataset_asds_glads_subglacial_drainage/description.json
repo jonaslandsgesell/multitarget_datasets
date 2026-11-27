@@ -1,0 +1,129 @@
+{
+  "dataset_id": "dataset_asds_glads_subglacial_drainage",
+  "source_id": "github:paulcon/as-data-sets@a463bb3/hydrology_subsurface_geoscience/Subglacial_Drainage_GlaDS",
+  "name": "GlaDS subglacial drainage ensemble (GlaDS-GP, Hill et al. 2025)",
+  "task_family": "multi_output_sim",
+  "n_observations": 612,
+  "n_rows": 612,
+  "d_x": 8,
+  "d_y": 3,
+  "target_cols": [
+    "fQ_mean",
+    "log10Ts_mean",
+    "Lc_R0.5m"
+  ],
+  "feature_cols": [
+    "k_s",
+    "k_c",
+    "h_b",
+    "r_b",
+    "l_c",
+    "A",
+    "omega",
+    "e_v"
+  ],
+  "drop_cols": [
+    "run_id"
+  ],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://raw.githubusercontent.com/paulcon/as-data-sets/a463bb39f4b7602c697a0cb2d3465259a8ef8a50/hydrology_subsurface_geoscience/Subglacial_Drainage_GlaDS/glads_train_inputs.csv",
+      "https://raw.githubusercontent.com/paulcon/as-data-sets/a463bb39f4b7602c697a0cb2d3465259a8ef8a50/hydrology_subsurface_geoscience/Subglacial_Drainage_GlaDS/glads_train_qoi.csv",
+      "https://raw.githubusercontent.com/paulcon/as-data-sets/a463bb39f4b7602c697a0cb2d3465259a8ef8a50/hydrology_subsurface_geoscience/Subglacial_Drainage_GlaDS/glads_test_inputs.csv",
+      "https://raw.githubusercontent.com/paulcon/as-data-sets/a463bb39f4b7602c697a0cb2d3465259a8ef8a50/hydrology_subsurface_geoscience/Subglacial_Drainage_GlaDS/glads_test_qoi.csv"
+    ],
+    "sha256": {
+      "glads_train_inputs.csv": "971e87cede9874a78a21e5e91034dc878adfd44704e505ea4e02b7eb84804546",
+      "glads_train_qoi.csv": "0add441347cc57be30943b3b9c92f93f4003ae8ad6959165a8d6f20ba216ade5",
+      "glads_test_inputs.csv": "7b5857fbd47d1bbaa54ee972ac529c270299b16d81c4843b44c8611cb8bc7b30",
+      "glads_test_qoi.csv": "fecc912fa715d05b85d1e88fcef4fffcc441f38433df46d756232f596e6572e5"
+    },
+    "archive_member": null,
+    "file_format": "csv with leading '#' comment lines (last = column names with units)",
+    "parse_steps": [
+      "column names from the last '#' line (units in brackets/parentheses stripped); pd.read_csv(path, comment='#', header=None, names=...)",
+      "train (512) and test (100) designs concatenated (run_id checked equal row by row, then dropped)",
+      "X = k_s, k_c, h_b, r_b, l_c, A, omega, e_v",
+      "Y = the paper's three scalar outputs fQ_mean, log10Ts_mean, Lc_R0.5m (per-fluxgate columns not used: fQ_mean/log10Ts_mean are their averages)"
+    ]
+  },
+  "license": "MIT (Zenodo 10.5281/zenodo.15053542)",
+  "source_papers": [
+    {
+      "title": "Computationally efficient subglacial drainage modelling using Gaussian process emulators: GlaDS-GP v1.0",
+      "authors": "T. Hill, D. Bingham, G. E. Flowers, M. J. Hoffman",
+      "year": 2025,
+      "arxiv_id": null,
+      "doi": "10.5194/gmd-18-4045-2025",
+      "url": "https://doi.org/10.5194/gmd-18-4045-2025"
+    },
+    {
+      "title": "as-data-sets: active subspaces data sets (hydrology_subsurface_geoscience/Subglacial_Drainage_GlaDS/DATA.md)",
+      "authors": "P. G. Constantine et al. (curators)",
+      "year": 2026,
+      "arxiv_id": null,
+      "doi": null,
+      "url": "https://github.com/paulcon/as-data-sets/tree/a463bb39f4b7602c697a0cb2d3465259a8ef8a50/hydrology_subsurface_geoscience/Subglacial_Drainage_GlaDS"
+    }
+  ],
+  "target_provenance": {
+    "quote": "`log10Ts_mean` and `Lc_R0.5m`; the other columns (each fluxgate, $L_c$ for $R \\ge 1$ m) are the rest of what ... **Quantities of interest** (p. 4053). For fluxgates 5, 10, \u2026, 30 km from the terminus: $f_Q$, channel",
+    "location": "https://github.com/paulcon/as-data-sets/blob/a463bb39f4b7602c697a0cb2d3465259a8ef8a50/hydrology_subsurface_geoscience/Subglacial_Drainage_GlaDS/DATA.md (Files table and Model / Quantities of interest)"
+  },
+  "notes": "Tier A: authors' deposited ISSM-GlaDS runs; the paper's three scalar QoIs.",
+  "miner": "m8_leads_followup",
+  "found_via": {
+    "route": "orchestrator lead: GitHub curated collection paulcon/as-data-sets (pinned commit a463bb3), per-dataset DATA.md read, original paper checked via DATA.md citation",
+    "paper": null,
+    "query": null
+  },
+  "provenance_tier": "A",
+  "verification": {
+    "timestamp": "2026-11-26T22:50:06+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 3,
+      "max_abs_target_corr": 0.69894,
+      "y_fingerprint": "bcf53f9cc4e355b8",
+      "n_rows": 612,
+      "d_x": 8,
+      "d_y": 3,
+      "per_target": {
+        "target_0": {
+          "nunique": 612,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 612,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 612,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64"
+      },
+      "shape_fingerprint": "612x8+3",
+      "content_hash_X": "4c53e5b2bab77d40",
+      "content_hash_Y": "f5ccfd17cd58a24b"
+    }
+  },
+  "audit_status": "ok_A",
+  "audit_note": "Authors' Zenodo-deposited ISSM-GlaDS runs (10.5281/zenodo.15053542); fQ_mean, log10Ts_mean and Lc are the paper's three scalar QoIs.",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "MIT (mit-license)",
+    "url": "https://zenodo.org/records/15053542",
+    "retrieved": "2026-11-27"
+  }
+}

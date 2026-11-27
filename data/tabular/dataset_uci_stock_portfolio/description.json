@@ -1,0 +1,139 @@
+{
+  "dataset_id": "dataset_uci_stock_portfolio",
+  "source_id": "uci:390",
+  "name": "Stock Portfolio Performance",
+  "task_family": "tabular",
+  "n_observations": 315,
+  "n_rows": 315,
+  "d_x": 7,
+  "d_y": 6,
+  "target_cols": [
+    "Annual Return.1",
+    "Excess Return.1",
+    "Systematic Risk.1",
+    "Total Risk.1",
+    "Abs. Win Rate.1",
+    "Rel. Win Rate.1"
+  ],
+  "feature_cols": [
+    "period",
+    "Large B/P",
+    "Large ROE",
+    "Large S/P",
+    "Large Return Rate in the last quarter",
+    "Large Market Value",
+    "Small systematic Risk"
+  ],
+  "drop_cols": [
+    "ID",
+    "Annual Return",
+    "Excess Return",
+    "Systematic Risk",
+    "Total Risk",
+    "Abs. Win Rate",
+    "Rel. Win Rate"
+  ],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://archive.ics.uci.edu/static/public/390/data.csv"
+    ],
+    "sha256": {
+      "data.csv": "24a9c22e57c5a12398b5a6c0c639f0a403ad4d7255dceace2ed6031b7c8a8a19"
+    },
+    "archive_member": null,
+    "file_format": "csv",
+    "parse_steps": [
+      "Download UCI static CSV (id 390).",
+      "pd.read_csv default; duplicate header names are mangled by pandas: the second (normalized, UCI role=Target) block becomes '<name>.1'.",
+      "Targets = the 6 normalized performance indicators (UCI role Target).",
+      "Drop 'ID' and the first block of the same 6 indicators in raw %/string form (UCI role Feature, but they are the un-normalized outcomes -> leakage).",
+      "Keep 'period' (all / 1..4 sub-periods) and the 6 concept weights as X."
+    ]
+  },
+  "license": "CC BY 4.0 (UCI)",
+  "source_papers": [
+    {
+      "title": "Using mixture design and neural networks to build stock selection decision support systems (data source of UCI 390)",
+      "authors": "Y.-C. Liu, I-C. Yeh",
+      "year": 2017,
+      "arxiv_id": null,
+      "doi": null,
+      "url": "https://archive.ics.uci.edu/dataset/390/stock+portfolio+performance"
+    }
+  ],
+  "target_provenance": {
+    "quote": "The outputs are the investment performance indicators (normalized) as follows Y1=Annual Return Y2=Excess Return Y3=Systematic Risk Y4=Total Risk Y5=Abs. Win Rate Y6=Rel. Win Rate  [UCI variables table: these six normalized columns have role 'Target']",
+    "location": "https://archive.ics.uci.edu/dataset/390/stock+portfolio+performance (Variable Information); API https://archive.ics.uci.edu/api/dataset?id=390"
+  },
+  "notes": "315 rows = 63 simplex-centroid weight designs x 5 evaluation periods (all, 1-4), kept as one dataset with 'period' as a feature (rule 6). Raw %-formatted duplicates of the targets are dropped as leakage. Found while screening UCI datasets referenced in the MTR literature (natively multi-output UCI sets).",
+  "verification": {
+    "timestamp": "2026-11-26T22:32:22+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 6,
+      "max_abs_target_corr": 0.81684,
+      "y_fingerprint": "b5f0c74796babb75",
+      "n_rows": 315,
+      "d_x": 7,
+      "d_y": 6,
+      "per_target": {
+        "target_0": {
+          "nunique": 229,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 228,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 221,
+          "finite_share": 1.0
+        },
+        "target_3": {
+          "nunique": 221,
+          "finite_share": 1.0
+        },
+        "target_4": {
+          "nunique": 21,
+          "finite_share": 1.0
+        },
+        "target_5": {
+          "nunique": 35,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64",
+        "target_3": "float64",
+        "target_4": "float64",
+        "target_5": "float64"
+      },
+      "shape_fingerprint": "315x7+6",
+      "content_hash_X": "1d24ee2063b2ee34",
+      "content_hash_Y": "12245d83d16bc406"
+    }
+  },
+  "found_via": {
+    "route": "dataset table of an MTR paper (GEP ensembles), then UCI repository",
+    "paper": "Performing multi-target regression via gene expression programming-based ensemble models (Moyano et al. 2021, doi 10.1016/j.neucom.2020.12.060)",
+    "query": "multi-target regression gene expression programming datasets"
+  },
+  "miner": "m1_mtr_core",
+  "provenance_tier": "A",
+  "audit_status": "ok",
+  "audit_note": "UCI variable roles mark the six normalized columns as Target; 63 designs x 5 periods with 'period' as feature.",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "CC BY 4.0",
+    "url": "https://archive.ics.uci.edu/dataset/390/stock+portfolio+performance",
+    "retrieved": "2026-11-27"
+  }
+}

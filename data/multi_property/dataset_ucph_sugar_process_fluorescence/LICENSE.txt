@@ -1,0 +1,15 @@
+Dataset: Beet sugar process fluorescence (Bro 1999): sugar color and ash content [dataset_ucph_sugar_process_fluorescence]
+Source licence page: https://ucphchemometrics.com/sugar-process-data/ (terms also on https://ucphchemometrics.com/datasets/)
+Retrieved: 2026-11-27
+Licence as stated by source: NO FORMAL LICENCE STATED AT SOURCE; general terms: "available for public use" ... "provided “as is”"
+Verification: VERIFIED - licence statement taken directly from the source (see below)
+Notes: No formal licence (CC/MIT etc.) is stated; the statement is a general permission for public use. description.json previously said "Free for research use with citation"; the source says "available for public use" (no research-only restriction, no formal citation requirement on the datasets index page).
+
+==============================================================================
+SOURCE'S OWN LICENCE STATEMENT (verbatim)
+==============================================================================
+ucphchemometrics.com Datasets page (https://ucphchemometrics.com/datasets/), verbatim header:
+"IMPORTANT all downloadable material listed on these pages – appended by specifics mentioned under the individual headers/chapters – is available for public use. Please note that while great care has been taken, the software, code and data are provided “as is” and that the chemometrics group does not accept any responsibility or liability."
+
+Sugar process data page (https://ucphchemometrics.com/sugar-process-data/), verbatim:
+"If you use the data we would appreciate that you report the results to us as a courtesey of the work involved in producing and preparing the data. Also you may want to refer to the data by referring to R. Bro, Exploratory study of sugar production using fluorescence spectroscopy and multi-way analysis,  Chemom. Intell. Lab. Syst. , 1999, (46), 133-147."

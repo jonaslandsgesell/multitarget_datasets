@@ -1,0 +1,102 @@
+{
+  "dataset_id": "dataset_aflow_agl_debye_thermal_conductivity",
+  "source_id": "zenodo:24439966",
+  "name": "Transition-metal compounds (AFLOW-AGL): Debye temperature and lattice thermal conductivity",
+  "task_family": "multi_property",
+  "n_observations": 981,
+  "n_rows": 981,
+  "d_x": 5,
+  "d_y": 2,
+  "target_cols": [
+    "AGL Debye temperature (K)",
+    "AGL thermal conductivity (300 K) (W m-1\u00a0K-1)"
+  ],
+  "feature_cols": [
+    "AGL Gr\u00fcneisen parameter",
+    "mass density (g/cm3)",
+    "number of atoms",
+    "AGL bulk modulus static (300 K) (GPa)",
+    "cell volume relaxed (\u00c53)"
+  ],
+  "drop_cols": [],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://zenodo.org/api/records/24439966/files/Examined%20Dataset.csv.xlsx/content"
+    ],
+    "local_files": [
+      "Examined Dataset.csv.xlsx"
+    ],
+    "sha256": {
+      "Examined Dataset.csv.xlsx": "14a03eb82b43f8703722e16ae0205aed38460e37f00cdda18f7e7da6d65f53df"
+    },
+    "archive_member": null,
+    "file_format": "xlsx single sheet ('transition metal one for matlab')",
+    "parse_steps": "pd.read_excel('Examined Dataset.csv.xlsx'); X = AGL Grueneisen parameter, mass density, number of atoms, AGL bulk modulus (300 K), relaxed cell volume (float); Y = [AGL Debye temperature (K), AGL thermal conductivity (300 K)]. The 981-record 'examined' table used by the authors is used (the 1000-record original additionally has an ENTRY id column)."
+  },
+  "license": "CC BY 4.0",
+  "source_papers": [
+    {
+      "title": "Optimizable Machine Learning Neural Network Technique Used for Predicting Transition Metal Properties: Debye Temperature and Thermal Conductivity",
+      "authors": "Mahato, K. D. et al.",
+      "year": 2026,
+      "arxiv_id": null,
+      "doi": "10.5281/zenodo.24439966",
+      "url": "https://zenodo.org/records/24439966"
+    }
+  ],
+  "target_provenance": {
+    "quote": "This study aims to predict the Debye temperature and lattice thermal conductivity of transition metals from the dataset (981 records) using their physical and chemical properties",
+    "location": "https://zenodo.org/records/24439966 (record description)"
+  },
+  "notes": "Values are AFLOW-AGL (quasi-harmonic Debye model) outputs; the targets are physically linked to the bulk modulus/Grueneisen features but not identical (verifier leak check passes).",
+  "miner": "m2_materials_chem",
+  "verification": {
+    "timestamp": "2026-11-26T22:32:49+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 2,
+      "max_abs_target_corr": 0.6756,
+      "y_fingerprint": "60566147ab2f4ca3",
+      "n_rows": 981,
+      "d_x": 5,
+      "d_y": 2,
+      "per_target": {
+        "target_0": {
+          "nunique": 454,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 684,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64"
+      },
+      "shape_fingerprint": "981x5+2",
+      "content_hash_X": "639da70f7bf5c1e7",
+      "content_hash_Y": "90a7258cfc65ebc3"
+    }
+  },
+  "provenance_tier": "A",
+  "audit_status": "ok_A",
+  "audit_note": "Zenodo record: 'aims to predict the Debye temperature and lattice thermal conductivity of transition metals from the dataset (981 records)'.",
+  "found_via": {
+    "route": "paper-first search by m2_materials_chem (ledger source_paper: Mahato 2026 Zenodo 24439966); data at https://zenodo.org/records/24439966",
+    "paper": "Optimizable Machine Learning Neural Network Technique Used for Predicting Transition Metal Properties: Debye Temperature and Thermal Conductivity (10.5281/zenodo.24439966)",
+    "query": null
+  },
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "cc-by-4.0 (Creative Commons Attribution 4.0 International)",
+    "url": "https://zenodo.org/records/24439966",
+    "retrieved": "2026-11-27"
+  }
+}

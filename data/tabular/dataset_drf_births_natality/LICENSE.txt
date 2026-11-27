@@ -1,0 +1,62 @@
+Dataset: DRF CDC natality 2018 (pregnancy duration, birthweight) (github Vekteur/multi-output-conformal-regression; CDC NCHS natality)
+Source licence page: https://www.cdc.gov/nchs/data_access/restrictions.htm
+Retrieved: 2026-11-27
+Licence as stated by source: Repository: MIT License. Underlying CDC/NCHS data: use governed by the NCHS Data User Agreement (statistical reporting and analysis only; no re-identification; no linking).
+Verification: VERIFIED - licence statement taken directly from the source (see below)
+Note: MISMATCH with previous description.json ("US government, public domain"): the source page does not use the words public domain; it imposes data use restrictions (NCHS Data User Agreement). The MIT licence covers only the repository code/files as published by the repo owner, not NCHS data rights.
+
+------------------------------------------------------------------------------
+VERBATIM TEXT FROM SOURCE
+------------------------------------------------------------------------------
+
+Data files originate from the repository Vekteur/multi-output-conformal-regression (data/cevid/births1.csv, commit 6d40a569...; raw LICENSE https://raw.githubusercontent.com/Vekteur/multi-output-conformal-regression/6d40a569492ef1c7860568315796a99a895d9548/LICENSE). The repository does not describe a separate licence for the data files; its repository LICENSE, verbatim:
+
+MIT License
+
+Copyright (c) 2024 Victor Dheur
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+The underlying data are CDC/NCHS natality public-use data (per the DRF paper's own description). The NCHS Data User Agreement (https://www.cdc.gov/nchs/data_access/restrictions.htm, retrieved 2026-11-27) states, verbatim:
+
+Data use restrictions Please read carefully before using publicly released NCHS data files The National Center for Health Statistics (NCHS), Centers for Disease Control and Prevention (CDC), conducts statistical and epidemiological activities under the authority granted by the Public Health Service Act (42 U.S.C. § 242k). NCHS survey data are protected by federal confidentiality laws including Section 308(d) Public Health Service Act [42 U.S.C. 242m(d)] and the Confidential Information Protection and Statistical Efficiency Act or CIPSEA [44 U.S.C. 3561-3583]. These confidentiality laws state the data collected by NCHS may be used only for statistical reporting and analysis. Any effort to determine the identity of individuals and establishments violates the assurances of confidentiality provided by federal law. Terms and conditions NCHS does all it can to ensure that the identity of individuals and establishments cannot be disclosed. All direct identifiers, as well as any characteristics that might lead to identification, are omitted from the dataset. Any intentional identification or disclosure of an individual or establishment violates the assurances of confidentiality given to the providers of the information. Therefore, users will— Use the data in this dataset for statistical reporting and analysis only. Make no attempt to learn the identity of any person or establishment included in these data. Not link this dataset with individually identifiable data from other NCHS or non-NCHS datasets. Not engage in any efforts to assess disclosure methodologies applied to protect individuals and establishments or any research on methods of re-identification of individuals and establishments. By using these data you signify your agreement to comply with the above-stated statutorily based requirements. Sanctions for violating NCHS Data Use Agreement Willfully disclosing any information that could identify a person or establishment in any manner to a person or agency not entitled to receive it, shall be guilty of a class E felony and imprisoned for not more than 5 years, or fined not more than $250,000, or both.
+
+==============================================================================
+CANONICAL LEGAL TEXT: MIT License - canonical text (SPDX)
+From: https://raw.githubusercontent.com/spdx/license-list-data/main/text/MIT.txt (retrieved 2026-11-27)
+==============================================================================
+
+MIT License
+
+Copyright (c) <year> <copyright holders>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.

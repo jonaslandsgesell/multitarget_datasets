@@ -1,0 +1,147 @@
+{
+  "dataset_id": "dataset_teabiosens_tea_sensory",
+  "source_id": "zenodo:17921537",
+  "name": "TeaBioSens: tea blend composition and biochemistry to 6 panel sensory scores",
+  "task_family": "tabular",
+  "n_observations": 597,
+  "n_rows": 597,
+  "d_x": 23,
+  "d_y": 6,
+  "target_cols": [
+    "Appearance",
+    "Infusion color",
+    "Aroma",
+    "Taste",
+    "Solubility",
+    "Overall score"
+  ],
+  "feature_cols": [
+    "Green tea",
+    "White tea",
+    "Oolong tea",
+    "Black tea",
+    "Protein (\u03bcg/g)",
+    "TSS (\u03bcg/g)",
+    "TP (mgGAE/g)",
+    "Caffeine %",
+    "Catechin %",
+    "TP/theanine",
+    "CAF/TP",
+    "Protein/TP",
+    "TF %",
+    "TR %",
+    "TF/TR",
+    "pH",
+    "Malic acid (mg/g)",
+    "Citric acid (mg/g)",
+    "Ascorbic acid (mg/g)",
+    "Oxalic acid (mg/g)",
+    "Galic acid (mg/g)",
+    "Succinic acid (mg/g)",
+    "L-theanine (mg/g)"
+  ],
+  "drop_cols": [
+    "Sample code"
+  ],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://zenodo.org/records/17921537/files/TeaBioSens.xlsx?download=1"
+    ],
+    "sha256": {
+      "TeaBioSens.xlsx": "956415251daeb7463f2d7f6a9c13c84f10e404258442d04b01e9999f12dea0b1"
+    },
+    "archive_member": null,
+    "file_format": "xlsx",
+    "parse_steps": [
+      "Download TeaBioSens.xlsx (Zenodo 17921537); parse sheet1 with stdlib zip/XML xlsx reader; first row = header.",
+      "Targets Appearance, Infusion color, Aroma, Taste, Solubility, Overall score (panelist scores, 0-100).",
+      "Drop Sample code (blend ID); X = blend proportions of green/white/oolong/black tea + 19 biochemical measurements and ratios."
+    ]
+  },
+  "license": "CC-BY-4.0",
+  "source_papers": [
+    {
+      "title": "Tea Biochemical & Sensory Dataset (TeaBioSens)",
+      "authors": "Zenodo record 17921537 creators",
+      "year": 2025,
+      "arxiv_id": null,
+      "doi": "10.5281/zenodo.17921537",
+      "url": "https://zenodo.org/records/17921537"
+    }
+  ],
+  "target_provenance": {
+    "quote": "To comprehensively investigate the intricate relationships between the biochemical content and sensory properties of tea ... This dataset consists thirty different tea blends, made from four major processed tea variety, their biochemical content, and their sensory score obtained from a semi-trained panel using the lexicon based descriptive technique. TeaBioSens comprises a total of 600 data points.",
+    "location": "https://zenodo.org/records/17921537 (description)"
+  },
+  "notes": "597 rows = 30 blends x ~20 panelist evaluations; X (composition + biochemistry) is constant within a blend, so rows are grouped by blend (Sample code). Overall score is close to, but not exactly, a weighted combination of the other attributes (max residual 17 points), so it is kept.",
+  "found_via": {
+    "route": "Zenodo API search",
+    "paper": null,
+    "query": "sensory attributes dataset panel food"
+  },
+  "miner": "m9_data_descriptors",
+  "provenance_tier": "A",
+  "verification": {
+    "timestamp": "2026-11-26T23:04:02+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 6,
+      "max_abs_target_corr": 0.81551,
+      "y_fingerprint": "1bffee1f8fbc58cb",
+      "n_rows": 597,
+      "d_x": 23,
+      "d_y": 6,
+      "per_target": {
+        "target_0": {
+          "nunique": 239,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 239,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 245,
+          "finite_share": 1.0
+        },
+        "target_3": {
+          "nunique": 268,
+          "finite_share": 1.0
+        },
+        "target_4": {
+          "nunique": 199,
+          "finite_share": 1.0
+        },
+        "target_5": {
+          "nunique": 470,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64",
+        "target_3": "float64",
+        "target_4": "float64",
+        "target_5": "float64"
+      },
+      "shape_fingerprint": "597x23+6",
+      "content_hash_X": "4db4f94c5f6c92ca",
+      "content_hash_Y": "3dd8d632d8d3553a"
+    }
+  },
+  "audit_status": "ok_A",
+  "audit_note": "Zenodo 17921537: dataset built to model how biochemical content relates to and predicts sensory scores of tea blends; sensory attributes are the outputs. Rows grouped by blend; overall score kept (not an exact combination).",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "CC BY 4.0",
+    "url": "https://zenodo.org/records/17921537",
+    "retrieved": "2026-11-27"
+  }
+}

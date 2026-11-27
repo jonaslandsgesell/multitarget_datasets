@@ -1,0 +1,201 @@
+{
+  "dataset_id": "dataset_maison_llf_recovery",
+  "source_id": "zenodo:17943110",
+  "name": "MAISON-LLF wearable sensor recovery outcomes (SIS/OHS/OKS/TUG/ChairStand)",
+  "task_family": "tabular",
+  "n_observations": 1008,
+  "n_rows": 1008,
+  "d_x": 46,
+  "d_y": 5,
+  "target_cols": [
+    "sis",
+    "ohs",
+    "oks",
+    "tug",
+    "chairstand"
+  ],
+  "feature_cols": [
+    "acceleration-count",
+    "acceleration-mean",
+    "acceleration-std",
+    "acceleration-sum",
+    "acceleration-entropy",
+    "acceleration-kurtosis",
+    "acceleration-skew",
+    "acceleration-coefficient-of-variation",
+    "acceleration-minutes-with-data",
+    "acceleration-hours-with-data",
+    "acceleration-movement-events-00to06",
+    "acceleration-movement-events-06to12",
+    "acceleration-movement-events-12to18",
+    "acceleration-movement-events-18to24",
+    "acceleration-movement-events-24h",
+    "acceleration-intradaily-variability",
+    "heartrate-count",
+    "heartrate-min",
+    "heartrate-max",
+    "heartrate-mean",
+    "heartrate-std",
+    "heartrate-hours-with-data",
+    "motion-count",
+    "motion-ratio",
+    "motion-mean",
+    "motion-max",
+    "motion-max-timestamp",
+    "position-count",
+    "position-duration",
+    "position-distance-travelled",
+    "sleep-total",
+    "sleep-deep",
+    "sleep-light",
+    "sleep-rem",
+    "sleep-snoring",
+    "sleep-duration-to-sleep",
+    "sleep-duration-to-wakeup",
+    "sleep-wakeup-count",
+    "sleep-heartrate-mean",
+    "sleep-heartrate-min",
+    "sleep-heartrate-max",
+    "step-count",
+    "step-ratio",
+    "step-mean",
+    "step-max",
+    "step-max-timestamp"
+  ],
+  "drop_cols": [
+    "participant",
+    "timestamp",
+    "clinical-timestamp",
+    "sis-01",
+    "sis-02",
+    "sis-03",
+    "sis-04",
+    "sis-05",
+    "sis-06",
+    "ohs-01",
+    "ohs-02",
+    "ohs-03",
+    "ohs-04",
+    "ohs-05",
+    "ohs-06",
+    "ohs-07",
+    "ohs-08",
+    "ohs-09",
+    "ohs-10",
+    "ohs-11",
+    "ohs-12",
+    "oks-01",
+    "oks-02",
+    "oks-03",
+    "oks-04",
+    "oks-05",
+    "oks-06",
+    "oks-07",
+    "oks-08",
+    "oks-09",
+    "oks-10",
+    "oks-11",
+    "oks-12"
+  ],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://zenodo.org/api/records/17943110/files/maison-llf-features.csv/content"
+    ],
+    "sha256": {
+      "maison-llf-features.csv": "1887404c8645dc5ccce98e7dc7ed4460850526d1d7c5ce7933fa7a5876b4dcb7"
+    },
+    "archive_member": null,
+    "file_format": "csv",
+    "parse_steps": [
+      "Download maison-llf-features.csv from Zenodo record 17943110 (CC0 license).",
+      "Read as CSV with pandas (no special options needed).",
+      "Drop identifier columns: participant, timestamp, clinical-timestamp.",
+      "Drop individual item-level subscores: sis-01..sis-06, ohs-01..ohs-12, oks-01..oks-12 (these are item-level clinical questionnaire items whose sum equals the aggregate scores, so keeping them would be leakage).",
+      "X = the 46 daily sensor feature columns (acceleration-*, heartrate-*, motion-*, position-*, sleep-*, step-*).",
+      "Y = the 5 aggregate clinical outcome scores: sis (Social Isolation Scale total), ohs (Oxford Hip Score total), oks (Oxford Knee Score total), tug (Timed Up and Go test, seconds), chairstand (30-second Chair Stand repetitions).",
+      "Cast Y columns to float. Convert tug=0 to NaN (TUG of 0 seconds is physically impossible; 14 values from participant 9 set to NaN). Keep chairstand=0 as valid (0 repetitions is a legitimate score for participants unable to stand).",
+      "Drop rows where ALL targets are NaN (none needed; all rows have at least 4 of 5 targets non-missing)."
+    ]
+  },
+  "license": "CC0 1.0 Universal (public domain). Cite: Boursi et al. 2026 arXiv:2608.23531 / Zenodo doi:10.5281/zenodo.17943110",
+  "source_papers": [
+    {
+      "title": "Predicting Multiple Clinical Outcomes Related to Functional Recovery and Social Isolation Among Older Adults After Lower-Limb Fracture or Hip Replacement",
+      "authors": "Boursi et al.",
+      "year": 2026,
+      "arxiv_id": "2608.23531",
+      "doi": null,
+      "url": "https://arxiv.org/abs/2608.23531"
+    }
+  ],
+  "target_provenance": {
+    "quote": "Five clinical outcomes were assessed every two weeks: the Social Isolation Scale, Oxford Hip Score, Oxford Knee Score, Timed Up and Go test, and 30-second Chair Stand test.",
+    "location": "arXiv:2608.23531 abstract; data at https://zenodo.org/records/17943110"
+  },
+  "notes": "1008 participant-day instances from 18 older adults monitored for up to 8 weeks after lower-limb fracture or hip replacement, using wearable sensors (accelerometer, heart rate, GPS, sleep, step count). Clinical assessments were collected biweekly and assigned to preceding 14-day windows of sensor data. All 5 targets are whole-number scores (integer counts or Likert sums); TUG is in seconds. 14 TUG=0 entries from participant 9 converted to NaN. All 1008 rows have values for 4/5 targets; 994/1008 (98.6%) have all 5 targets. The same clinical score repeats within each 14-day assessment window for a participant.",
+  "found_via": {
+    "route": "arXiv search 'multi-output regression' -> arXiv:2608.23531 (Boursi et al. 2026) -> Zenodo record 17943110",
+    "paper": "Boursi et al. (2026) 'Predicting Multiple Clinical Outcomes Related to Functional Recovery and Social Isolation Among Older Adults After Lower-Limb Fracture or Hip Replacement', arXiv:2608.23531",
+    "query": "multi-output regression dataset 2026 tabular clinical outcomes"
+  },
+  "miner": "m1_mtr_core",
+  "provenance_tier": "A",
+  "verification": {
+    "timestamp": "2026-11-26T23:38:26+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 5,
+      "max_abs_target_corr": 0.52945,
+      "y_fingerprint": "00b19a93b6dc1633",
+      "n_rows": 1008,
+      "d_x": 46,
+      "d_y": 5,
+      "per_target": {
+        "target_0": {
+          "nunique": 16,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 27,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 28,
+          "finite_share": 1.0
+        },
+        "target_3": {
+          "nunique": 29,
+          "finite_share": 0.9861
+        },
+        "target_4": {
+          "nunique": 15,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64",
+        "target_3": "float64",
+        "target_4": "float64"
+      },
+      "shape_fingerprint": "1008x46+5",
+      "content_hash_X": "f17f8b30b8cfb91f",
+      "content_hash_Y": "3665f0cd0bef4916"
+    }
+  },
+  "audit_status": "ok",
+  "audit_note": "Borderline: targets are biweekly clinical scores repeated across the 14 daily rows (about 72 distinct target vectors, 18 participants); declared as joint outcomes by arXiv:2608.23531.",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "CC0-1.0",
+    "url": "https://zenodo.org/records/17943110",
+    "retrieved": "2026-11-27"
+  }
+}

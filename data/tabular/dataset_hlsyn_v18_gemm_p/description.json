@@ -1,0 +1,136 @@
+{
+  "dataset_id": "dataset_hlsyn_v18_gemm_p",
+  "source_id": "github:ZongyueQin/HLSyn/data/designs/v18/gemm-p.json",
+  "name": "HLSyn FPGA HLS pragma design space, kernel gemm-p (Xilinx SDx 2018.3): latency + LUT/FF/DSP/BRAM",
+  "task_family": "tabular",
+  "n_observations": 737,
+  "n_rows": 737,
+  "d_x": 8,
+  "d_y": 5,
+  "target_cols": [
+    "perf",
+    "total-LUT",
+    "total-FF",
+    "total-DSP",
+    "total-BRAM"
+  ],
+  "feature_cols": [
+    "__PARA__L0",
+    "__PARA__L1",
+    "__PARA__L2",
+    "__PARA__L3",
+    "__PIPE__L0",
+    "__PIPE__L2",
+    "__TILE__L0",
+    "__TILE__L2"
+  ],
+  "drop_cols": [
+    "valid",
+    "util-LUT",
+    "util-FF",
+    "util-DSP",
+    "util-BRAM",
+    "design key string"
+  ],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://raw.githubusercontent.com/ZongyueQin/HLSyn/main/data/HLSyn_data.tar.gz"
+    ],
+    "local_files": [
+      "HLSyn_data.tar.gz"
+    ],
+    "sha256": {
+      "HLSyn_data.tar.gz": "dfd9e2fc54d30f1ba23605a6ae2aac20ab5e2515fd73dae7b0a59a8c65faf821"
+    },
+    "archive_member": "data/designs/v18/gemm-p.json",
+    "file_format": "tar.gz of JSON files",
+    "parse_steps": [
+      "Open the tar.gz (read-only, no extraction to disk) and json-load member data/designs/v18/gemm-p.json: dict design_key -> {point, perf, res_util, valid}.",
+      "One row per design: X = pragma parameters in 'point' (__PARA__*, __TILE__* as float; __PIPE__* as category strings mapped ''->'cg', 'flatten'->'fg', 'off'->'off' following AutoDSE pipeline-pragma semantics).",
+      "Y = perf (latency in cycles), res_util total-LUT, total-FF, total-DSP, total-BRAM.",
+      "Keep rows with perf != 0 (README: designs with valid=False but perf != 0 can still be used for regression; perf == 0 means the HLS run failed/timed out).",
+      "Dropped: valid flag (outcome), util-* (= total-* divided by device capacity, exact functions of the targets)."
+    ]
+  },
+  "license": "CC BY-SA 4.0",
+  "source_papers": [
+    {
+      "title": "Towards a Comprehensive Benchmark for High-Level Synthesis Targeted to FPGAs",
+      "authors": "Y. Bai, A. Sohrabizadeh, Z. Qin, Z. Hu, Y. Sun, J. Cong",
+      "year": 2023,
+      "arxiv_id": null,
+      "doi": null,
+      "url": "https://github.com/ZongyueQin/HLSyn"
+    }
+  ],
+  "target_provenance": {
+    "quote": "The value of each design data point contains the following fields: points: the dictionary stores the specific values for each pragma parameter. valid: if the design is a valid design. Notice that if for a design point valid=False but perf != 0, it can still be used for regression task. perf: value of the performance target. res_util: a dictionary of values for the resource utilization targets",
+    "location": "https://github.com/ZongyueQin/HLSyn/blob/main/README.md (section 'Data Content and Format')"
+  },
+  "notes": "Kernel gemm-p, HLS tool version v18 (AMD/Xilinx SDx 2018.3); every design synthesised by the authors. Targets are latency and the four absolute resource counts (util-* dropped as exact rescalings). Pragma knobs take few discrete values by design. One of 3 HLSyn kernels taken (gemm-p, mvt, 2mm: largest v18 regression sets; max 3 per source).",
+  "found_via": {
+    "route": "GitHub repository search 'HLSyn' (following FPGA/HLS DSE lead after DB4HLS was too large)",
+    "paper": "Towards a Comprehensive Benchmark for High-Level Synthesis Targeted to FPGAs (NeurIPS 2023 Datasets and Benchmarks)",
+    "query": "HLSyn"
+  },
+  "provenance_tier": "A",
+  "miner": "m7_moo_realworld",
+  "verification": {
+    "timestamp": "2026-11-26T23:04:35+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 5,
+      "max_abs_target_corr": 0.65849,
+      "y_fingerprint": "0637eaeaee244e6a",
+      "n_rows": 737,
+      "d_x": 8,
+      "d_y": 5,
+      "per_target": {
+        "target_0": {
+          "nunique": 404,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 542,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 537,
+          "finite_share": 1.0
+        },
+        "target_3": {
+          "nunique": 154,
+          "finite_share": 1.0
+        },
+        "target_4": {
+          "nunique": 175,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64",
+        "target_3": "float64",
+        "target_4": "float64"
+      },
+      "shape_fingerprint": "737x8+5",
+      "content_hash_X": "5248909e21b607df",
+      "content_hash_Y": "ecaad51aed3c48a7"
+    }
+  },
+  "audit_status": "ok_A",
+  "audit_note": "HLSyn README: 'perf: value of the performance target; res_util: ... the resource utilization targets' (explicit target declaration). Kept as the single representative of the HLSyn v18 kernels, which share the identical target set.",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "CC-BY-SA-4.0",
+    "url": "https://github.com/ZongyueQin/HLSyn#license",
+    "retrieved": "2026-11-27"
+  }
+}

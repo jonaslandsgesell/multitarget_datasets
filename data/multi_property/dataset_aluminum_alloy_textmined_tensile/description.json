@@ -1,0 +1,115 @@
+{
+  "dataset_id": "dataset_aluminum_alloy_textmined_tensile",
+  "source_id": "materialscloud:jxxnh-d0p49",
+  "name": "Aluminum alloy mechanical properties text-mined from literature (YS, UTS, elongation)",
+  "task_family": "multi_property",
+  "n_observations": 1278,
+  "n_rows": 1278,
+  "d_x": 5,
+  "d_y": 3,
+  "target_cols": [
+    "YS",
+    "UTS",
+    "elong"
+  ],
+  "feature_cols": [
+    "series",
+    "AA_designation",
+    "temper",
+    "flag_special_processing",
+    "flag_note"
+  ],
+  "drop_cols": [
+    "doi",
+    "name",
+    "caption"
+  ],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://archive.materialscloud.org/api/records/jxxnh-d0p49/files/property.csv/content",
+      "https://archive.materialscloud.org/api/records/jxxnh-d0p49/files/README.txt/content"
+    ],
+    "local_files": [
+      "property.csv",
+      "README.txt"
+    ],
+    "sha256": {
+      "property.csv": "0d67e4dccc81df4847edbb3a407b6ed2a1ef696ac3a58ec622bf3f5dc29a8345",
+      "README.txt": "9ea7b921b1e34dbe1f8d37e74a0644a5b083fa5b7c3dc5f776df53ea64d78e7b"
+    },
+    "archive_member": null,
+    "file_format": "csv (UTF-8 with BOM)",
+    "parse_steps": "pd.read_csv(encoding='utf-8-sig'); X = series (wrought series 1000-8000), table-extracted AA designation (string category, NaN if absent), temper (string), flag (special processing, 1/0) and flag_note (string); Y = YS (MPa), UTS (MPa), elong (%); doi/name/caption dropped (identifiers / free text)."
+  },
+  "license": "CC BY 4.0",
+  "source_papers": [
+    {
+      "title": "Aluminum alloy compositions and properties extracted from a corpus of scientific manuscripts and US patents",
+      "authors": "Pfeiffer, O. P.; Liu, H.; Montanelli, L.; Latypov, M. I.; Sen, F. G.; Hegadekatte, V.; Olivetti, E. A.; Homer, E. R.",
+      "year": 2022,
+      "arxiv_id": null,
+      "doi": "10.1038/s41597-022-01255-z",
+      "url": "https://archive.materialscloud.org/records/jxxnh-d0p49"
+    }
+  ],
+  "target_provenance": {
+    "quote": "Property Dataset: ... 4 property-related headers ... 'YS' - Decimal - Yield strength (MPa); 'UTS' - Decimal - Ultimate tensile strength (MPa); 'temper' - String - Temper designation of the alloy; 'elong' - Decimal - Percent elongation",
+    "location": "https://archive.materialscloud.org/records/jxxnh-d0p49 README.txt 'Variable Information' (Property Dataset)"
+  },
+  "notes": "Features are categorical alloy identifiers (series, AA designation, temper); the composition file is not joined because it has no reliable row key to the property table. Temper is listed among the property headers in the README but is a processing condition, used here as a feature.",
+  "miner": "m2_materials_chem",
+  "verification": {
+    "timestamp": "2026-11-26T22:33:02+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 3,
+      "max_abs_target_corr": 0.94214,
+      "y_fingerprint": "eb5882c87367870a",
+      "n_rows": 1278,
+      "d_x": 5,
+      "d_y": 3,
+      "per_target": {
+        "target_0": {
+          "nunique": 496,
+          "finite_share": 0.6956
+        },
+        "target_1": {
+          "nunique": 686,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 317,
+          "finite_share": 0.6033
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64"
+      },
+      "shape_fingerprint": "1278x5+3",
+      "content_hash_X": "330a93cb808a3eaf",
+      "content_hash_Y": "0ffe0e4d9a709035"
+    }
+  },
+  "provenance_tier": "A",
+  "audit_status": "ok_A",
+  "audit_note": "Sci. Data 2022 README: property dataset with 'property-related headers' YS, UTS, elong (plus temper, used as a feature) separate from the composition data.",
+  "found_via": {
+    "route": "paper-first search by m2_materials_chem (ledger source_paper: Pfeiffer et al. 2022 Sci Data); data at https://archive.materialscloud.org/records/jxxnh-d0p49",
+    "paper": "Aluminum alloy compositions and properties extracted from a corpus of scientific manuscripts and US patents (10.1038/s41597-022-01255-z)",
+    "query": null
+  },
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "Creative Commons Attribution 4.0 International (cc-by-4.0)",
+    "url": "https://archive.materialscloud.org/records/jxxnh-d0p49",
+    "retrieved": "2026-11-27"
+  }
+}

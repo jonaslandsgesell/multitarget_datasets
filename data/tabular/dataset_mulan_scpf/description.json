@@ -1,0 +1,138 @@
+{
+  "dataset_id": "dataset_mulan_scpf",
+  "source_id": "openml:41487",
+  "name": "scpf",
+  "task_family": "tabular",
+  "n_observations": 1137,
+  "n_rows": 1137,
+  "d_x": 23,
+  "d_y": 3,
+  "target_cols": [
+    "num_views",
+    "num_votes",
+    "num_comments"
+  ],
+  "feature_cols": [
+    "daysUntilLastIssue",
+    "source_city_initiated",
+    "source_android",
+    "source_remote_api_created",
+    "source_new_map_widget",
+    "source_iphone",
+    "tag_type_tree",
+    "tag_type_street_light",
+    "tag_type_graffiti",
+    "tag_type_pothole",
+    "tag_type_signs",
+    "tag_type_overgrowth",
+    "tag_type_traffic",
+    "tag_type_trash",
+    "tag_type_blighted_property",
+    "tag_type_sidewalk",
+    "latitude",
+    "longitude",
+    "city_Oakland",
+    "city_Chicago",
+    "city_NH",
+    "city_Richmond",
+    "distanceFromCenter"
+  ],
+  "drop_cols": [],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://api.openml.org/data/v1/download/21230444/scpf.arff"
+    ],
+    "sha256": {
+      "scpf.arff": "7ca0cac17d02b3fb981b2fa954fa508c15bdd58dba3a23a70ad4b432a81fa95e"
+    },
+    "archive_member": null,
+    "file_format": "arff",
+    "parse_steps": [
+      "Download ARFF from OpenML file id 21230444 (Mulan MTR copy).",
+      "Parse dense ARFF; '?' -> NaN; numeric attrs -> float; nominal attrs kept as strings.",
+      "Targets = Mulan-declared target attributes (last 3 attributes): ['num_views', 'num_votes', 'num_comments'].",
+      "Drop rows where all targets are NaN (none). All other attributes -> X."
+    ]
+  },
+  "license": "OpenML 'Public'; original sources see source_papers",
+  "source_papers": [
+    {
+      "title": "Multi-target regression via input space expansion: treating targets as inputs",
+      "authors": "E. Spyromitros-Xioufis, G. Tsoumakas, W. Groves, I. Vlahavas",
+      "year": 2016,
+      "arxiv_id": "1211.6581",
+      "doi": "10.1007/s10994-016-5546-z",
+      "url": "https://link.springer.com/article/10.1007/s10994-016-5546-z"
+    },
+    {
+      "title": "Kaggle See Click Predict Fix competition",
+      "authors": "Kaggle",
+      "year": 2013,
+      "arxiv_id": null,
+      "doi": null,
+      "url": "https://www.kaggle.com/c/see-click-predict-fix"
+    }
+  ],
+  "target_provenance": {
+    "quote": "It concerns the prediction of three target variables that represent the number of views, clicks and comments that a specific 311 issue will receive. default_target_attribute: num_views,num_votes,num_comments",
+    "location": "https://www.openml.org/d/41487 (description + default_target_attribute); https://mulan.sourceforge.net/datasets-mtr.html"
+  },
+  "notes": "Mulan 1% sample of a Kaggle competition; downloaded from the public OpenML copy (no login). Count targets; num_votes (11 distinct) and num_comments (9 distinct) are genuine counts, not class codes.",
+  "verification": {
+    "timestamp": "2026-11-26T22:32:00+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [
+      "target_2: only 9 distinct values (check it is not ordinal/class)"
+    ],
+    "checks": {
+      "y_rank": 3,
+      "max_abs_target_corr": 0.75755,
+      "y_fingerprint": "71af865844837ee4",
+      "n_rows": 1137,
+      "d_x": 23,
+      "d_y": 3,
+      "per_target": {
+        "target_0": {
+          "nunique": 96,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 11,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 9,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64"
+      },
+      "shape_fingerprint": "1137x23+3",
+      "content_hash_X": "81f237b8dca9e990",
+      "content_hash_Y": "585d5d2871c4180d"
+    }
+  },
+  "found_via": {
+    "route": "arXiv HTML dataset table of the Mulan MTR benchmark paper, then OpenML/SourceForge Mulan mirror",
+    "paper": "Multi-target regression via input space expansion: treating targets as inputs (Spyromitros-Xioufis et al., arXiv 1211.6581, doi 10.1007/s10994-016-5546-z)",
+    "query": "multi-target regression benchmark datasets Mulan"
+  },
+  "miner": "m1_mtr_core",
+  "provenance_tier": "B",
+  "audit_status": "ok",
+  "audit_note": "One of 3 kept from Spyromitros-Xioufis 2016 (cap). 'clicks' in paper = num_votes column.",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "Public (OpenML 'licence' field; no further terms stated)",
+    "url": "https://www.openml.org/d/41487",
+    "retrieved": "2026-11-27"
+  }
+}

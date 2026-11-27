@@ -1,0 +1,192 @@
+{
+  "dataset_id": "dataset_asds_maleckar_atrial_biomarkers",
+  "source_id": "github:paulcon/as-data-sets@a463bb3/biomedical_cardiovascular/Atrial_Cell_Models_Courtemanche_Maleckar",
+  "name": "Maleckar human atrial cell model, Stage 1 design (Coveney & Clayton 2020)",
+  "task_family": "multi_output_sim",
+  "n_observations": 286,
+  "n_rows": 286,
+  "d_x": 22,
+  "d_y": 11,
+  "target_cols": [
+    "dVdt_max",
+    "Vmax",
+    "V20",
+    "V40",
+    "V60",
+    "V80",
+    "APD50",
+    "APD90",
+    "RestVm",
+    "Ca_min",
+    "Ca_max"
+  ],
+  "feature_cols": [
+    "PNa",
+    "GK1",
+    "Gt",
+    "GKur",
+    "GKr",
+    "GKs",
+    "GCaL",
+    "GbNa",
+    "GbCa",
+    "INaKmax",
+    "KNaCa",
+    "IpCamax",
+    "alpha_rel",
+    "tau_tr",
+    "Iupmax",
+    "Kcyca",
+    "Ksrca",
+    "Kxcs",
+    "Cm",
+    "Nao",
+    "Ko",
+    "Cao"
+  ],
+  "drop_cols": [],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://raw.githubusercontent.com/paulcon/as-data-sets/a463bb39f4b7602c697a0cb2d3465259a8ef8a50/biomedical_cardiovascular/Atrial_Cell_Models_Courtemanche_Maleckar/maleckar_stage1_inputs.csv",
+      "https://raw.githubusercontent.com/paulcon/as-data-sets/a463bb39f4b7602c697a0cb2d3465259a8ef8a50/biomedical_cardiovascular/Atrial_Cell_Models_Courtemanche_Maleckar/maleckar_stage1_outputs.csv"
+    ],
+    "sha256": {
+      "maleckar_stage1_inputs.csv": "896bebc80936e19b408ee385d5bf369bfb0b21cb05da17de9247e171979937c6",
+      "maleckar_stage1_outputs.csv": "744a45f1bd095d88c7610a8158dfbd06fc1e764e9aaf1165365a68ae38bb6bc8"
+    },
+    "archive_member": null,
+    "file_format": "csv with leading '#' comment lines (last = column names with units)",
+    "parse_steps": [
+      "column names from the last '#' line (units in brackets/parentheses stripped); pd.read_csv(path, comment='#', header=None, names=...)",
+      "X = 22 Stage 1 inputs of maleckar_stage1_inputs.csv",
+      "Y = the 11 biomarkers of maleckar_stage1_outputs.csv (Stage 2 subset design not taken)"
+    ]
+  },
+  "license": "CC BY 4.0",
+  "source_papers": [
+    {
+      "title": "Sensitivity and Uncertainty Analysis of Two Human Atrial Cardiac Cell Models Using Gaussian Process Emulators",
+      "authors": "S. Coveney, R. H. Clayton",
+      "year": 2020,
+      "arxiv_id": null,
+      "doi": "10.3389/fphys.2020.00364",
+      "url": "https://doi.org/10.3389/fphys.2020.00364"
+    },
+    {
+      "title": "Design data for sensitivity analysis of human atrial myocyte models (figshare)",
+      "authors": "R. Clayton, S. Coveney",
+      "year": 2019,
+      "arxiv_id": null,
+      "doi": "10.15131/shef.data.11309756.v1",
+      "url": "https://doi.org/10.15131/shef.data.11309756.v1"
+    },
+    {
+      "title": "as-data-sets: active subspaces data sets (biomedical_cardiovascular/Atrial_Cell_Models_Courtemanche_Maleckar/DATA.md)",
+      "authors": "P. G. Constantine et al. (curators)",
+      "year": 2026,
+      "arxiv_id": null,
+      "doi": null,
+      "url": "https://github.com/paulcon/as-data-sets/tree/a463bb39f4b7602c697a0cb2d3465259a8ef8a50/biomedical_cardiovascular/Atrial_Cell_Models_Courtemanche_Maleckar"
+    }
+  ],
+  "target_provenance": {
+    "quote": "| `maleckar_stage1_outputs.csv` | 286 \u00d7 11 | stored outputs | ... - **Quantities of interest.** The 11 biomarkers above, from the last (Stage 1) or S2 (Stage 2) beat. The notebook's headline QoI is APD90 (ms), the one the paper analyzes most (Figs. 6, 9, 11, 12), and summarizes the other ten. No transform.",
+    "location": "https://github.com/paulcon/as-data-sets/blob/a463bb39f4b7602c697a0cb2d3465259a8ef8a50/biomedical_cardiovascular/Atrial_Cell_Models_Courtemanche_Maleckar/DATA.md (Files table and Model / Quantities of interest)"
+  },
+  "notes": "Tier A: authors' figshare runs of a different cell model (Maleckar 2009) than the Courtemanche set, published as separate files. Ca_min has ~72 distinct values (6-decimal storage precision).",
+  "miner": "m8_leads_followup",
+  "found_via": {
+    "route": "orchestrator lead: GitHub curated collection paulcon/as-data-sets (pinned commit a463bb3), per-dataset DATA.md read, original paper checked via DATA.md citation",
+    "paper": null,
+    "query": null
+  },
+  "provenance_tier": "A",
+  "verification": {
+    "timestamp": "2026-11-26T22:50:17+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 11,
+      "max_abs_target_corr": 0.96715,
+      "y_fingerprint": "5eb8bbd230d90e5f",
+      "n_rows": 286,
+      "d_x": 22,
+      "d_y": 11,
+      "per_target": {
+        "target_0": {
+          "nunique": 286,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 286,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 286,
+          "finite_share": 1.0
+        },
+        "target_3": {
+          "nunique": 286,
+          "finite_share": 1.0
+        },
+        "target_4": {
+          "nunique": 286,
+          "finite_share": 1.0
+        },
+        "target_5": {
+          "nunique": 286,
+          "finite_share": 1.0
+        },
+        "target_6": {
+          "nunique": 286,
+          "finite_share": 1.0
+        },
+        "target_7": {
+          "nunique": 286,
+          "finite_share": 1.0
+        },
+        "target_8": {
+          "nunique": 286,
+          "finite_share": 1.0
+        },
+        "target_9": {
+          "nunique": 72,
+          "finite_share": 1.0
+        },
+        "target_10": {
+          "nunique": 269,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64",
+        "target_3": "float64",
+        "target_4": "float64",
+        "target_5": "float64",
+        "target_6": "float64",
+        "target_7": "float64",
+        "target_8": "float64",
+        "target_9": "float64",
+        "target_10": "float64"
+      },
+      "shape_fingerprint": "286x22+11",
+      "content_hash_X": "e03a0617a199e835",
+      "content_hash_Y": "b03b9bc029660132"
+    }
+  },
+  "audit_status": "ok_A",
+  "audit_note": "Authors' figshare design data with their 11 biomarker outputs for the Maleckar model, a separate deposited file/model; 2 datasets from this paper, within the cap.",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "CC BY 4.0",
+    "url": "https://figshare.com/articles/dataset/Design_data_for_sensitivity_analysis_of_human_atrial_myocyte_models/11309756",
+    "retrieved": "2026-11-27"
+  }
+}

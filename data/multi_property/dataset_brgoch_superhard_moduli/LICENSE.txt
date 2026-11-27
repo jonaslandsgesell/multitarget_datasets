@@ -1,0 +1,38 @@
+Dataset: brgoch_superhard_moduli
+Source licence page: https://figshare.com/articles/dataset/Brgoch_Superhard_Materials_Training_Data/7427879
+Retrieved: 2026-11-27
+Licence as stated by source: MIT
+Previous description.json license field: CC BY 4.0 (matminer figshare dataset)
+Verification: VERIFIED - licence statement taken directly from the source (see below)
+==============================================================================
+VERBATIM SOURCE STATEMENT
+==============================================================================
+figshare article 7427879 "Brgoch Superhard Materials Training Data", DOI 10.6084/m9.figshare.7427879.v2 (https://api.figshare.com/v2/articles/7427879; file 13858931 brgoch_superhard_training.json.gz belongs to it), field "license":
+{"value": 3, "name": "MIT", "url": "https://opensource.org/licenses/MIT"}
+
+NOTE: the previous description.json stated "CC BY 4.0 (matminer figshare dataset)"; the figshare record itself states MIT. Original authors: Mansouri Tehrani et al., J. Am. Chem. Soc. 2018 (doi 10.1021/jacs.8b02717). No copyright-holder line is given on the figshare record.
+
+==============================================================================
+CANONICAL LEGAL TEXT (MIT licence template, https://opensource.org/licenses/MIT; copyright holder not stated by source)
+==============================================================================
+MIT License
+
+Copyright (c) <not stated by source> <not stated by source>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

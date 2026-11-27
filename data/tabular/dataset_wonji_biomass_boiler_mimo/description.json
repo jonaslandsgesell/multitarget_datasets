@@ -1,0 +1,104 @@
+{
+  "dataset_id": "dataset_wonji_biomass_boiler_mimo",
+  "source_id": "mendeley:g5t4yxymy7.1",
+  "name": "Wonji sugar factory 31.5 MW biomass boiler steam drum (MIMO)",
+  "task_family": "tabular",
+  "n_observations": 200,
+  "n_rows": 200,
+  "d_x": 4,
+  "d_y": 3,
+  "target_cols": [
+    "Temperature (degc)",
+    "Pressure (PSI)",
+    "Drum level (%)"
+  ],
+  "feature_cols": [
+    "Air flow1(TPH)",
+    "Airflow2(TPH)",
+    "Water flow (Kg/s)",
+    "Stoker speed (RPM)"
+  ],
+  "drop_cols": [],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://data.mendeley.com/public-files/datasets/g5t4yxymy7/files/aa3516f1-becf-4263-8b33-e5346628bc9b/file_downloaded"
+    ],
+    "sha256": {
+      "data.xlsx": "e797e8eae4ebe00ff466c684d6925a4fd1a1dab34b268db6815deaea32458d8c"
+    },
+    "archive_member": null,
+    "file_format": "xlsx (Sheet1)",
+    "parse_steps": "Read Sheet1 header row 0 (stdlib xlsx reader); X = Air flow1(TPH), Airflow2(TPH), Water flow (Kg/s), Stoker speed (RPM) (the 4 boiler inputs); Y = Temperature (degc), Pressure (PSI), Drum level (%) (the 3 boiler outputs). Row order = original (time order)."
+  },
+  "license": "CC BY 4.0",
+  "source_papers": [
+    {
+      "title": "31.5 MW Wonji sugar factory steam drum data (Mendeley Data)",
+      "authors": "dataset authors (Mendeley Data g5t4yxymy7)",
+      "year": null,
+      "arxiv_id": null,
+      "doi": "10.17632/g5t4yxymy7.1",
+      "url": "https://data.mendeley.com/datasets/g5t4yxymy7/1"
+    }
+  ],
+  "target_provenance": {
+    "quote": "The training data to Model a MIMO Biomass Boiler using a Radial Basis Function Neural Network. The Biomass Boiler has Four inputs and Three outputs.",
+    "location": "https://data.mendeley.com/datasets/g5t4yxymy7/1 (dataset description); columns 1-4 inputs, 5-7 outputs"
+  },
+  "notes": "Small (n=200) industrial boiler MIMO identification data; inputs = two air flows, feed-water flow, stoker speed; outputs = steam temperature, steam pressure, drum level.",
+  "miner": "m6_process_energy_repo",
+  "verification": {
+    "timestamp": "2026-11-26T22:35:49+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 3,
+      "max_abs_target_corr": 0.9438,
+      "y_fingerprint": "5c85cb99c195d5c5",
+      "n_rows": 200,
+      "d_x": 4,
+      "d_y": 3,
+      "per_target": {
+        "target_0": {
+          "nunique": 68,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 57,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 200,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64"
+      },
+      "shape_fingerprint": "200x4+3",
+      "content_hash_X": "ff31a01688efb3a1",
+      "content_hash_Y": "d4ca2da12de2ed0e"
+    }
+  },
+  "provenance_tier": "A",
+  "audit_status": "ok_A",
+  "audit_note": "Mendeley g5t4yxymy7: 'The Biomass Boiler has Four inputs and Three outputs' (steam temperature, pressure, drum level).",
+  "found_via": {
+    "route": "paper-first search by m6_process_energy_repo (ledger source_paper: Mendeley g5t4yxymy7); data at https://data.mendeley.com/datasets/g5t4yxymy7/1",
+    "paper": "31.5 MW Wonji sugar factory steam drum data (Mendeley Data) (10.17632/g5t4yxymy7.1)",
+    "query": null
+  },
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "CC BY 4.0",
+    "url": "https://data.mendeley.com/datasets/g5t4yxymy7/1",
+    "retrieved": "2026-11-27"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "dataset_id": "dataset_kerman_office_energyplus_eui",
+  "source_id": "mendeley:6c63pj5nf4.1",
+  "name": "Kerman low-rise office EnergyPlus factorial (EUI, heating EUI, cooling EUI)",
+  "task_family": "multi_output_sim",
+  "n_observations": 15360,
+  "n_rows": 15360,
+  "d_x": 7,
+  "d_y": 3,
+  "target_cols": [
+    "out:eui",
+    "out:Heating eui",
+    "out:Cooling eui"
+  ],
+  "feature_cols": [
+    "in:Aspect Ratio",
+    "in:Orientation",
+    "in:WWR",
+    "in:Glass U-factor",
+    "in:SHGC",
+    "in:Lighting Power Density",
+    "in:EX-Wall Insulation_Thickness"
+  ],
+  "drop_cols": [],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://data.mendeley.com/public-files/datasets/6c63pj5nf4/files/e2b17a8d-2c79-41c5-91a8-250aa55064a0/file_downloaded"
+    ],
+    "sha256": {
+      "pkg.zip": "f839429ec6371acef8d59e04739f0db7f9a96a0489c0cd71cf58c15bcf336653"
+    },
+    "archive_member": "data/final_factorial_dataset.csv",
+    "file_format": "zip -> csv",
+    "parse_steps": "Read zip member data/final_factorial_dataset.csv (read in memory, nothing extracted) with pd.read_csv; X = 7 columns prefixed 'in:'; Y = out:eui, out:Heating eui, out:Cooling eui."
+  },
+  "license": "CC BY 4.0",
+  "source_papers": [
+    {
+      "title": "Predictive Fidelity and Explanatory Consistency in Explainable Surrogate Models for Building Energy: Comparison with Simulator-Derived Response Structure (dataset + code, Mendeley Data)",
+      "authors": "dataset authors (Mendeley Data 6c63pj5nf4)",
+      "year": 2026,
+      "arxiv_id": null,
+      "doi": "10.17632/6c63pj5nf4.1",
+      "url": "https://data.mendeley.com/datasets/6c63pj5nf4/1"
+    }
+  ],
+  "target_provenance": {
+    "quote": "| out:eui | EUI | Annual total energy use intensity; kWh/m2 year | Target | ... | Primary target | ; | out:Heating eui | ... | Target | ... | Complementary diagnostic | ; | out:Cooling eui | ... | Target | ... | Primary target |",
+    "location": "DATA_DICTIONARY.md inside DIBE_research_data_package_READY_TO_UPLOAD.zip, https://data.mendeley.com/datasets/6c63pj5nf4/1"
+  },
+  "notes": "Complete discrete factorial of 15,360 EnergyPlus/Honeybee runs (hot-arid climate, Kerman, Iran); all inputs are discrete levels. Total EUI includes lighting/equipment so it is not a linear function of heating+cooling EUI.",
+  "miner": "m6_process_energy_repo",
+  "verification": {
+    "timestamp": "2026-11-26T22:35:42+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 3,
+      "max_abs_target_corr": 0.9485,
+      "y_fingerprint": "d5ea9f4495fdf72a",
+      "n_rows": 15360,
+      "d_x": 7,
+      "d_y": 3,
+      "per_target": {
+        "target_0": {
+          "nunique": 11698,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 6539,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 11505,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64"
+      },
+      "shape_fingerprint": "15360x7+3",
+      "content_hash_X": "e3fae8fa91210e48",
+      "content_hash_Y": "93640376f2f8431c"
+    }
+  },
+  "provenance_tier": "A",
+  "audit_status": "ok_A",
+  "audit_note": "DATA_DICTIONARY.md marks out:eui, out:Heating eui, out:Cooling eui with role 'Target'.",
+  "found_via": {
+    "route": "paper-first search by m6_process_energy_repo (ledger source_paper: Mendeley 6c63pj5nf4); data at https://data.mendeley.com/datasets/6c63pj5nf4/1",
+    "paper": "Predictive Fidelity and Explanatory Consistency in Explainable Surrogate Models for Building Energy: Comparison with Simulator-Derived Response Structure (dataset + code, Mendeley Data) (10.17632/6c63pj5nf4.1)",
+    "query": null
+  },
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "CC-BY-4.0",
+    "url": "https://data.mendeley.com/datasets/6c63pj5nf4/1",
+    "retrieved": "2026-11-27"
+  }
+}

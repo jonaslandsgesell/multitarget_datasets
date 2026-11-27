@@ -1,0 +1,110 @@
+{
+  "dataset_id": "dataset_uci_tetouan_power",
+  "source_id": "uci:849",
+  "name": "Power Consumption of Tetouan City",
+  "task_family": "tabular",
+  "n_observations": 52416,
+  "n_rows": 52416,
+  "d_x": 6,
+  "d_y": 3,
+  "target_cols": [
+    "Zone 1 Power Consumption",
+    "Zone 2  Power Consumption",
+    "Zone 3  Power Consumption"
+  ],
+  "feature_cols": [
+    "DateTime",
+    "Temperature",
+    "Humidity",
+    "Wind Speed",
+    "general diffuse flows",
+    "diffuse flows"
+  ],
+  "drop_cols": [],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://archive.ics.uci.edu/static/public/849/data.csv"
+    ],
+    "sha256": {
+      "data.csv": "ca8b2f30cf07dd872cb7f2aa45dac110ee38dbe5fc5910a6ff4bcc530dae3a40"
+    },
+    "archive_member": null,
+    "file_format": "csv (header)",
+    "parse_steps": [
+      "pd.read_csv(data.csv)",
+      "DateTime parsed with format '%m/%d/%Y %H:%M' (kept as datetime feature)",
+      "targets = the three 'Zone k Power Consumption' columns (UCI role Target)"
+    ]
+  },
+  "license": "CC BY 4.0 (UCI)",
+  "source_papers": [
+    {
+      "title": "Comparison of Machine Learning Algorithms for the Power Consumption Prediction: Case Study of Tetouan city",
+      "authors": "A. Salam, A. El Hibaoui",
+      "year": 2018,
+      "arxiv_id": null,
+      "doi": "10.1109/IRSEC.2018.8703007",
+      "url": "https://archive.ics.uci.edu/dataset/849"
+    }
+  ],
+  "target_provenance": {
+    "quote": "UCI variables table: 'Zone 1 Power Consumption' role=Target, 'Zone 2  Power Consumption' role=Target, 'Zone 3  Power Consumption' role=Target",
+    "location": "https://archive.ics.uci.edu/dataset/849 (Variables table / UCI API variables.role)"
+  },
+  "notes": "10-minute data for 2017; features are weather variables and the timestamp.",
+  "miner": "m3_engineering_sim",
+  "verification": {
+    "timestamp": "2026-11-26T22:33:23+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 3,
+      "max_abs_target_corr": 0.83452,
+      "y_fingerprint": "4fa11b87815cb3ac",
+      "n_rows": 52416,
+      "d_x": 6,
+      "d_y": 3,
+      "per_target": {
+        "target_0": {
+          "nunique": 27709,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 29621,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 22838,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64"
+      },
+      "shape_fingerprint": "52416x6+3",
+      "content_hash_X": "673008aa7fdffdfe",
+      "content_hash_Y": "4a6a14a1c70be6c5"
+    }
+  },
+  "provenance_tier": "A",
+  "audit_status": "ok_A",
+  "audit_note": "UCI 849 variables API: the three Zone Power Consumption columns have role=Target.",
+  "found_via": {
+    "route": "paper-first search by m3_engineering_sim (ledger source_paper: Salam & El Hibaoui 2018); data at https://archive.ics.uci.edu/dataset/849",
+    "paper": "Comparison of Machine Learning Algorithms for the Power Consumption Prediction: Case Study of Tetouan city (10.1109/IRSEC.2018.8703007)",
+    "query": null
+  },
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "CC BY 4.0",
+    "url": "https://archive.ics.uci.edu/dataset/849/power+consumption+of+tetouan+city",
+    "retrieved": "2026-11-27"
+  }
+}

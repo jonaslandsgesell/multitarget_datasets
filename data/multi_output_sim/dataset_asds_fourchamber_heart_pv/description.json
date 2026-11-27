@@ -1,0 +1,261 @@
+{
+  "dataset_id": "dataset_asds_fourchamber_heart_pv",
+  "source_id": "github:paulcon/as-data-sets@a463bb3/biomedical_cardiovascular/Four_Chamber_Heart_Electromechanics",
+  "name": "Four-chamber heart electromechanics pressure-volume features (Strocchi et al. 2023)",
+  "task_family": "multi_output_sim",
+  "n_observations": 407,
+  "n_rows": 407,
+  "d_x": 45,
+  "d_y": 20,
+  "target_cols": [
+    "EDV_LV",
+    "EDP_LV",
+    "ESV_LV",
+    "pmax_LV",
+    "dpdt_max_LV",
+    "dpdt_min_LV",
+    "EDV_RV",
+    "EDP_RV",
+    "ESV_RV",
+    "pmax_RV",
+    "dpdt_max_RV",
+    "dpdt_min_RV",
+    "EDV_LA",
+    "ESV_LA",
+    "EDVvwave_LA",
+    "pmax_LA",
+    "EDV_RA",
+    "ESV_RA",
+    "EDVvwave_RA",
+    "pmax_RA"
+  ],
+  "feature_cols": [
+    "PCa",
+    "TRPN_v",
+    "GNCX",
+    "Tref_v",
+    "TRPN50_v",
+    "nTm_v",
+    "nTRPN_v",
+    "rs_v",
+    "rw_v",
+    "Aeff_v",
+    "ku_v",
+    "ca50_v",
+    "mu_v",
+    "Iup_max_a",
+    "Trpn_max_a",
+    "gCaL_a",
+    "Tref_a",
+    "TRPN50_a",
+    "nTm_a",
+    "nTRPN_a",
+    "rs_a",
+    "rw_a",
+    "Aeff_a",
+    "phi_a",
+    "ca50_a",
+    "mu_a",
+    "CVf_v",
+    "kFEC",
+    "CVf_a",
+    "kBB",
+    "AVdelay",
+    "Rsys",
+    "Rpulm",
+    "lAo",
+    "kAo",
+    "a_v",
+    "bt_v",
+    "a_a",
+    "bf_a",
+    "bt_a",
+    "kperi",
+    "EDPshift_LV",
+    "EDPunload_RV",
+    "aLvRv",
+    "TrefLvRv"
+  ],
+  "drop_cols": [],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://raw.githubusercontent.com/paulcon/as-data-sets/a463bb39f4b7602c697a0cb2d3465259a8ef8a50/biomedical_cardiovascular/Four_Chamber_Heart_Electromechanics/fourchamber_inputs.csv",
+      "https://raw.githubusercontent.com/paulcon/as-data-sets/a463bb39f4b7602c697a0cb2d3465259a8ef8a50/biomedical_cardiovascular/Four_Chamber_Heart_Electromechanics/fourchamber_outputs.csv"
+    ],
+    "sha256": {
+      "fourchamber_inputs.csv": "6c294f080b36639a446b2b8b739216eaaf03d08a474e8cebfd6317fefa2fd9b3",
+      "fourchamber_outputs.csv": "93fc07357fc885891f9d2bed16097629eff15b86e76f8e97147aaad23b7f1a5c"
+    },
+    "archive_member": null,
+    "file_format": "csv with leading '#' comment lines (last = column names with units)",
+    "parse_steps": [
+      "column names from the last '#' line (units in brackets/parentheses stripped); pd.read_csv(path, comment='#', header=None, names=...)",
+      "X = 45 simulator parameters of fourchamber_inputs.csv",
+      "Y = the 20 pressure-volume features of fourchamber_outputs.csv"
+    ]
+  },
+  "license": "CC BY 4.0 (Zenodo 10.5281/zenodo.7405335)",
+  "source_papers": [
+    {
+      "title": "Cell to whole organ global sensitivity analysis on a four-chamber heart electromechanics model using Gaussian processes emulators",
+      "authors": "M. Strocchi, S. Longobardi, C. M. Augustin, M. A. F. Gsell, A. Petras, C. A. Rinaldi, E. J. Vigmond, G. Plank, C. J. Oates, R. D. Wilkinson, S. A. Niederer",
+      "year": 2023,
+      "arxiv_id": null,
+      "doi": "10.1371/journal.pcbi.1011257",
+      "url": "https://doi.org/10.1371/journal.pcbi.1011257"
+    },
+    {
+      "title": "as-data-sets: active subspaces data sets (biomedical_cardiovascular/Four_Chamber_Heart_Electromechanics/DATA.md)",
+      "authors": "P. G. Constantine et al. (curators)",
+      "year": 2026,
+      "arxiv_id": null,
+      "doi": null,
+      "url": "https://github.com/paulcon/as-data-sets/tree/a463bb39f4b7602c697a0cb2d3465259a8ef8a50/biomedical_cardiovascular/Four_Chamber_Heart_Electromechanics"
+    }
+  ],
+  "target_provenance": {
+    "quote": "| `fourchamber_outputs.csv` | 407 \u00d7 20: LV, RV, LA, RA pressure-volume features (mL, mmHg, mmHg/s); row i matches row i of the inputs | Zenodo `fourchamber/outputs.csv` | ... **Quantities of interest** (p. 16, Table 4). 20 features of the last beat: for LV and RV, EDV, EDP, ESV,",
+    "location": "https://github.com/paulcon/as-data-sets/blob/a463bb39f4b7602c697a0cb2d3465259a8ef8a50/biomedical_cardiovascular/Four_Chamber_Heart_Electromechanics/DATA.md (Files table and Model / Quantities of interest)"
+  },
+  "notes": "Tier A: authors' Zenodo runs; QoIs = paper Table 4.",
+  "miner": "m8_leads_followup",
+  "found_via": {
+    "route": "orchestrator lead: GitHub curated collection paulcon/as-data-sets (pinned commit a463bb3), per-dataset DATA.md read, original paper checked via DATA.md citation",
+    "paper": null,
+    "query": null
+  },
+  "provenance_tier": "A",
+  "verification": {
+    "timestamp": "2026-11-26T22:50:21+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 20,
+      "max_abs_target_corr": 0.93493,
+      "y_fingerprint": "7026a9b41d4c889d",
+      "n_rows": 407,
+      "d_x": 45,
+      "d_y": 20,
+      "per_target": {
+        "target_0": {
+          "nunique": 392,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 299,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 393,
+          "finite_share": 1.0
+        },
+        "target_3": {
+          "nunique": 391,
+          "finite_share": 1.0
+        },
+        "target_4": {
+          "nunique": 334,
+          "finite_share": 1.0
+        },
+        "target_5": {
+          "nunique": 247,
+          "finite_share": 1.0
+        },
+        "target_6": {
+          "nunique": 391,
+          "finite_share": 1.0
+        },
+        "target_7": {
+          "nunique": 215,
+          "finite_share": 1.0
+        },
+        "target_8": {
+          "nunique": 387,
+          "finite_share": 1.0
+        },
+        "target_9": {
+          "nunique": 355,
+          "finite_share": 1.0
+        },
+        "target_10": {
+          "nunique": 269,
+          "finite_share": 1.0
+        },
+        "target_11": {
+          "nunique": 114,
+          "finite_share": 1.0
+        },
+        "target_12": {
+          "nunique": 381,
+          "finite_share": 1.0
+        },
+        "target_13": {
+          "nunique": 378,
+          "finite_share": 1.0
+        },
+        "target_14": {
+          "nunique": 392,
+          "finite_share": 1.0
+        },
+        "target_15": {
+          "nunique": 287,
+          "finite_share": 1.0
+        },
+        "target_16": {
+          "nunique": 374,
+          "finite_share": 1.0
+        },
+        "target_17": {
+          "nunique": 363,
+          "finite_share": 1.0
+        },
+        "target_18": {
+          "nunique": 380,
+          "finite_share": 1.0
+        },
+        "target_19": {
+          "nunique": 224,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64",
+        "target_3": "float64",
+        "target_4": "float64",
+        "target_5": "float64",
+        "target_6": "float64",
+        "target_7": "float64",
+        "target_8": "float64",
+        "target_9": "float64",
+        "target_10": "float64",
+        "target_11": "float64",
+        "target_12": "float64",
+        "target_13": "float64",
+        "target_14": "float64",
+        "target_15": "float64",
+        "target_16": "float64",
+        "target_17": "float64",
+        "target_18": "float64",
+        "target_19": "float64"
+      },
+      "shape_fingerprint": "407x45+20",
+      "content_hash_X": "5f2a92d596b598e3",
+      "content_hash_Y": "48c181af28922453"
+    }
+  },
+  "audit_status": "ok_A",
+  "audit_note": "Authors' Zenodo 7405335 runs (Strocchi et al. 2023, PLOS CB); 20 outputs are the paper's Table 4 features. Counts 1 of 3 from this paper.",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "CC BY 4.0 (cc-by-4.0)",
+    "url": "https://zenodo.org/records/7405335",
+    "retrieved": "2026-11-27"
+  }
+}

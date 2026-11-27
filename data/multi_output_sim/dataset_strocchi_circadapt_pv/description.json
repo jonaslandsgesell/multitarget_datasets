@@ -1,0 +1,274 @@
+{
+  "dataset_id": "dataset_strocchi_circadapt_pv",
+  "source_id": "zenodo:7405335/CircAdapt",
+  "name": "CircAdapt four-chamber pressure-volume features (Strocchi et al. 2023 GPE training set)",
+  "task_family": "multi_output_sim",
+  "n_observations": 630,
+  "n_rows": 630,
+  "d_x": 21,
+  "d_y": 26,
+  "target_cols": [
+    "EDV,lv",
+    "EDP,lv",
+    "pEndIVC,lv",
+    "pMax,lv",
+    "ESV,lv",
+    "pEndEj,lv",
+    "EDV,rv",
+    "EDP,rv",
+    "pEndIVC,rv",
+    "pMax,rv",
+    "ESV,rv",
+    "pEndEj,rv",
+    "EDV,aWave,la",
+    "pMax,aWave,la",
+    "ESV,aWave,la",
+    "VMax,vWave,la",
+    "pMax,vWave,la",
+    "ESV,vWave,la",
+    "pMin,vWave,la",
+    "EDV,aWave,ra",
+    "pMax,aWave,ra",
+    "ESV,aWave,ra",
+    "VMax,vWave,ra",
+    "pMax,vWave,ra",
+    "ESV,vWave,ra",
+    "pMin,vWave,ra"
+  ],
+  "feature_cols": [
+    "Dp,ref,pulm",
+    "Dp,ref,sys",
+    "Rsys",
+    "Rpulm",
+    "sActMax,v",
+    "sActMax,a",
+    "sPasMax,v",
+    "sPasMax,a",
+    "p0,Ao",
+    "p0,Pa",
+    "p0,Ve",
+    "p0,Pve",
+    "lAo",
+    "lPa",
+    "lVe",
+    "lPve",
+    "AVdelay",
+    "kAo",
+    "kVe",
+    "kPa",
+    "kPve"
+  ],
+  "drop_cols": [],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://zenodo.org/api/records/7405335/files/CircAdapt.tar.xz/content"
+    ],
+    "sha256": {
+      "CircAdapt.tar.xz": "05c45193a0195a6997f85e96da9dfd4adcea9cab3173fa8dbaa12048511222d3"
+    },
+    "archive_member": "CircAdapt/parameters.csv, CircAdapt/outputs.csv",
+    "file_format": "tar.xz with two CSV files (header row)",
+    "parse_steps": [
+      "open tar.xz with tarfile (in-memory extractfile, no extraction)",
+      "X = pd.read_csv(CircAdapt/parameters.csv): 21 CircAdapt parameters",
+      "Y = pd.read_csv(CircAdapt/outputs.csv): 26 LV/RV/LA/RA pressure-volume features",
+      "rows aligned by position"
+    ]
+  },
+  "license": "CC BY 4.0",
+  "source_papers": [
+    {
+      "title": "Cell to whole organ global sensitivity analysis on a four-chamber heart electromechanics model using Gaussian processes emulators",
+      "authors": "M. Strocchi, S. Longobardi, C. M. Augustin, M. A. F. Gsell, A. Petras, C. A. Rinaldi, E. J. Vigmond, G. Plank, C. J. Oates, R. D. Wilkinson, S. A. Niederer",
+      "year": 2023,
+      "arxiv_id": null,
+      "doi": "10.1371/journal.pcbi.1011257",
+      "url": "https://doi.org/10.1371/journal.pcbi.1011257"
+    },
+    {
+      "title": "Training Datasets (Zenodo)",
+      "authors": "M. Strocchi et al.",
+      "year": 2022,
+      "arxiv_id": null,
+      "doi": "10.5281/zenodo.7405335",
+      "url": "https://zenodo.org/records/7405335"
+    }
+  ],
+  "target_provenance": {
+    "quote": "Every folder contains two csv files: - parameters.csv: the rows are the samples and the columns represent the parameters that were varied in the analysis - outputs.csv: the rows are the samples and the columns represent the values for the output features simulated for each sample ... The folder CircAdapt contains the training dataset for the GPEs to predict four-chamber pressure and volume features with the CircAdapt ODE model.",
+    "location": "https://zenodo.org/records/7405335 (record description)"
+  },
+  "notes": "Third and last dataset taken from the Strocchi et al. 2023 paper (with asds_fourchamber_heart_pv and asds_torord_ionic_calcium); a different simulator (CircAdapt 0D ODE) with its own inputs and outputs. ESV,vWave,ra vs pMin,vWave,ra |corr|=0.990 (distinct volume and pressure features).",
+  "miner": "m8_leads_followup",
+  "found_via": {
+    "route": "snowball: sibling folders of the Zenodo deposit behind asds_fourchamber_heart_pv (as-data-sets DATA.md: 'The deposit also holds data of the other sub-models')",
+    "paper": "Strocchi et al. 2023, doi:10.1371/journal.pcbi.1011257",
+    "query": null
+  },
+  "provenance_tier": "A",
+  "verification": {
+    "timestamp": "2026-11-26T22:50:35+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [
+      "targets highly correlated (|corr|=0.9904)"
+    ],
+    "checks": {
+      "y_rank": 26,
+      "max_abs_target_corr": 0.99036,
+      "y_fingerprint": "77eddffb74568bbc",
+      "n_rows": 630,
+      "d_x": 21,
+      "d_y": 26,
+      "per_target": {
+        "target_0": {
+          "nunique": 594,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 469,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 591,
+          "finite_share": 1.0
+        },
+        "target_3": {
+          "nunique": 559,
+          "finite_share": 1.0
+        },
+        "target_4": {
+          "nunique": 564,
+          "finite_share": 1.0
+        },
+        "target_5": {
+          "nunique": 525,
+          "finite_share": 1.0
+        },
+        "target_6": {
+          "nunique": 592,
+          "finite_share": 1.0
+        },
+        "target_7": {
+          "nunique": 368,
+          "finite_share": 1.0
+        },
+        "target_8": {
+          "nunique": 472,
+          "finite_share": 1.0
+        },
+        "target_9": {
+          "nunique": 538,
+          "finite_share": 1.0
+        },
+        "target_10": {
+          "nunique": 531,
+          "finite_share": 1.0
+        },
+        "target_11": {
+          "nunique": 497,
+          "finite_share": 1.0
+        },
+        "target_12": {
+          "nunique": 551,
+          "finite_share": 1.0
+        },
+        "target_13": {
+          "nunique": 437,
+          "finite_share": 1.0
+        },
+        "target_14": {
+          "nunique": 410,
+          "finite_share": 1.0
+        },
+        "target_15": {
+          "nunique": 562,
+          "finite_share": 1.0
+        },
+        "target_16": {
+          "nunique": 456,
+          "finite_share": 1.0
+        },
+        "target_17": {
+          "nunique": 510,
+          "finite_share": 1.0
+        },
+        "target_18": {
+          "nunique": 250,
+          "finite_share": 1.0
+        },
+        "target_19": {
+          "nunique": 514,
+          "finite_share": 1.0
+        },
+        "target_20": {
+          "nunique": 377,
+          "finite_share": 1.0
+        },
+        "target_21": {
+          "nunique": 441,
+          "finite_share": 1.0
+        },
+        "target_22": {
+          "nunique": 544,
+          "finite_share": 1.0
+        },
+        "target_23": {
+          "nunique": 288,
+          "finite_share": 1.0
+        },
+        "target_24": {
+          "nunique": 506,
+          "finite_share": 1.0
+        },
+        "target_25": {
+          "nunique": 184,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64",
+        "target_3": "float64",
+        "target_4": "float64",
+        "target_5": "float64",
+        "target_6": "float64",
+        "target_7": "float64",
+        "target_8": "float64",
+        "target_9": "float64",
+        "target_10": "float64",
+        "target_11": "float64",
+        "target_12": "float64",
+        "target_13": "float64",
+        "target_14": "float64",
+        "target_15": "float64",
+        "target_16": "float64",
+        "target_17": "float64",
+        "target_18": "float64",
+        "target_19": "float64",
+        "target_20": "float64",
+        "target_21": "float64",
+        "target_22": "float64",
+        "target_23": "float64",
+        "target_24": "float64",
+        "target_25": "float64"
+      },
+      "shape_fingerprint": "630x21+26",
+      "content_hash_X": "f8475545c1a7fad4",
+      "content_hash_Y": "dfd6348a53fd8db2"
+    }
+  },
+  "audit_status": "ok_A",
+  "audit_note": "Authors' Zenodo 7405335 CircAdapt folder: outputs.csv with the PV features from the Strocchi 2023 paper. 3rd dataset from this paper, exactly at the cap.",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "CC BY 4.0",
+    "url": "https://zenodo.org/records/7405335",
+    "retrieved": "2026-11-27"
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "dataset_id": "dataset_spector_sobel",
+  "source_id": "github:KastnerRG/spector/results_and_analysis/sobel.mat",
+  "name": "Spector OpenCL-FPGA design space: Sobel filter (runtime, area, fmax)",
+  "task_family": "tabular",
+  "n_observations": 1381,
+  "n_rows": 1381,
+  "d_x": 8,
+  "d_y": 6,
+  "target_cols": [
+    "run_results_timing",
+    "logic_util",
+    "ram_util",
+    "dsp_util",
+    "mem_util",
+    "fmax"
+  ],
+  "feature_cols": [
+    "knob_block_x",
+    "knob_block_y",
+    "knob_sub_block_x",
+    "knob_sub_block_y",
+    "knob_manual_simd_x",
+    "knob_manual_simd_y",
+    "knob_simd",
+    "knob_compute_units"
+  ],
+  "drop_cols": [
+    "ID",
+    "good_idx",
+    "numDesigns",
+    "estim_throughput",
+    "estim_logic_reg_mem_dsp_percent",
+    "logic_util_synth_report"
+  ],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://raw.githubusercontent.com/KastnerRG/spector/master/results_and_analysis/sobel.mat"
+    ],
+    "local_files": [
+      "sobel.mat"
+    ],
+    "sha256": {
+      "sobel.mat": "e26f0943ba7cb9a63112813b5b11ed80d2ad2c8d2df3f6414687726215469134"
+    },
+    "archive_member": null,
+    "file_format": "MATLAB 5.0 MAT-file (zlib-compressed miMATRIX elements)",
+    "parse_steps": [
+      "Parse MAT v5 file with the embedded pure-numpy reader (no scipy): variables knob_names (cell of char), knob_settings (n x k uint8), run_results_timing, logic_util, ram_util, dsp_util, mem_util, fmax (n x 1).",
+      "X = knob_settings with columns 'knob_'+knob_names (compile-time optimization knob values of each OpenCL design).",
+      "Y = [run_results_timing (measured runtime on Terasic DE5 board), logic_util (ALUTs/logic elements after place&route), ram_util (RAM blocks), dsp_util (DSP blocks), mem_util (memory bits), fmax (MHz)] as float.",
+      "Dropped: ID/good_idx/numDesigns (indices), estim_throughput and estim_logic_reg_mem_dsp_percent and logic_util_synth_report (pre-place&route compiler estimates of the same quantities -> leakage)."
+    ]
+  },
+  "license": "BSD-3-Clause (repository LICENSE)",
+  "source_papers": [
+    {
+      "title": "Spector: An OpenCL FPGA Benchmark Suite",
+      "authors": "Q. Gautier, A. Althoff, P. Meng, R. Kastner",
+      "year": 2016,
+      "arxiv_id": null,
+      "doi": "10.1109/FPT.2016.7929519",
+      "url": "https://github.com/KastnerRG/spector"
+    }
+  ],
+  "target_provenance": {
+    "quote": "Each unique design can be compiled and run on FPGA to create design spaces that can be analyzed. We provide the performance and utilization characteristics of thousands of designs to encourage research and improve design space exploration. ... We compiled thousands of unique designs with the Altera OpenCL SDK, executed them on a Terasic DE5 board, and recorded the performance and area results.",
+    "location": "https://github.com/KastnerRG/spector/blob/master/README.md (sections 'Spector' and 'Design space data'); knob definitions in https://github.com/KastnerRG/spector/blob/master/sobel/README.md"
+  },
+  "notes": "FPGA high-level-synthesis design-space exploration benchmark (Sobel filter); each row is one compiled+executed design; objectives are runtime (performance) and the resource/area utilisation figures plus achieved clock frequency. Knob settings are discrete (few distinct values per knob, by design). One of three Spector benchmarks taken (fir, mm, sobel; max 3 per source); each benchmark has its own knob space and design-space table.",
+  "found_via": {
+    "route": "web search for FPGA/HLS design-space-exploration datasets with measured performance+area",
+    "paper": "Spector: An OpenCL FPGA Benchmark Suite (FPT 2016, doi 10.1109/FPT.2016.7929519)",
+    "query": "OpenCL FPGA design space exploration dataset performance area"
+  },
+  "provenance_tier": "A",
+  "miner": "m7_moo_realworld",
+  "verification": {
+    "timestamp": "2026-11-26T23:04:31+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 6,
+      "max_abs_target_corr": 0.94264,
+      "y_fingerprint": "fa124873a7a1806a",
+      "n_rows": 1381,
+      "d_x": 8,
+      "d_y": 6,
+      "per_target": {
+        "target_0": {
+          "nunique": 1344,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 1361,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 406,
+          "finite_share": 1.0
+        },
+        "target_3": {
+          "nunique": 89,
+          "finite_share": 1.0
+        },
+        "target_4": {
+          "nunique": 1304,
+          "finite_share": 1.0
+        },
+        "target_5": {
+          "nunique": 977,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64",
+        "target_3": "float64",
+        "target_4": "float64",
+        "target_5": "float64"
+      },
+      "shape_fingerprint": "1381x8+6",
+      "content_hash_X": "bd075b3767542ee6",
+      "content_hash_Y": "6bc28bb13b0dd69e"
+    }
+  },
+  "audit_status": "ok_A",
+  "audit_note": "Spector README: 'We provide the performance and utilization characteristics of thousands of designs ... recorded the performance and area results' (Gautier et al. FPT 2016). Kept as the single representative of the Spector kernels (identical target set across fir/mm/sobel). Borderline: README names metric families, not column-level targets.",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "BSD-3-Clause (repository LICENSE; (c) 2016 The Regents of the University of California)",
+    "url": "https://github.com/KastnerRG/spector/blob/master/LICENSE",
+    "retrieved": "2026-11-27"
+  }
+}

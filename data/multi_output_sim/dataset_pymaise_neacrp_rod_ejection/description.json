@@ -1,0 +1,124 @@
+{
+  "dataset_id": "dataset_pymaise_neacrp_rod_ejection",
+  "source_id": "zenodo:20140559/rea_inputs.csv+rea_outputs.csv",
+  "name": "pyMAISE NEACRP C1 rod ejection accident (PARCS)",
+  "task_family": "multi_output_sim",
+  "n_observations": 2000,
+  "n_rows": 2000,
+  "d_x": 4,
+  "d_y": 4,
+  "target_cols": [
+    "max_power",
+    "burst_width",
+    "max_Tf",
+    "avg_Tcool"
+  ],
+  "feature_cols": [
+    "rod_worth",
+    "beta",
+    "h_gap",
+    "gamma_frac"
+  ],
+  "drop_cols": [],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://zenodo.org/api/records/20140559/files/rea_inputs.csv/content",
+      "https://zenodo.org/api/records/20140559/files/rea_outputs.csv/content"
+    ],
+    "sha256": {
+      "rea_inputs.csv": "abc79adc96e6c187520264ad2ff3f044d02b5fb6bbeb129d7cb384a42d214964",
+      "rea_outputs.csv": "c13f4b78a878e9dcceabe38812b75b37062f33398361a7469ebcbb440818c746"
+    },
+    "archive_member": null,
+    "file_format": "two row-aligned csv files (header row)",
+    "parse_steps": [
+      "pd.read_csv('rea_inputs.csv') -> X (all columns are inputs)",
+      "pd.read_csv('rea_outputs.csv') -> Y (all columns are the declared outputs)",
+      "rows aligned by position"
+    ]
+  },
+  "license": "CC BY 4.0 (Zenodo record)",
+  "source_papers": [
+    {
+      "title": "pyMAISE: A Python platform for automatic machine learning and accelerated development for nuclear power applications (pyMAISE Benchmark Data, Zenodo 10.5281/zenodo.20140559)",
+      "authors": "P. Myers, N. Dianatdar, M. I. Radaideh",
+      "year": 2024,
+      "arxiv_id": "2402.09440",
+      "doi": "10.5281/zenodo.20140559",
+      "url": "https://pymaise.readthedocs.io/en/latest/benchmarks.html"
+    },
+    {
+      "title": "NEACRP C1 rod ejection accident PARCS data (pyMAISE benchmark)",
+      "authors": "M. I. Radaideh et al.",
+      "year": 2024,
+      "arxiv_id": "2402.09440",
+      "doi": null,
+      "url": "https://pymaise.readthedocs.io/en/latest/benchmarks/rod_ejection.html"
+    }
+  ],
+  "target_provenance": {
+    "quote": "Inputs rod_worth ... beta ... h_gap ... gamma_frac ... Outputs max_power : peak power (% FP) burst_width : Width of power burst (s) max_TF : Max fuel centerline temperature (K) avg_Tcool : Average coolant temperature at the outlet (K) ... The data were generated using deterministic simulations by the PARCS code, where the data set size includes 2000 samples.",
+    "location": "https://pymaise.readthedocs.io/en/latest/benchmarks/rod_ejection.html (Inputs/Outputs section)"
+  },
+  "notes": "PARCS transient simulations; burst_width is reported on a coarse time grid (few distinct values possible).",
+  "miner": "m3_engineering_sim",
+  "verification": {
+    "timestamp": "2026-11-26T22:33:44+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 4,
+      "max_abs_target_corr": 0.96342,
+      "y_fingerprint": "8eca7847eeb401b9",
+      "n_rows": 2000,
+      "d_x": 4,
+      "d_y": 4,
+      "per_target": {
+        "target_0": {
+          "nunique": 1979,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 147,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 1053,
+          "finite_share": 1.0
+        },
+        "target_3": {
+          "nunique": 1834,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64",
+        "target_3": "float64"
+      },
+      "shape_fingerprint": "2000x4+4",
+      "content_hash_X": "621de58a672c78a8",
+      "content_hash_Y": "b65c9f64ef70fb6a"
+    }
+  },
+  "provenance_tier": "A",
+  "audit_status": "ok_A",
+  "audit_note": "pyMAISE docs (fetched) list Outputs max_power, burst_width, max_TF, avg_Tcool for 2000 PARCS runs.",
+  "found_via": {
+    "route": "paper-first search by m3_engineering_sim (ledger source_paper: pyMAISE (Myers et al. 2024)); data at https://zenodo.org/records/20140559",
+    "paper": "pyMAISE: A Python platform for automatic machine learning and accelerated development for nuclear power applications (pyMAISE Benchmark Data, Zenodo 10.5281/zenodo.20140559) (2402.09440)",
+    "query": null
+  },
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "Creative Commons Attribution 4.0 International (cc-by-4.0)",
+    "url": "Zenodo",
+    "retrieved": "2026-11-27"
+  }
+}

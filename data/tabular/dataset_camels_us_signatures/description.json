@@ -1,0 +1,231 @@
+{
+  "dataset_id": "dataset_camels_us_signatures",
+  "source_id": "zenodo:15529996",
+  "name": "CAMELS-US catchment attributes -> hydrological signatures",
+  "task_family": "tabular",
+  "n_observations": 671,
+  "n_rows": 671,
+  "d_x": 44,
+  "d_y": 13,
+  "target_cols": [
+    "q_mean",
+    "runoff_ratio",
+    "slope_fdc",
+    "baseflow_index",
+    "stream_elas",
+    "q5",
+    "q95",
+    "high_q_freq",
+    "high_q_dur",
+    "low_q_freq",
+    "low_q_dur",
+    "zero_q_freq",
+    "hfd_mean"
+  ],
+  "feature_cols": [
+    "p_mean",
+    "pet_mean",
+    "p_seasonality",
+    "frac_snow",
+    "aridity",
+    "high_prec_freq",
+    "high_prec_dur",
+    "high_prec_timing",
+    "low_prec_freq",
+    "low_prec_dur",
+    "low_prec_timing",
+    "gauge_lat",
+    "gauge_lon",
+    "elev_mean",
+    "slope_mean",
+    "area_gages2",
+    "area_geospa_fabric",
+    "soil_depth_pelletier",
+    "soil_depth_statsgo",
+    "soil_porosity",
+    "soil_conductivity",
+    "max_water_content",
+    "sand_frac",
+    "silt_frac",
+    "clay_frac",
+    "water_frac",
+    "organic_frac",
+    "other_frac",
+    "frac_forest",
+    "lai_max",
+    "lai_diff",
+    "gvf_max",
+    "gvf_diff",
+    "dom_land_cover_frac",
+    "dom_land_cover",
+    "root_depth_50",
+    "root_depth_99",
+    "geol_1st_class",
+    "glim_1st_class_frac",
+    "geol_2nd_class",
+    "glim_2nd_class_frac",
+    "carbonate_rocks_frac",
+    "geol_porostiy",
+    "geol_permeability"
+  ],
+  "drop_cols": [
+    "gauge_id"
+  ],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://zenodo.org/api/records/15529996/files/camels_clim.txt/content",
+      "https://zenodo.org/api/records/15529996/files/camels_topo.txt/content",
+      "https://zenodo.org/api/records/15529996/files/camels_soil.txt/content",
+      "https://zenodo.org/api/records/15529996/files/camels_vege.txt/content",
+      "https://zenodo.org/api/records/15529996/files/camels_geol.txt/content",
+      "https://zenodo.org/api/records/15529996/files/camels_hydro.txt/content"
+    ],
+    "sha256": {
+      "https://zenodo.org/api/records/15529996/files/camels_clim.txt/content": "6a3a80256afbaea13f59f279c174d3c010156b826ffb53a4cfb5508814404f5f",
+      "https://zenodo.org/api/records/15529996/files/camels_topo.txt/content": "b64ca9923bcaccf21dde33137903797919e8d6732edd7849f8534e0ddcbec8e8",
+      "https://zenodo.org/api/records/15529996/files/camels_soil.txt/content": "2acabec448fda2d7d93c2182a8a148e0f6a2dfc40f6f0944ec09eda6eeea0a6d",
+      "https://zenodo.org/api/records/15529996/files/camels_vege.txt/content": "ea97f5d91a2f5acccef21df08417729aade51afe9a2651ab30c2990e7ad63d74",
+      "https://zenodo.org/api/records/15529996/files/camels_geol.txt/content": "2ffe3871541b93bde02f72df6c34933cb91edb45af363fd7d50c3eaa7da0b5e6",
+      "https://zenodo.org/api/records/15529996/files/camels_hydro.txt/content": "7dcae3ea8c28e6485fc9e39b3c5e8bb509d6354ebe9b0b98873ec47fa36e3c41"
+    },
+    "archive_member": null,
+    "file_format": "semicolon-separated txt",
+    "parse_steps": [
+      "read camels_{clim,topo,soil,vege,geol,hydro}.txt with pd.read_csv(sep=';', dtype={'gauge_id':str}, na_values=['NA'])",
+      "join on gauge_id (671 catchments)",
+      "strip whitespace in string columns",
+      "targets = the 13 hydrological signatures in camels_hydro.txt",
+      "features = all climate, topography, soil, vegetation and geology attributes (string categoricals kept: high/low_prec_timing, dom_land_cover, geol classes)",
+      "gauge_id dropped"
+    ]
+  },
+  "license": "CC BY 4.0",
+  "source_papers": [
+    {
+      "title": "A ranking of hydrological signatures based on their predictability in space",
+      "authors": "N. Addor, G. Nearing, C. Prieto, A.J. Newman, N. Le Vine, M.P. Clark",
+      "year": 2018,
+      "arxiv_id": null,
+      "doi": "10.1029/2018WR022606",
+      "url": "https://doi.org/10.1029/2018WR022606"
+    },
+    {
+      "title": "The CAMELS data set: catchment attributes and meteorology for large-sample studies",
+      "authors": "N. Addor, A.J. Newman, N. Mizukami, M.P. Clark",
+      "year": 2017,
+      "arxiv_id": null,
+      "doi": "10.5194/hess-21-5293-2017",
+      "url": "https://doi.org/10.5194/hess-21-5293-2017"
+    }
+  ],
+  "target_provenance": {
+    "quote": "Addor et al. 2017 separate the attributes into classes: climatic indices, hydrological signatures (camels_hydro: q_mean, runoff_ratio, slope_fdc, baseflow_index, stream_elas, q5, q95, high_q_freq, high_q_dur, low_q_freq, low_q_dur, zero_q_freq, hfd_mean, computed from observed streamflow) and landscape attributes. Addor et al. 2018: 'we use random forests to predict 15 hydrological signatures in 671 catchments from the CAMELS data set using catchment attributes (climate, topography, soils, vegetation, geology)'",
+    "location": "https://doi.org/10.1029/2018WR022606 (Abstract, Methods); camels_attributes_v2.0.pdf in Zenodo 15529996"
+  },
+  "notes": "Hydrological signatures (streamflow-derived outcomes) are the declared prediction targets in Addor 2018; the landscape/climate attributes are predictors. zero_q_freq is mostly 0 (ephemeral streams only). Zenodo 15529996 is the NCAR authors' upload of the CAMELS attribute files.",
+  "miner": "m4_env_agri_bio",
+  "verification": {
+    "timestamp": "2026-11-26T23:25:07+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 13,
+      "max_abs_target_corr": 0.96333,
+      "y_fingerprint": "6b54704d19686b13",
+      "n_rows": 671,
+      "d_x": 44,
+      "d_y": 13,
+      "per_target": {
+        "target_0": {
+          "nunique": 670,
+          "finite_share": 0.9985
+        },
+        "target_1": {
+          "nunique": 670,
+          "finite_share": 0.9985
+        },
+        "target_2": {
+          "nunique": 665,
+          "finite_share": 0.9985
+        },
+        "target_3": {
+          "nunique": 671,
+          "finite_share": 1.0
+        },
+        "target_4": {
+          "nunique": 670,
+          "finite_share": 0.9985
+        },
+        "target_5": {
+          "nunique": 586,
+          "finite_share": 0.9985
+        },
+        "target_6": {
+          "nunique": 670,
+          "finite_share": 0.9985
+        },
+        "target_7": {
+          "nunique": 497,
+          "finite_share": 0.9985
+        },
+        "target_8": {
+          "nunique": 628,
+          "finite_share": 0.9985
+        },
+        "target_9": {
+          "nunique": 596,
+          "finite_share": 0.9985
+        },
+        "target_10": {
+          "nunique": 631,
+          "finite_share": 0.9985
+        },
+        "target_11": {
+          "nunique": 147,
+          "finite_share": 0.9985
+        },
+        "target_12": {
+          "nunique": 564,
+          "finite_share": 0.9985
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64",
+        "target_3": "float64",
+        "target_4": "float64",
+        "target_5": "float64",
+        "target_6": "float64",
+        "target_7": "float64",
+        "target_8": "float64",
+        "target_9": "float64",
+        "target_10": "float64",
+        "target_11": "float64",
+        "target_12": "float64"
+      },
+      "shape_fingerprint": "671x44+13",
+      "content_hash_X": "fd1dc5d612312c69",
+      "content_hash_Y": "2dc81bcfb257262e"
+    }
+  },
+  "found_via": {
+    "route": "paper data section -> Zenodo",
+    "paper": "Addor et al. 2018, A ranking of hydrological signatures based on their predictability in space, doi:10.1029/2018WR022606",
+    "query": "predicting hydrological signatures from catchment attributes multi-output"
+  },
+  "provenance_tier": "B",
+  "audit_status": "ok_B",
+  "audit_note": "Addor et al. 2018 WRR (10.1029/2018WR022606) abstract: 'compare and rank 15 commonly used signatures, which we evaluate in 600+ U.S. catchments from the CAMELS data set ... we employ machine learning (random forests) to explore how attributes characterizing the climatic conditions, topography, land cover, soil, and geology influence ... the signatures'. Stored table = the 13 signatures in camels_hydro for 671 catchments. Only CAMELS member kept (BR/CH/AUS rejected: no own declaration, same target quantities, so family not counted beyond 1).",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "cc-by-4.0 (Creative Commons Attribution 4.0 International)",
+    "url": "https://zenodo.org/records/15529996",
+    "retrieved": "2026-11-27"
+  }
+}

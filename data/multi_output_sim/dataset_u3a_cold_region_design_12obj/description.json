@@ -1,0 +1,175 @@
+{
+  "dataset_id": "dataset_u3a_cold_region_design_12obj",
+  "source_id": "mendeley:3yjtdm3bc4.1",
+  "name": "U3A (university for the elderly) building design in cold regions: 19 design variables vs 12 daylight/comfort/load objectives",
+  "task_family": "multi_output_sim",
+  "n_observations": 1897,
+  "n_rows": 1897,
+  "d_x": 19,
+  "d_y": 12,
+  "target_cols": [
+    "o1",
+    "o2",
+    "o3",
+    "o4",
+    "o5",
+    "o6",
+    "o7",
+    "o8",
+    "o9",
+    "o10",
+    "o11",
+    "o12"
+  ],
+  "feature_cols": [
+    "v1",
+    "v2",
+    "v3",
+    "v4",
+    "v5",
+    "v6",
+    "v7",
+    "v8",
+    "v9",
+    "v10",
+    "v11",
+    "v12",
+    "v13",
+    "v14",
+    "v15",
+    "v16",
+    "v17",
+    "v18",
+    "v19"
+  ],
+  "drop_cols": [],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://data.mendeley.com/public-files/datasets/3yjtdm3bc4/files/7d89d0af-f71c-4aec-a8ed-e9d4ab1f9943/file_downloaded"
+    ],
+    "sha256": {
+      "data.csv": "cc50300d724fd31dbdc71409983d84d714bf468704a0fcc9fb81fbafe028ea51"
+    },
+    "archive_member": null,
+    "file_format": "csv (file '1897_o1~o12\u5168\uff08\u52a0\u8868\u5934\uff09.csv', with header)",
+    "parse_steps": "pd.read_csv(encoding='utf-8-sig'); X = v1..v19 (design variables); Y = o1..o12 (performance objectives: sDA/sGA daylight and glare metrics, dynamic/static PMV, heating and cooling loads, each for spring and fall)."
+  },
+  "license": "CC BY 4.0",
+  "source_papers": [
+    {
+      "title": "Multi-objective optimization based on ANN and NSGA-III: integrated design of luminous environment, thermal comfort, and heating/cooling loads for U3A in cold regions (dataset and code, Mendeley Data)",
+      "authors": "dataset authors (Mendeley Data 3yjtdm3bc4)",
+      "year": null,
+      "arxiv_id": null,
+      "doi": "10.17632/3yjtdm3bc4.1",
+      "url": "https://data.mendeley.com/datasets/3yjtdm3bc4/1"
+    }
+  ],
+  "target_provenance": {
+    "quote": "The repository includes: (1) the 1,900-case simulation dataset, (2) definitions of the 19 design variables and 12 performance objectives, (3) scripts for training and evaluating the 12 ANN surrogate models",
+    "location": "https://data.mendeley.com/datasets/3yjtdm3bc4/1 (description; Table2_Performance_Objectives_Transposed(EN).csv lists the 12 objectives)"
+  },
+  "notes": "1897 simulation cases (Ladybug/Honeybee-type daylight + energy). Objective order per Table2: sDA fall/spring, sGA fall/spring, PMV Dyn fall/spring, PMV Stat fall/spring, heating/cooling loads. Warning justification: |corr|=0.99 is between the same metric in spring vs fall (seasonal pair), physically related but distinct simulated objectives.",
+  "miner": "m6_process_energy_repo",
+  "verification": {
+    "timestamp": "2026-11-26T22:36:21+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [
+      "targets highly correlated (|corr|=0.9901)"
+    ],
+    "checks": {
+      "y_rank": 12,
+      "max_abs_target_corr": 0.9901,
+      "y_fingerprint": "646a712d38aeb509",
+      "n_rows": 1897,
+      "d_x": 19,
+      "d_y": 12,
+      "per_target": {
+        "target_0": {
+          "nunique": 1792,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 1676,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 1897,
+          "finite_share": 1.0
+        },
+        "target_3": {
+          "nunique": 1897,
+          "finite_share": 1.0
+        },
+        "target_4": {
+          "nunique": 1889,
+          "finite_share": 1.0
+        },
+        "target_5": {
+          "nunique": 1891,
+          "finite_share": 1.0
+        },
+        "target_6": {
+          "nunique": 1888,
+          "finite_share": 1.0
+        },
+        "target_7": {
+          "nunique": 1889,
+          "finite_share": 1.0
+        },
+        "target_8": {
+          "nunique": 1896,
+          "finite_share": 1.0
+        },
+        "target_9": {
+          "nunique": 1896,
+          "finite_share": 1.0
+        },
+        "target_10": {
+          "nunique": 1896,
+          "finite_share": 1.0
+        },
+        "target_11": {
+          "nunique": 1896,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64",
+        "target_3": "float64",
+        "target_4": "float64",
+        "target_5": "float64",
+        "target_6": "float64",
+        "target_7": "float64",
+        "target_8": "float64",
+        "target_9": "float64",
+        "target_10": "float64",
+        "target_11": "float64"
+      },
+      "shape_fingerprint": "1897x19+12",
+      "content_hash_X": "15339bb3552240d2",
+      "content_hash_Y": "c418c5d315b76ce8"
+    }
+  },
+  "provenance_tier": "A",
+  "audit_status": "ok_A",
+  "audit_note": "Mendeley 3yjtdm3bc4: '19 design variables and 12 performance objectives' with 12 ANN surrogates; Table2 lists o1..o12.",
+  "found_via": {
+    "route": "paper-first search by m6_process_energy_repo (ledger source_paper: Mendeley 3yjtdm3bc4); data at https://data.mendeley.com/datasets/3yjtdm3bc4/1",
+    "paper": "Multi-objective optimization based on ANN and NSGA-III: integrated design of luminous environment, thermal comfort, and heating/cooling loads for U3A in cold regions (dataset and code, Mendeley Data) (10.17632/3yjtdm3bc4.1)",
+    "query": null
+  },
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "CC BY 4.0",
+    "url": "https://data.mendeley.com/datasets/3yjtdm3bc4/1",
+    "retrieved": "2026-11-27"
+  }
+}

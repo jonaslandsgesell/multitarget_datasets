@@ -1,0 +1,133 @@
+{
+  "dataset_id": "dataset_pymaise_bison_fuel_performance",
+  "source_id": "zenodo:20140559/fp_inp.csv+fp_out.csv",
+  "name": "pyMAISE BISON fuel performance (PCMI benchmark case 1)",
+  "task_family": "multi_output_sim",
+  "n_observations": 400,
+  "n_rows": 400,
+  "d_x": 13,
+  "d_y": 4,
+  "target_cols": [
+    "fis_gas_produced",
+    "max_fuel_centerline_temp",
+    "max_fuel_surface_temp",
+    "radial_clad_dia"
+  ],
+  "feature_cols": [
+    "fuel_dens",
+    "porosity",
+    "clad_thick",
+    "pellet_OD",
+    "pellet_h",
+    "gap_thick",
+    "inlet_T",
+    "enrich",
+    "rough_fuel",
+    "rough_clad",
+    "ax_pow",
+    "clad_T",
+    "pressure"
+  ],
+  "drop_cols": [],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://zenodo.org/api/records/20140559/files/fp_inp.csv/content",
+      "https://zenodo.org/api/records/20140559/files/fp_out.csv/content"
+    ],
+    "sha256": {
+      "fp_inp.csv": "cf1e4c80685f540b73b3133fe43fcf373fdb744a22cf4fe4e4948852aa3c7525",
+      "fp_out.csv": "72811c5a55c497248a4675db64cd05009172ba4fb029dbc878567348a8333037"
+    },
+    "archive_member": null,
+    "file_format": "two row-aligned csv files (header row)",
+    "parse_steps": [
+      "pd.read_csv('fp_inp.csv') -> X (all columns are inputs)",
+      "pd.read_csv('fp_out.csv') -> Y (all columns are the declared outputs)",
+      "rows aligned by position"
+    ]
+  },
+  "license": "CC BY 4.0 (Zenodo record)",
+  "source_papers": [
+    {
+      "title": "pyMAISE: A Python platform for automatic machine learning and accelerated development for nuclear power applications (pyMAISE Benchmark Data, Zenodo 10.5281/zenodo.20140559)",
+      "authors": "P. Myers, N. Dianatdar, M. I. Radaideh",
+      "year": 2024,
+      "arxiv_id": "2402.09440",
+      "doi": "10.5281/zenodo.20140559",
+      "url": "https://pymaise.readthedocs.io/en/latest/benchmarks.html"
+    },
+    {
+      "title": "Surrogate modeling of advanced computer simulations using deep Gaussian processes",
+      "authors": "M. I. Radaideh, T. Kozlowski",
+      "year": 2020,
+      "arxiv_id": null,
+      "doi": "10.1016/j.ress.2019.106731",
+      "url": "https://doi.org/10.1016/j.ress.2019.106731"
+    }
+  ],
+  "target_provenance": {
+    "quote": "Outputs fis_gas_produced : Fission gas production (mol) max_fuel_centerline_temp : Max fuel centerline temperature (K) max_fuel_surface_temp : Max fuel surface temperature (K) radial_clad_dia : Radial cladding diameter displacement after irradiation (m). This data set comprises 13 inputs and four outputs with 400 data points.",
+    "location": "https://pymaise.readthedocs.io/en/latest/benchmarks/fuel_performance.html (Inputs/Outputs section)"
+  },
+  "notes": "400 BISON runs, 13 uniformly sampled inputs. Inputs file fp_inp.csv, outputs file fp_out.csv (row-aligned).",
+  "miner": "m3_engineering_sim",
+  "verification": {
+    "timestamp": "2026-11-26T22:33:34+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 4,
+      "max_abs_target_corr": 0.97737,
+      "y_fingerprint": "ce4cfcb0b3c9f2de",
+      "n_rows": 400,
+      "d_x": 13,
+      "d_y": 4,
+      "per_target": {
+        "target_0": {
+          "nunique": 73,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 400,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 400,
+          "finite_share": 1.0
+        },
+        "target_3": {
+          "nunique": 44,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64",
+        "target_3": "float64"
+      },
+      "shape_fingerprint": "400x13+4",
+      "content_hash_X": "b5a078b5d479b01c",
+      "content_hash_Y": "8da6b7afb4ace101"
+    }
+  },
+  "provenance_tier": "A",
+  "audit_status": "ok_A",
+  "audit_note": "pyMAISE benchmark docs (fuel_performance) list 13 inputs and 'Outputs' fis_gas_produced, max_fuel_centerline_temp, max_fuel_surface_temp, radial_clad_dia; original BISON runs from Radaideh & Kozlowski 2020.",
+  "found_via": {
+    "route": "paper-first search by m3_engineering_sim (ledger source_paper: Radaideh & Kozlowski 2020); data at https://zenodo.org/records/20140559",
+    "paper": "pyMAISE: A Python platform for automatic machine learning and accelerated development for nuclear power applications (pyMAISE Benchmark Data, Zenodo 10.5281/zenodo.20140559) (2402.09440)",
+    "query": null
+  },
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "Creative Commons Attribution 4.0 International (cc-by-4.0)",
+    "url": "Zenodo",
+    "retrieved": "2026-11-27"
+  }
+}

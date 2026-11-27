@@ -1,0 +1,16 @@
+Dataset: SPWLA PDDA 2020 sonic log synthesis (DTC, DTS from conventional logs) [dataset_spwla_pdda2020_sonic]
+Source licence page: https://github.com/pddasig/Machine-Learning-Competition-2020 (README.md, section "Data Licensing")
+Retrieved: 2026-11-27
+Licence as stated by source: CC BY-NC-SA (as written in README: "Creative Commons Attribution-NonCommercial-ShareAlike license"; version not stated); data owned by Equinor (VOLVE dataset). No LICENSE file in the repository.
+Verification: VERIFIED - licence statement taken directly from the source (see below)
+Notes: MISMATCH with previous description.json, which said "no explicit license file". The README does state CC BY-NC-SA (non-commercial, share-alike). Legal text of the non-commercial/share-alike licence is not appended because the version is unspecified at source (CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.txt).
+
+==============================================================================
+SOURCE'S OWN LICENCE STATEMENT (verbatim)
+==============================================================================
+Repository README.md, section "Data Licensing" (verbatim):
+
+"### Data Licensing
+The data comes from VOLVE dataset owned by Equinor. 
+
+DATA ACCESS AND USE: Creative Commons Attribution-NonCommercial-ShareAlike license."

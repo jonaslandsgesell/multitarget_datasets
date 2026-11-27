@@ -1,0 +1,115 @@
+{
+  "dataset_id": "dataset_agridat_lehner_soybean_white_mold",
+  "source_id": "cran:agridat/data/lehner.soybeanmold.txt",
+  "name": "Soybean white mould trials in Brazil: yield and sclerotia weight vs. mould incidence (Lehner et al. 2016)",
+  "task_family": "tabular",
+  "n_observations": 382,
+  "n_rows": 382,
+  "d_x": 7,
+  "d_y": 2,
+  "target_cols": [
+    "yield",
+    "sclerotia"
+  ],
+  "feature_cols": [
+    "study",
+    "year",
+    "loc",
+    "elev",
+    "region",
+    "trt",
+    "mold"
+  ],
+  "drop_cols": [],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://raw.githubusercontent.com/cran/agridat/522df4238c4cb7ba731c20fddccc99bf8fd04e03/data/lehner.soybeanmold.txt"
+    ],
+    "sha256": [
+      "c49327e363ab23cf504781d9ed55fd32de1f3af0958e69d8539d5066c3d66aa0"
+    ],
+    "archive_member": null,
+    "file_format": "whitespace-delimited text with header (agridat data/*.txt)",
+    "parse_steps": [
+      "pd.read_csv(url, sep=r'\\s+') on lehner.soybeanmold.txt",
+      "targets = yield, sclerotia",
+      "drop = []",
+      "features = all other columns; [study, loc, region, trt] as strings, the rest as float",
+      "Drop rows where all targets are NaN; cast targets to float; rename to target_0..target_{d-1} in target_cols order."
+    ]
+  },
+  "license": "MIT + file LICENSE (agridat package); per-dataset permissions as stated in the Rd file",
+  "source_papers": [
+    {
+      "title": "agridat: Agricultural Datasets (R package v1.27)",
+      "authors": "Kevin Wright",
+      "year": 2025,
+      "arxiv_id": null,
+      "doi": null,
+      "url": "https://cran.r-project.org/package=agridat"
+    },
+    {
+      "title": "Meta-analytic modelling of the incidence-yield and incidence-sclerotial production relationships in soybean white mould epidemics",
+      "authors": "M. S. Lehner, S. J. Pethybridge, M. C. Meyer, E. M. Del Ponte",
+      "year": 2016,
+      "arxiv_id": null,
+      "doi": "10.1111/ppa.12590",
+      "url": null
+    }
+  ],
+  "target_provenance": {
+    "quote": "Yield, white mold, and sclerotia for soybeans in Brazil ... Source: Lehner, M. S., Pethybridge, S. J., Meyer, M. C., & Del Ponte, E. M. (2016). Meta-analytic modelling of the incidence-yield and incidence-sclerotial production relationships in soybean white mould epidemics.",
+    "location": "https://github.com/cran/agridat/blob/522df4238c4cb7ba731c20fddccc99bf8fd04e03/man/lehner.soybeanmold.Rd (title/description/source)"
+  },
+  "notes": "382 treatment means (mean of 4 reps) from 35 fungicide trials. Following the source paper (incidence-yield and incidence-sclerotial-production relationships), the responses are yield and sclerotia; white-mould incidence (mold) is kept as a feature together with study, year, loc, elev, region, trt. Rows with both responses missing are dropped.",
+  "miner": "m9_data_descriptors",
+  "found_via": {
+    "route": "agridat R package documentation (Rd description/source naming several measured traits/responses of field trials)",
+    "paper": null,
+    "query": "grep of agridat man pages for multiresponse/multi-trait/yield components"
+  },
+  "provenance_tier": "A",
+  "verification": {
+    "timestamp": "2026-11-26T23:03:29+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 2,
+      "max_abs_target_corr": 0.03837,
+      "y_fingerprint": "3292dfb5f43901e0",
+      "n_rows": 382,
+      "d_x": 7,
+      "d_y": 2,
+      "per_target": {
+        "target_0": {
+          "nunique": 356,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 251,
+          "finite_share": 0.8272
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64"
+      },
+      "shape_fingerprint": "382x7+2",
+      "content_hash_X": "3786c7ac64a64620",
+      "content_hash_Y": "d2b8ac8b8d77b934"
+    }
+  },
+  "audit_status": "ok_A",
+  "audit_note": "Lehner et al. 2016 model incidence-yield and incidence-sclerotial-production relationships, so yield and sclerotia are responses and mould incidence is correctly kept as a feature. Borderline: the paper fits the two relationships separately rather than as one joint vector.",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "MIT + file LICENSE",
+    "url": "https://cran.r-project.org/package=agridat (DESCRIPTION; https://github.com/cran/agridat)",
+    "retrieved": "2026-11-27"
+  }
+}

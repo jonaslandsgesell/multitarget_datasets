@@ -1,0 +1,149 @@
+{
+  "dataset_id": "dataset_tamu_maize_uav_growth_n",
+  "source_id": "zenodo:19176737",
+  "name": "Maize UAV multispectral reflectance/VIs -> plant height, LAI, biomass, SPAD, N uptake (College Station TX 2021-2022)",
+  "task_family": "tabular",
+  "n_observations": 256,
+  "n_rows": 256,
+  "d_x": 28,
+  "d_y": 5,
+  "target_cols": [
+    "Height (cm)",
+    "LAI",
+    "Biomass (Mg/ha)",
+    "SPAD",
+    "N Uptake (kg/ha)"
+  ],
+  "feature_cols": [
+    "Year",
+    "Growth Stage_R2",
+    "Growth Stage_R5",
+    "Growth Stage_V14",
+    "Growth Stage_V6",
+    "Treatment_T1",
+    "Treatment_T10",
+    "Treatment_T2",
+    "Treatment_T3",
+    "Treatment_T4",
+    "Treatment_T5",
+    "Treatment_T6",
+    "Treatment_T7",
+    "Treatment_T8",
+    "Treatment_T9",
+    "NIR",
+    "Rededge",
+    "Red",
+    "Green",
+    "Blue",
+    "NDVI",
+    "NDRE",
+    "GNDVI",
+    "SR",
+    "SRre",
+    "CIre",
+    "CIg",
+    "EVI"
+  ],
+  "drop_cols": [
+    "Rep",
+    "GY (Mg/ha) (end-of-season plot yield, repeated over stages)",
+    "HI (%) (end-of-season, repeated over stages)"
+  ],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://zenodo.org/api/records/19176737/files/All_variables.xlsx/content"
+    ],
+    "sha256": {
+      "https://zenodo.org/api/records/19176737/files/All_variables.xlsx/content": "f3433c1dbc497bdceca2a0532cfdae16a2c31b932af35529761a12526d2c9cc5"
+    },
+    "archive_member": null,
+    "file_format": "XLSX (parsed with stdlib zip/xml reader)",
+    "parse_steps": [
+      "read sheet All_data (header row 1)",
+      "X = Year, one-hot Growth Stage, one-hot Treatment, 5 UAV band reflectances + 8 vegetation indices",
+      "Y = Height (cm), LAI, Biomass (Mg/ha), SPAD, N Uptake (kg/ha)",
+      "dropped Rep, GY and HI (end-of-season values repeated across growth stages)"
+    ]
+  },
+  "license": "CC-BY-4.0",
+  "source_papers": [
+    {
+      "title": "Dataset for predicting maize growth, nitrogen uptake, and yield using UAV remote sensing and machine learning",
+      "authors": "S.M.U. Salehin, K. Bhattarai, N. Rajan",
+      "year": 2025,
+      "arxiv_id": null,
+      "doi": "10.5281/zenodo.19176737",
+      "url": "https://zenodo.org/records/19176737"
+    }
+  ],
+  "target_provenance": {
+    "quote": "'This dataset contains field-measured crop phenological variables and UAV-derived spectral reflectance bands and vegetation indices used for modeling crop growth, nitrogen status, and yield-related traits. Variables include: Phenological variables: LAI, SPAD, PH (plant height), AGB (aboveground biomass), N_Uptake; Spectral reflectance bands ...; Vegetation indices ...' RF.R: 'implements Random Forest (ranger) models to predict crop phenological variables (LAI, SPAD, AGB, N uptake, plant height) using UAV-derived spectral data.'",
+    "location": "https://zenodo.org/records/19176737 description"
+  },
+  "notes": "Small (n=256) plot x growth-stage table; vegetation indices are deterministic functions of the band reflectances (kept as published features). N treatments T1-T10 with 4 reps.",
+  "found_via": {
+    "route": "Zenodo API search",
+    "paper": null,
+    "query": "UAV multispectral LAI biomass nitrogen field measurements"
+  },
+  "miner": "m4_env_agri_bio",
+  "provenance_tier": "A",
+  "verification": {
+    "timestamp": "2026-11-26T23:37:59+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 5,
+      "max_abs_target_corr": 0.91512,
+      "y_fingerprint": "478698e42bc1b626",
+      "n_rows": 256,
+      "d_x": 28,
+      "d_y": 5,
+      "per_target": {
+        "target_0": {
+          "nunique": 172,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 253,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 250,
+          "finite_share": 1.0
+        },
+        "target_3": {
+          "nunique": 205,
+          "finite_share": 1.0
+        },
+        "target_4": {
+          "nunique": 256,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64",
+        "target_3": "float64",
+        "target_4": "float64"
+      },
+      "shape_fingerprint": "256x28+5",
+      "content_hash_X": "8fc71217f092f6d2",
+      "content_hash_Y": "4d47b4e5cd7529dd"
+    }
+  },
+  "audit_status": "ok_A",
+  "audit_note": "Zenodo 19176737: 'field-measured crop phenological variables ... LAI, SPAD, PH, AGB, N_Uptake' and script RF.R 'predict crop phenological variables (LAI, SPAD, AGB, N uptake, plant height) using UAV-derived spectral data'. n=256.",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "CC BY 4.0",
+    "url": "https://zenodo.org/records/19176737",
+    "retrieved": "2026-11-27"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "dataset_id": "dataset_mcmcglmm_bluetit_tarsus_back",
+  "source_id": "cran:MCMCglmm/data/BTdata.tab.gz",
+  "name": "Blue tit cross-fostering experiment: chick tarsus length and back colour (Hadfield et al. 2007)",
+  "task_family": "tabular",
+  "n_observations": 828,
+  "n_rows": 828,
+  "d_x": 4,
+  "d_y": 2,
+  "target_cols": [
+    "tarsus",
+    "back"
+  ],
+  "feature_cols": [
+    "hatchdate",
+    "sex",
+    "dam",
+    "fosternest"
+  ],
+  "drop_cols": [
+    "animal"
+  ],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://github.com/cran/MCMCglmm/raw/da5f2903e7ced4166e475ccdfae6d020672986ba/data/BTdata.tab.gz"
+    ],
+    "sha256": [
+      "395866bb19038b37b77d16c3ecf9aeb7504a2120ca8e1ee9822b16e0ec72ea80"
+    ],
+    "archive_member": null,
+    "file_format": "gzip-compressed whitespace-delimited text (R data/ .tab.gz) with header",
+    "parse_steps": [
+      "gunzip; pandas.read_csv(sep=r'\\s+', header=0)",
+      "targets = tarsus (tarsus length), back (back colour) - both standardized as shipped",
+      "features = hatchdate (standardized), sex (Fem/Male/UNK as string), dam, fosternest (grouping IDs as strings)",
+      "drop animal (individual ID)",
+      "Drop rows where all targets are NaN; cast targets to float; rename to target_0..target_{d-1} in target_cols order."
+    ]
+  },
+  "license": "GPL (>= 2) (CRAN package MCMCglmm)",
+  "source_papers": [
+    {
+      "title": "MCMC methods for multi-response generalized linear mixed models: the MCMCglmm R package",
+      "authors": "J.D. Hadfield",
+      "year": 2010,
+      "arxiv_id": null,
+      "doi": "10.18637/jss.v033.i02",
+      "url": null
+    },
+    {
+      "title": "Testing the phenotypic gambit: phenotypic, genetic and environmental correlations of colour",
+      "authors": "J.D. Hadfield, A. Nutall, D. Osorio, I.P.F. Owens",
+      "year": 2007,
+      "arxiv_id": null,
+      "doi": null,
+      "url": "https://github.com/cran/MCMCglmm/blob/master/man/BTdata.Rd"
+    },
+    {
+      "title": "brms vignette: Estimating Multivariate Models with brms",
+      "authors": "P.-C. Buerkner",
+      "year": 2017,
+      "arxiv_id": null,
+      "doi": null,
+      "url": "https://cran.r-project.org/web/packages/brms/vignettes/brms_multivariate.html"
+    }
+  ],
+  "target_provenance": {
+    "quote": "We call a model multivariate if it contains multiple response variables, each being predicted by its own set of predictors. Consider an example from biology. Hadfield, Nutall, Osorio, and Owens (2007) analyzed data of the Eurasian blue tit. They predicted the tarsus length as well as the back color of chicks. Half of the brood were put into another fosternest, while the other half stayed in the fosternest of their own dam. ... Additionally, we have information about the hatchdate and sex of the chicks. [model: bf(mvbind(tarsus, back) ~ sex + hatchdate + (1|p|fosternest) + (1|q|dam))]",
+    "location": "https://github.com/cran/brms/blob/master/vignettes/brms_multivariate.Rmd (Introduction, Basic Multivariate Models); data documented in https://github.com/cran/MCMCglmm/blob/master/man/BTdata.Rd"
+  },
+  "notes": "828 chicks each measured once (cross-sectional; dam and fosternest are clustering factors, not repeated measures). Original: Hadfield et al. 2007, J. Evol. Biol. 20:549-557.",
+  "miner": "m10_multivariate_stats",
+  "found_via": {
+    "route": "multivariate (multi-response) mixed-model literature -> MCMCglmm/brms multivariate example data",
+    "paper": "Hadfield (2010) MCMCglmm, JSS 33(2), doi:10.18637/jss.v033.i02",
+    "query": "multi-response generalized linear mixed model example data"
+  },
+  "provenance_tier": "A",
+  "verification": {
+    "timestamp": "2026-11-26T23:08:10+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 2,
+      "max_abs_target_corr": 0.03276,
+      "y_fingerprint": "23e719959fc54d38",
+      "n_rows": 828,
+      "d_x": 4,
+      "d_y": 2,
+      "per_target": {
+        "target_0": {
+          "nunique": 50,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 828,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64"
+      },
+      "shape_fingerprint": "828x4+2",
+      "content_hash_X": "9aa957fef88b0950",
+      "content_hash_Y": "80a41d1e70ecb441"
+    }
+  },
+  "audit_status": "ok_A",
+  "audit_note": "MCMCglmm BTdata (Hadfield 2007) and the brms multivariate vignette model mvbind(tarsus, back) ~ sex + hatchdate; both traits are the declared bivariate response.",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "GPL-2.0-or-later",
+    "url": "https://cran.r-project.org/web/packages/MCMCglmm/index.html",
+    "retrieved": "2026-11-27"
+  }
+}

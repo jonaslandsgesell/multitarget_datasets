@@ -1,0 +1,119 @@
+{
+  "dataset_id": "dataset_nao_drifter_velocity",
+  "source_id": "zenodo:5644972",
+  "name": "North Atlantic Ocean drifter velocity (MV-NGBoost)",
+  "task_family": "tabular",
+  "n_observations": 414697,
+  "n_rows": 100000,
+  "d_x": 9,
+  "d_y": 2,
+  "target_cols": [
+    "u",
+    "v"
+  ],
+  "feature_cols": [
+    "Tx",
+    "Ty",
+    "Wx",
+    "Wy",
+    "u_av",
+    "v_av",
+    "lon",
+    "lat",
+    "t"
+  ],
+  "drop_cols": [
+    "id"
+  ],
+  "size_capped": true,
+  "subsample_n_rows": 100000,
+  "subsample_seed": 0,
+  "download_recipe": {
+    "urls": [
+      "https://zenodo.org/api/records/5644972/files/daily_data_nao_drogue_zenado.h5/content"
+    ],
+    "sha256": [
+      "85cfd183d9d16e8cb60fd95a3eebf1d5aeefc37926df02e210055c7ba64e2b2a"
+    ],
+    "archive_member": null,
+    "file_format": "hdf5 (pandas fixed format, key 'drifters')",
+    "parse_steps": [
+      "Open HDF5 with h5py; group 'drifters'; read blockK_items / blockK_values for K=0..3 and assemble columns in axis0 order (id, Tx, Ty, Wx, Wy, u_av, v_av, lon, lat, t, u, v)",
+      "targets = u, v (drifter velocities m/s)",
+      "features = Tx, Ty, Wx, Wy, u_av, v_av, lon, lat, t; drop 'id' (drifter identifier)",
+      "Drop rows where all targets are NaN; cast targets to float; rename to target_0..target_{d-1} in target_cols order.",
+      "Random subsample of 100000 rows, numpy default_rng(0).choice without replacement, sorted."
+    ]
+  },
+  "license": "CC-BY-4.0",
+  "source_papers": [
+    {
+      "title": "Multivariate Probabilistic Regression with Natural Gradient Boosting",
+      "authors": "Michael O'Malley, Adam M. Sykulski, Romina Laso-Jadart, Mohammed-Amin Madoui",
+      "year": 2021,
+      "arxiv_id": "2106.03823",
+      "doi": null,
+      "url": "https://arxiv.org/abs/2106.03823"
+    },
+    {
+      "title": "North Atlantic Ocean Drifter Dataset for Multivariate Probabilistic Regression with Natural Gradient Boosting (Zenodo)",
+      "authors": "Michael O'Malley",
+      "year": 2021,
+      "arxiv_id": null,
+      "doi": "10.5281/zenodo.5644972",
+      "url": "https://zenodo.org/record/5644972"
+    }
+  ],
+  "target_provenance": {
+    "quote": "For the model output, we seek to predict two-dimensional oceanic near-surface velocities as functions of global remotely-sensed climate data. ... [Zenodo:] u, v: The velocities of the drifters (m/s).",
+    "location": "https://arxiv.org/html/2106.03823 Section 4.1 (Data); https://zenodo.org/record/5644972 description"
+  },
+  "notes": "Daily drogued-drifter observations in the North Atlantic 1992-2019 with interpolated CMEMS wind / geostrophic covariates. 414,697 rows -> 100k random subsample. Rows are temporally/spatially dependent (same drifter on successive days); id dropped.",
+  "miner": "m5_prob_mogp",
+  "verification": {
+    "timestamp": "2026-11-26T22:34:31+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 2,
+      "max_abs_target_corr": 0.04595,
+      "y_fingerprint": "f00797ded4ae3c1c",
+      "n_rows": 100000,
+      "d_x": 9,
+      "d_y": 2,
+      "per_target": {
+        "target_0": {
+          "nunique": 100000,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 100000,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64"
+      },
+      "shape_fingerprint": "100000x9+2",
+      "content_hash_X": "66a65af63df2685d",
+      "content_hash_Y": "4b443422468ef33a"
+    }
+  },
+  "provenance_tier": "A",
+  "audit_status": "ok_A",
+  "audit_note": "Zenodo 5644972 by the NGBoost-multivariate authors: drifter velocities u, v are the model output predicted from remotely sensed covariates (arXiv 2106.03823 Sec. 4.1).",
+  "found_via": {
+    "route": "paper-first search by m5_prob_mogp (ledger source_paper: O'Malley et al. 2021 arXiv:2106.03823); data at https://zenodo.org/record/5644972",
+    "paper": "Multivariate Probabilistic Regression with Natural Gradient Boosting (2106.03823)",
+    "query": null
+  },
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "CC-BY-4.0",
+    "url": "https://zenodo.org/records/5644972",
+    "retrieved": "2026-11-27"
+  }
+}

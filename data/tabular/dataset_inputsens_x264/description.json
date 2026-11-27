@@ -1,0 +1,150 @@
+{
+  "dataset_id": "dataset_inputsens_x264",
+  "source_id": "zenodo:6363953/IS/x264",
+  "name": "Input sensitivity: x264 encoder configurations x YouTube-UGC videos: encoded size, encoding time, CPU usage",
+  "task_family": "tabular",
+  "n_observations": 280797,
+  "n_rows": 100000,
+  "d_x": 33,
+  "d_y": 3,
+  "target_cols": [
+    "size",
+    "etime",
+    "cpu"
+  ],
+  "feature_cols": [
+    "input_name",
+    "cabac",
+    "ref",
+    "deblock",
+    "analyse",
+    "me",
+    "subme",
+    "mixed_ref",
+    "me_range",
+    "trellis",
+    "8x8dct",
+    "fast_pskip",
+    "chroma_qp_offset",
+    "bframes",
+    "b_pyramid",
+    "b_adapt",
+    "direct",
+    "weightb",
+    "open_gop",
+    "weightp",
+    "scenecut",
+    "rc_lookahead",
+    "mbtree",
+    "qpmax",
+    "aq-mode",
+    "input_category",
+    "input_resolution",
+    "input_WIDTH",
+    "input_HEIGHT",
+    "input_SPATIAL_COMPLEXITY",
+    "input_TEMPORAL_COMPLEXITY",
+    "input_CHUNK_COMPLEXITY_VARIATION",
+    "input_COLOR_COMPLEXITY"
+  ],
+  "drop_cols": [
+    "configurationID",
+    "usertime",
+    "systemtime",
+    "elapsedtime",
+    "frames",
+    "fps",
+    "kbs"
+  ],
+  "size_capped": true,
+  "subsample_n_rows": 100000,
+  "subsample_seed": 0,
+  "download_recipe": {
+    "urls": [
+      "https://zenodo.org/api/records/6363953/files/IS.zip/content"
+    ],
+    "local_files": [
+      "IS.zip"
+    ],
+    "sha256": {
+      "IS.zip": "c84bbd737bf82a3d5e6b0ac7831e8b3ffaedf64f50f10386ad05a3f7e500a6ab"
+    },
+    "archive_member": "IS/x264/*.csv and IS/x264/others/properties.csv",
+    "file_format": "zip of CSV files (one per input) + others/properties.csv",
+    "parse_steps": [
+      "Open IS.zip; read every top-level member IS/x264/<input>.csv with pd.read_csv(skipinitialspace=True); add column input_name = file stem; concatenate (sorted by member name).",
+      "Left-join IS/x264/others/properties.csv (input properties; drop its id, prefix columns 'input_') on input_name == str(name).",
+      "X = input_name + configuration options + input_* properties; Y = declared performance properties size, etime, cpu.",
+      "Dropped: configurationID, usertime, systemtime, elapsedtime, frames, fps, kbs (fps = frames/etime and kbs = size-derived bitrate are exact per-input functions of the kept targets; usertime/systemtime/elapsedtime are raw timing components of etime/cpu).",
+      "Rows with all targets missing dropped. Random subsample of 100000 rows: df.sample(n=100000, random_state=0) then restore original order."
+    ]
+  },
+  "license": "CC-BY-4.0",
+  "source_papers": [
+    {
+      "title": "Input Sensitivity on the Performance of Configurable Systems: An Empirical Study",
+      "authors": "L. Lesoil, M. Acher, A. Blouin, J.-M. Jezequel",
+      "year": 2023,
+      "arxiv_id": "2106.02716",
+      "doi": "10.1016/j.jss.2023.111671",
+      "url": "https://github.com/llesoil/input_sensitivity"
+    }
+  ],
+  "target_provenance": {
+    "quote": "Steps 5 & 6 - Performance properties P. For each system, we systematically execute all the configurations of C on all the inputs of I. For the #M resulting executions, we measure as many performance properties as possible: ... for x264, the bitrate (the average amount of data encoded per second), the cpu usage (percentage), the average number of frames encoded per second (fps), the size of the compressed video and the elapsed time ... It results in a set a tabular data, one for each input and each software system, consisting of a list of configurations with their performance property values.",
+    "location": "JSS_Input_Sensitivity.pdf (https://github.com/llesoil/input_sensitivity), Section 3.1 'Protocol', Table 1 column 'Performance(s) P'"
+  },
+  "notes": "Software-configuration performance measured by the authors (280797 = 201 configurations x 1397 YouTube UGC videos (subsampled to 100000, seed 0)). Several performance objectives per run (the classic multi-objective configuration-tuning setting). Configuration options are discrete/categorical by design; input properties are constant within an input. One of 3 systems taken from this source (gcc, poppler, x264).",
+  "found_via": {
+    "route": "Lead 'software configuration performance with several measured properties' -> paper Lesoil et al. (JSS 2023) companion repo, data via Zenodo API search",
+    "paper": "Input Sensitivity on the Performance of Configurable Systems: An Empirical Study (arXiv 2106.02716)",
+    "query": "input sensitivity configurable systems"
+  },
+  "provenance_tier": "A",
+  "miner": "m7_moo_realworld",
+  "verification": {
+    "timestamp": "2026-11-26T23:04:49+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 3,
+      "max_abs_target_corr": 0.43275,
+      "y_fingerprint": "4f74e2056a83a2fa",
+      "n_rows": 100000,
+      "d_x": 33,
+      "d_y": 3,
+      "per_target": {
+        "target_0": {
+          "nunique": 92380,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 7751,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 3796,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64"
+      },
+      "shape_fingerprint": "100000x33+3",
+      "content_hash_X": "0380516d298e1467",
+      "content_hash_Y": "62c3c1e9aaed0ac2"
+    }
+  },
+  "audit_status": "ok_A",
+  "audit_note": "Lesoil et al. lists x264 properties kbs, cpu, fps, size, etime; kept size, etime, cpu and dropped fps (=frames/etime) and kbs (size-derived) as per-input functions. Borderline: authors' declared set is larger than the kept set. 3 of 3 from this study.",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "CC-BY-4.0",
+    "url": "https://zenodo.org/records/6363953",
+    "retrieved": "2026-11-27"
+  }
+}

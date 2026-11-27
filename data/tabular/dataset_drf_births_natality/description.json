@@ -1,0 +1,130 @@
+{
+  "dataset_id": "dataset_drf_births_natality",
+  "source_id": "github:Vekteur/multi-output-conformal-regression/data/cevid/births1.csv",
+  "name": "DRF CDC natality 2018 (pregnancy duration, birthweight)",
+  "task_family": "tabular",
+  "n_observations": 10000,
+  "n_rows": 10000,
+  "d_x": 23,
+  "d_y": 2,
+  "target_cols": [
+    "pregnancy_duration",
+    "birthweight"
+  ],
+  "feature_cols": [
+    "age_mother",
+    "education_mother",
+    "height_mother",
+    "BMI_mother",
+    "weight_gain_mother",
+    "age_father",
+    "education_father",
+    "plurality",
+    "birth_order",
+    "cigarettes_during_pregnancy",
+    "precare",
+    "race_mother_black",
+    "race_mother_white",
+    "race_mother_asian",
+    "marital_status_mother_unmarried",
+    "marital_status_mother_married",
+    "race_father_black",
+    "race_father_white",
+    "race_father_asian",
+    "delivery_method_vaginal",
+    "delivery_method_C-section",
+    "gender_M",
+    "gender_F"
+  ],
+  "drop_cols": [],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://raw.githubusercontent.com/Vekteur/multi-output-conformal-regression/6d40a669492ef1c7860568315796a99a895d9548/data/cevid/births1.csv"
+    ],
+    "sha256": [
+      "cb2b922b4c92e4dfa72afe96f1cd6302322687446b16d6f2a569dafffd350174"
+    ],
+    "archive_member": null,
+    "file_format": "csv",
+    "parse_steps": [
+      "pd.read_csv(path)",
+      "targets = last two columns pregnancy_duration (weeks) and birthweight (grams)",
+      "features = remaining 23 columns (parent characteristics, plurality, birth order, cigarettes, prenatal care, one-hot race/marital/delivery/gender)",
+      "Drop rows where all targets are NaN; cast targets to float; rename to target_0..target_{d-1} in target_cols order."
+    ]
+  },
+  "license": "CDC NCHS natality public-use data (US government, public domain); repository code MIT",
+  "source_papers": [
+    {
+      "title": "Distributional Random Forests: Heterogeneity Adjustment and Multivariate Distributional Regression",
+      "authors": "Domagoj Cevid, Loris Michel, Jeffrey Naf, Nicolai Meinshausen, Peter Buhlmann",
+      "year": 2022,
+      "arxiv_id": "2005.14458",
+      "doi": null,
+      "url": "https://jmlr.org/papers/v23/21-0585.html"
+    },
+    {
+      "title": "A Unified Comparative Study with Generalized Conformity Scores for Multi-Output Conformal Regression",
+      "authors": "Victor Dheur et al.",
+      "year": 2025,
+      "arxiv_id": "2501.10533",
+      "doi": null,
+      "url": "https://arxiv.org/abs/2501.10533"
+    }
+  ],
+  "target_provenance": {
+    "quote": "the natality data obtained from the Centers for Disease Control and Prevention (CDC) website, where we have information about all recorded births in the USA in 2018. We investigate the relationship between the pregnancy length and the birthweight ... the estimated joint distribution of birthweight and pregnancy length conditionally on many different covariates [benchmark table: births1 n=10K p=23 d=2]",
+    "location": "https://arxiv.org/html/2005.14458 Section 4.4.1 (Births data) and Appendix C.2 benchmark table"
+  },
+  "notes": "births2 (4 targets incl. binary abnormal_conditions/congenital_anomalies and ordinal apgar) from the same source was rejected; only births1 kept. Targets are integer-valued (weeks, grams); pregnancy_duration has ~30 distinct values (weeks), documented as continuous-time quantity rounded to weeks.",
+  "miner": "m5_prob_mogp",
+  "verification": {
+    "timestamp": "2026-11-26T22:34:23+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 2,
+      "max_abs_target_corr": 0.66267,
+      "y_fingerprint": "5918064d70a6686b",
+      "n_rows": 10000,
+      "d_x": 23,
+      "d_y": 2,
+      "per_target": {
+        "target_0": {
+          "nunique": 25,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 1634,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64"
+      },
+      "shape_fingerprint": "10000x23+2",
+      "content_hash_X": "25df56a447ee337a",
+      "content_hash_Y": "380df2edeb9bee7d"
+    }
+  },
+  "provenance_tier": "B",
+  "audit_status": "ok_B",
+  "audit_note": "CDC natality has no target roles; DRF (JMLR 2022) defines the joint response (pregnancy duration, birthweight) given covariates; births1 table as in the Dheur et al. benchmark.",
+  "found_via": {
+    "route": "paper-first search by m5_prob_mogp (ledger source_paper: Dheur et al. 2025 arXiv:2501.10533; see description.json); data at https://github.com/Vekteur/multi-output-conformal-regression",
+    "paper": "Distributional Random Forests: Heterogeneity Adjustment and Multivariate Distributional Regression (2005.14458)",
+    "query": null
+  },
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "MIT (repository) + NCHS Data User Agreement (underlying CDC natality data)",
+    "url": "https://www.cdc.gov/nchs/data_access/restrictions.htm",
+    "retrieved": "2026-11-27"
+  }
+}

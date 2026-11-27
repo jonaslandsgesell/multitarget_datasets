@@ -1,0 +1,155 @@
+{
+  "dataset_id": "dataset_blasechem_black_tea_sensory",
+  "source_id": "zenodo:24274756",
+  "name": "BlaseChem Assam black tea: 32 metabolites to 5 panel sensory scores",
+  "task_family": "tabular",
+  "n_observations": 120,
+  "n_rows": 120,
+  "d_x": 34,
+  "d_y": 5,
+  "target_cols": [
+    "sensory_appearance",
+    "sensory_color",
+    "sensory_aroma",
+    "sensory_taste",
+    "sensory_infusion"
+  ],
+  "feature_cols": [
+    "grade",
+    "season",
+    "TF%",
+    "TR%",
+    "TB%",
+    "TF/TR",
+    "protein(ug/g)",
+    "TSS(mg/g)",
+    "TP(mgGAE/g)",
+    "CAF%",
+    "C%",
+    "theanine(mg/g)",
+    "gallic_acid(mg/g)",
+    "succinic_acid(mg/g)",
+    "ascorbic_acid(mg/g)",
+    "oxalic_acid(mg/g)",
+    "malic_acid(mg/g)",
+    "citric_acid(mg/g)",
+    "pH",
+    "myricetin",
+    "linalool",
+    "geraniol",
+    "pentanal",
+    "hexanal",
+    "1-penten-3-ol",
+    "benzyl_alcohol",
+    "benzaldehyde",
+    "2-hexen-1-ol",
+    "3-hexen-1-ol",
+    "1-hexanol",
+    "1-pentanol",
+    "alpha-terpinyl_acetate",
+    "phenylethyl_alcohol",
+    "linalool_oxide"
+  ],
+  "drop_cols": [
+    "sample_id",
+    "sensory_overall"
+  ],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://zenodo.org/records/24274756/files/BlaseChem.xlsx?download=1"
+    ],
+    "sha256": {
+      "BlaseChem.xlsx": "979aeffd9e2524d8a36c4f5c70574af73e24088d186769e2372c0f259c426daa"
+    },
+    "archive_member": null,
+    "file_format": "xlsx",
+    "parse_steps": [
+      "Download BlaseChem.xlsx (Zenodo 24274756); parse sheet1 with stdlib zip/XML xlsx reader; first row = header.",
+      "Cells containing the string 'ND' (not detected, VOC columns) are converted to NaN.",
+      "Targets sensory_appearance, sensory_color, sensory_aroma, sensory_taste, sensory_infusion.",
+      "Drop sample_id (ID) and sensory_overall (exact weighted sum 0.25*appearance + 0.10*color + 0.25*aroma + 0.30*taste + 0.10*infusion; max residual 4e-15).",
+      "X = grade, season (strings) + 32 metabolite/chemistry columns."
+    ]
+  },
+  "license": "CC-BY-4.0",
+  "source_papers": [
+    {
+      "title": "Black tea Sensory and Chemical (BlaseChem) dataset",
+      "authors": "Zenodo record 24274756 creators",
+      "year": 2026,
+      "arxiv_id": null,
+      "doi": "10.5281/zenodo.24274756",
+      "url": "https://zenodo.org/records/24274756"
+    }
+  ],
+  "target_provenance": {
+    "quote": "BlaseChem is a carefully curated dataset on quantified levels of 32 major metabolites present in four widely sold grades of Assam produced black tea. The dataset contains 120 samples ... The sensory scores have been obtained using a trained sensory panel consisting 5 panelists. Besides sensory quality prediction, black tea can be discriminated according to grades and seasonal flush using these sets of metabolites.",
+    "location": "https://zenodo.org/records/24274756 (description)"
+  },
+  "notes": "n=120 tea samples (4 grades x 3 seasons x 10). Sensory scores are panel scores on a 10-point scale with half-point steps (15-19 distinct values each), treated as continuous. The overall score is an exact weighted sum of the five attributes and is dropped.",
+  "found_via": {
+    "route": "Zenodo API search",
+    "paper": null,
+    "query": "sensory attributes dataset panel food"
+  },
+  "miner": "m9_data_descriptors",
+  "provenance_tier": "A",
+  "verification": {
+    "timestamp": "2026-11-26T23:03:38+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 5,
+      "max_abs_target_corr": 0.82326,
+      "y_fingerprint": "6f4f99051b322b68",
+      "n_rows": 120,
+      "d_x": 34,
+      "d_y": 5,
+      "per_target": {
+        "target_0": {
+          "nunique": 15,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 18,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 17,
+          "finite_share": 1.0
+        },
+        "target_3": {
+          "nunique": 19,
+          "finite_share": 1.0
+        },
+        "target_4": {
+          "nunique": 16,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64",
+        "target_3": "float64",
+        "target_4": "float64"
+      },
+      "shape_fingerprint": "120x34+5",
+      "content_hash_X": "53b061ed3c4e2f7e",
+      "content_hash_Y": "11c2a0dff0edf6de"
+    }
+  },
+  "audit_status": "ok_A",
+  "audit_note": "Zenodo 24274756 description: metabolite levels plus panel sensory scores, 'besides sensory quality prediction'; sensory attributes are the declared prediction outputs; overall score dropped as exact weighted sum.",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "cc-by-4.0 (Creative Commons Attribution 4.0 International)",
+    "url": "https://zenodo.org/records/24274756",
+    "retrieved": "2026-11-27"
+  }
+}

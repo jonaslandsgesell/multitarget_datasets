@@ -1,0 +1,143 @@
+{
+  "dataset_id": "dataset_wahls4ml_exemplar_fpga",
+  "source_id": "huggingface:fastmachinelearning/wa-hls4ml/exemplar/exemplar_models.json",
+  "name": "wa-hls4ml exemplar NN accelerators on FPGA: LUT, FF, DSP, BRAM, latency, initiation interval",
+  "task_family": "tabular",
+  "n_observations": 887,
+  "n_rows": 887,
+  "d_x": 8,
+  "d_y": 6,
+  "target_cols": [
+    "lut",
+    "ff",
+    "dsp",
+    "bram",
+    "cycles_max",
+    "interval_max"
+  ],
+  "feature_cols": [
+    "exemplar_model",
+    "precision_total_bits",
+    "precision_integer_bits",
+    "reuse_factor",
+    "strategy",
+    "target_part",
+    "vivado_version",
+    "target_clock_ns"
+  ],
+  "drop_cols": [
+    "meta_data.uuid",
+    "meta_data.artifacts_file",
+    "model_config (per-layer graph)",
+    "hls_resource_report (HLS pre-synthesis estimates of the targets)",
+    "resource_report.uram (always 0)",
+    "latency_report.cycles_min/interval_min (identical to max)",
+    "latency_report.estimated_clock (non-target outcome)",
+    "hls4ml_version (constant)"
+  ],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://huggingface.co/datasets/fastmachinelearning/wa-hls4ml/resolve/main/exemplar/exemplar_models.json"
+    ],
+    "local_files": [
+      "exemplar_models.json"
+    ],
+    "sha256": {
+      "exemplar_models.json": "1fc8c35536a0ab9f15cc5ba5ea2a568db0cc77f8c4c42f162fa5f1feb7eb41aa"
+    },
+    "archive_member": null,
+    "file_format": "JSON list of records",
+    "parse_steps": [
+      "json.load(exemplar_models.json) -> list of 887 records",
+      "exemplar_model = meta_data.model_name split('_')[0] (Jet, Quarks, Anomaly, Bipc, Cookie, Automlp, Particle: fixed architectures)",
+      "precision_total_bits / precision_integer_bits parsed from hls_config.Model.Precision 'fixed<T, I>'; reuse_factor = hls_config.Model.ReuseFactor; strategy = hls_config.Model.Strategy; target_part; vivado_version; target_clock_ns = latency_report.target_clock",
+      "Y = resource_report lut, ff, dsp, bram (post logic synthesis) and latency_report cycles_max, interval_max (float)"
+    ]
+  },
+  "license": "CC-BY-NC-4.0",
+  "source_papers": [
+    {
+      "title": "wa-hls4ml: A Benchmark and Surrogate Models for hls4ml Resource and Latency Estimation",
+      "authors": "B. Hawks, J. Weitz, D. Demler, et al.",
+      "year": 2026,
+      "arxiv_id": "2511.05615",
+      "doi": "10.1145/3787490",
+      "url": "https://huggingface.co/datasets/fastmachinelearning/wa-hls4ml"
+    }
+  ],
+  "target_provenance": {
+    "quote": "Each sample contains the model architecture, hls4ml conversion parameters, the latency and resource usage numbers for that network post-logic synthesis, and associated metadata. ... resource_report: A report of the post-logic synthesis resources used for the sample ... latency_report: A report of the post-hls synthesis latency estimates for the sample. ... This dataset is inteded to be used to train surrogate models for the purpose of estimating resource utilization and latency of neural networks that are implemented on hardware (FPGAs).",
+    "location": "https://huggingface.co/datasets/fastmachinelearning/wa-hls4ml (dataset card: 'Dataset Structure', 'Structure of JSON Files', 'Uses')"
+  },
+  "notes": "887 successful syntheses of 7 fixed exemplar scientific NN models over a grid of hls4ml conversion parameters (precision, reuse factor, strategy, board, clock, Vivado version). Latency/area trade-off is the DSE objective. Only the exemplar file used: the synthetic splits require flattening per-layer graphs (not a shipped tabular feature table) and most exceed 50 MB. Grid features have few distinct values by design; bram has 12 distinct values (integer block counts).",
+  "found_via": {
+    "route": "Hugging Face dataset API search 'hls'",
+    "paper": "wa-hls4ml: A Benchmark and Surrogate Models for hls4ml Resource and Latency Estimation (arXiv 2511.05615)",
+    "query": "hls"
+  },
+  "provenance_tier": "A",
+  "miner": "m7_moo_realworld",
+  "verification": {
+    "timestamp": "2026-11-26T23:05:05+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 6,
+      "max_abs_target_corr": 0.7925,
+      "y_fingerprint": "f2c3aa0f317b5c19",
+      "n_rows": 887,
+      "d_x": 8,
+      "d_y": 6,
+      "per_target": {
+        "target_0": {
+          "nunique": 755,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 601,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 126,
+          "finite_share": 1.0
+        },
+        "target_3": {
+          "nunique": 12,
+          "finite_share": 1.0
+        },
+        "target_4": {
+          "nunique": 248,
+          "finite_share": 1.0
+        },
+        "target_5": {
+          "nunique": 114,
+          "finite_share": 0.9989
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64",
+        "target_3": "float64",
+        "target_4": "float64",
+        "target_5": "float64"
+      },
+      "shape_fingerprint": "887x8+6",
+      "content_hash_X": "7b7718328659865e",
+      "content_hash_Y": "af79ab2a67626e27"
+    }
+  },
+  "audit_status": "ok_A",
+  "audit_note": "arXiv 2511.05615 predicts 'LUTs, FFs, DSPs, BRAM ... latency (clock cycles) and initiation interval (II)', exactly the 6 targets; HF card is the authors' deposit. CC-BY-NC-4.0 licence noted (public, no login).",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "CC BY-NC 4.0",
+    "url": "https://huggingface.co/datasets/fastmachinelearning/wa-hls4ml",
+    "retrieved": "2026-11-27"
+  }
+}

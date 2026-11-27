@@ -1,0 +1,114 @@
+{
+  "dataset_id": "dataset_uci_naval_propulsion_cbm",
+  "source_id": "uci:316",
+  "name": "Condition Based Maintenance of Naval Propulsion Plants",
+  "task_family": "multi_output_sim",
+  "n_observations": 11934,
+  "n_rows": 11934,
+  "d_x": 16,
+  "d_y": 2,
+  "target_cols": [
+    "GT Compressor decay state coefficient (kMc)",
+    "GT Turbine decay state coefficient (kMt)"
+  ],
+  "feature_cols": [
+    "lp",
+    "v",
+    "GTT",
+    "GTn",
+    "GGn",
+    "Ts",
+    "Tp",
+    "T48",
+    "T1",
+    "T2",
+    "P48",
+    "P1",
+    "P2",
+    "Pexh",
+    "TIC",
+    "mf"
+  ],
+  "drop_cols": [],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://archive.ics.uci.edu/static/public/316/condition+based+maintenance+of+naval+propulsion+plants.zip"
+    ],
+    "sha256": {
+      "cbm.zip": "91a3815da80b5ab7e2d5b82ac82f1c2cbf89182c7a65bcdf240db1e014423cb9"
+    },
+    "archive_member": "UCI CBM Dataset/data.txt",
+    "file_format": "zip > whitespace-separated txt (no header)",
+    "parse_steps": [
+      "read zip member 'UCI CBM Dataset/data.txt' with pd.read_csv(sep=r'\\s+', header=None)",
+      "columns 1-16 = features (names from Features.txt abbreviations)",
+      "columns 17-18 = targets (compressor decay kMc, turbine decay kMt)"
+    ]
+  },
+  "license": "CC BY 4.0 (UCI); README: cite Coraddu et al. 2014, no commercial use",
+  "source_papers": [
+    {
+      "title": "Machine Learning Approaches for Improving Condition-Based Maintenance of Naval Propulsion Plants",
+      "authors": "A. Coraddu, L. Oneto, A. Ghio, S. Savio, D. Anguita, M. Figari",
+      "year": 2016,
+      "arxiv_id": null,
+      "doi": "10.1177/1475090214540874",
+      "url": "https://archive.ics.uci.edu/dataset/316"
+    }
+  ],
+  "target_provenance": {
+    "quote": "For each record it is provided: - A 16-feature vector containing the GT measures at steady state of the physical asset: ... - GT Compressor decay state coefficient - GT Turbine decay state coefficient",
+    "location": "https://archive.ics.uci.edu/dataset/316 (Variable information) and README.txt in the UCI zip; the paper frames the task as regression of the two decay coefficients"
+  },
+  "notes": "Simulator data on a full grid: kMc in [0.95,1] (51 values) and kMt in [0.975,1] (26 values), step 0.001, so the targets are crossed-grid levels (51/26 distinct values), not classes. Features T1 and P1 are constant (kept as in the source).",
+  "miner": "m3_engineering_sim",
+  "verification": {
+    "timestamp": "2026-11-26T22:33:13+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 2,
+      "max_abs_target_corr": 0.0,
+      "y_fingerprint": "72a82be2a44108a6",
+      "n_rows": 11934,
+      "d_x": 16,
+      "d_y": 2,
+      "per_target": {
+        "target_0": {
+          "nunique": 51,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 26,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64"
+      },
+      "shape_fingerprint": "11934x16+2",
+      "content_hash_X": "d8007a2e349bc3e9",
+      "content_hash_Y": "ed44fca2d73d50bc"
+    }
+  },
+  "provenance_tier": "A",
+  "audit_status": "ok_A",
+  "audit_note": "UCI 316 README: each record gives 16 GT measures plus 'GT Compressor decay state coefficient' and 'GT Turbine decay state coefficient'; Coraddu et al. regress these two.",
+  "found_via": {
+    "route": "paper-first search by m3_engineering_sim (ledger source_paper: Coraddu et al. 2016); data at https://archive.ics.uci.edu/dataset/316",
+    "paper": "Machine Learning Approaches for Improving Condition-Based Maintenance of Naval Propulsion Plants (10.1177/1475090214540874)",
+    "query": null
+  },
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "CC BY 4.0 (UCI page); README: any commercial use prohibited",
+    "url": "https://archive.ics.uci.edu/dataset/316/condition+based+maintenance+of+naval+propulsion+plants",
+    "retrieved": "2026-11-27"
+  }
+}

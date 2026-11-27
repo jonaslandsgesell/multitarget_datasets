@@ -1,0 +1,179 @@
+{
+  "dataset_id": "dataset_qtl2_iron_f2_liver_spleen",
+  "source_id": "github:kbroman/qtl2/inst/extdata/iron.zip",
+  "name": "Mouse F2 intercross (Grant et al. 2006): liver and spleen iron levels vs 66 markers, sex, cross direction",
+  "task_family": "multi_property",
+  "n_observations": 284,
+  "n_rows": 284,
+  "d_x": 68,
+  "d_y": 2,
+  "target_cols": [
+    "liver",
+    "spleen"
+  ],
+  "feature_cols": [
+    "sex",
+    "cross_direction",
+    "D1Mit18",
+    "D1Mit80",
+    "D1Mit17",
+    "D2Mit379",
+    "D2Mit75",
+    "D2Mit17",
+    "D2Mit304",
+    "D2Mit48",
+    "D3Mit22",
+    "D3Mit18",
+    "D4Mit2",
+    "D4Mit352",
+    "D5Mit11",
+    "D5Mit30",
+    "D6Mit104",
+    "D6Mit15",
+    "D7Mit74",
+    "D7Mit25",
+    "D7Nds5",
+    "D7mit30",
+    "D7Mit31",
+    "D7Mit17",
+    "D7Mit71",
+    "D8Mit124",
+    "D8Mit4",
+    "D8Mit195",
+    "D8Mit31",
+    "D8Mit294",
+    "D8Mit40",
+    "D8Mit120",
+    "D8Mit36",
+    "D9Mit42",
+    "D9Mit31",
+    "D9Mit10",
+    "D9Mit182",
+    "D9Mit17",
+    "D10Mit61",
+    "D10Mit70",
+    "D11Mit20",
+    "D11Mit4",
+    "D11Mit36",
+    "D11Mit41",
+    "D11Mit288",
+    "D8Mit18",
+    "D11Mit101",
+    "D12Mit88",
+    "D12Mit134",
+    "D13Mit10",
+    "D13Mit51",
+    "D14Mit54",
+    "D14Mit195",
+    "D15Mit22",
+    "D15Mit159",
+    "D16Mit131",
+    "D16Mit4",
+    "D16Mit30",
+    "D16Mit19",
+    "D16Mit70",
+    "D17Mit46",
+    "D17Mit93",
+    "D18Mit20",
+    "D18Mit186",
+    "D19Mit68",
+    "D19Mit37",
+    "DXMit16",
+    "DXMit186"
+  ],
+  "drop_cols": [
+    "id"
+  ],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://raw.githubusercontent.com/kbroman/qtl2/3329fb52cdced4762c6f82b3b5e3c294382ad9ca/inst/extdata/iron.zip"
+    ],
+    "sha256": [
+      "125d037dca211459946114891b8c2d98f71aa6925ebfb1472e9b46a88c3623b6"
+    ],
+    "archive_member": "iron_pheno.csv, iron_geno.csv, iron_covar.csv",
+    "file_format": "zip of R/qtl2 CSV files (iron.yaml control file)",
+    "parse_steps": [
+      "read zip members in memory (no extraction)",
+      "iron_pheno.csv (pandas.read_csv) -> targets liver, spleen (declared phenotypes; phenocovar: tissue liver/spleen)",
+      "iron_geno.csv (read_csv, na_values=['-','NA']) -> marker genotypes encoded per iron.yaml: SS=1, SB=2, BB=3 (X-chromosome hemizygous codes mapped the same way where they appear; anything else NaN)",
+      "iron_covar.csv -> sex, cross_direction (strings)",
+      "join on id (row order identical), drop id",
+      "Drop rows where all targets are NaN; cast targets to float; rename to target_0..target_{d-1} in target_cols order."
+    ]
+  },
+  "license": "GPL-3 (R/qtl2 package example data; from R/qtl book data)",
+  "source_papers": [
+    {
+      "title": "R/qtl2: Software for Mapping Quantitative Trait Loci with High-Dimensional Data and Multiparent Populations",
+      "authors": "K.W. Broman, D.M. Gatti, P. Simecek, N.A. Furlotte, P. Prins, S. Sen, B.S. Yandell, G.A. Churchill",
+      "year": 2019,
+      "arxiv_id": null,
+      "doi": "10.1534/genetics.118.301595",
+      "url": null
+    },
+    {
+      "title": "Grant et al. (2006) mouse iron QTL study, Hepatology 44:174-185",
+      "authors": "G.R. Grant et al.",
+      "year": 2006,
+      "arxiv_id": null,
+      "doi": null,
+      "url": "https://www.ncbi.nlm.nih.gov/pubmed/16799992"
+    }
+  ],
+  "target_provenance": {
+    "quote": "iron.yaml: '# Data from Grant et al. (2006) Hepatology 44:174-185 ... crosstype: f2; geno: iron_geno.csv; pheno: iron_pheno.csv; phenocovar: iron_phenocovar.csv; covar: iron_covar.csv'. iron_pheno.csv columns: id, liver, spleen; iron_phenocovar.csv: 'pheno,tissue / liver,liver / spleen,spleen' (the two phenotypes = iron levels in liver and spleen, mapped jointly as traits against the marker genotypes).",
+    "location": "https://github.com/kbroman/qtl2/blob/main/inst/extdata/iron.zip (iron.yaml control file and phenotype files)"
+  },
+  "notes": "284 F2 mice; genotype codes are few-valued features. Distinct from BGLR HS mice, spls/Lan mice (different cross and phenotypes).",
+  "miner": "m10_multivariate_stats",
+  "found_via": {
+    "route": "multi-trait QTL mapping literature (R/qtl2, Broman et al. 2019 Genetics) -> package example cross 'iron'",
+    "paper": "Broman et al. (2019) R/qtl2, Genetics 211:495-502, doi:10.1534/genetics.118.301595",
+    "query": "multiple phenotypes QTL mapping example data"
+  },
+  "provenance_tier": "A",
+  "verification": {
+    "timestamp": "2026-11-26T23:08:24+00:00",
+    "verifier": "tools/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 2,
+      "max_abs_target_corr": 0.29631,
+      "y_fingerprint": "aa4772923f1f38df",
+      "n_rows": 284,
+      "d_x": 68,
+      "d_y": 2,
+      "per_target": {
+        "target_0": {
+          "nunique": 280,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 282,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64"
+      },
+      "shape_fingerprint": "284x68+2",
+      "content_hash_X": "3378afccf1b1b41a",
+      "content_hash_Y": "d38fa7c08cdae722"
+    }
+  },
+  "audit_status": "ok_A",
+  "audit_note": "qtl2 iron.yaml control file: pheno file holds exactly liver and spleen iron (Grant 2006), the cross's whole phenotype set. Borderline: joint-response status follows from the data-format layout of the pheno file.",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "GPL-3 (package licence; GitHub: LICENSE.md)",
+    "url": "GitHub",
+    "retrieved": "2026-11-27"
+  }
+}
