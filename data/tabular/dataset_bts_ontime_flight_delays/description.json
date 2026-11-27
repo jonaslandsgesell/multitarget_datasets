@@ -77,19 +77,19 @@
     }
   ],
   "target_provenance": {
-    "quote": "Tirtha et al. (2023) model departure delay and arrival delay of the same flight jointly (copula) on BTS on-time performance data (2019, 67 airports); our table is another month of the same source.",
-    "location": "doi:10.1177/03611981221130031",
+    "quote": "Tirtha et al. (2023) model departure and arrival delay of the same flight jointly (GGOL marginals linked by a Joe copula with covariate-dependent dependence) on 2019 BTS on-time data for 67 US airports. Differences: the paper discretises both delays into six ordinal classes starting at 0 min; we use signed continuous minutes from the reporting-carrier table (January 2023) with schedule and airline features only.",
+    "location": "doi:10.1177/03611981221130031 (Data, Methodology)",
     "verbatim": false
   },
-  "notes": "[T3] Do not add TaxiOut/TaxiIn/AirTime as targets: with CRSElapsedTime they make ArrDelay an exact linear function of the other targets. Drop cancelled/diverted flights. Heavy right tail; subsample. | Source: Same data source (BTS on-time performance, 2019, 67 airports) and same target pair, modelled jointly with a copula. Caveat: the paper discretises the delays (group generalized ordered logit).",
+  "notes": "[T3] Do not add TaxiOut/TaxiIn/AirTime as targets: with CRSElapsedTime they make ArrDelay an exact linear function of the other targets. Drop cancelled/diverted flights. Heavy right tail; subsample. | Source: Tirtha et al. (2023) model the same target pair jointly on other BTS data (2019, 67 airports, delays in six ordinal classes); see target_provenance. | Targets are integer minutes (about 630 distinct values in 100000 rows): density-based scores (log score) need dequantisation, e.g. uniform jitter in [-0.5, 0.5].",
   "found_via": {
     "route": "imported from MT_ScoringBench_Datasets (datasets.json entry 'bts/flight_delays', commit a3fbbcb); targets declared by the paper there",
     "paper": "Tirtha, Bhowmik & Eluru (2023), A flight level analysis of departure delay and arrival delay using a copula-based joint framework, Transportation Research Record, doi:10.1177/03611981221130031; data: US DOT Bureau of Transportation Statistics, On-Time Performance",
     "query": null
   },
   "provenance_tier": "C",
-  "audit_status": "imported_not_audited",
-  "audit_note": "Tier C assigned at import from the MT_ScoringBench entry (targets_declared_by=paper) and its notes; not re-audited by the independent provenance audit (provenance/audit.jsonl).",
+  "audit_status": "ok_C",
+  "audit_note": "Manual review 2026-11-27: tier C confirmed: Tirtha et al. (2023) model DepDelay and ArrDelay jointly, on other data (2019, 67 airports) and as ordinal classes; quote and notes corrected (they described the table as the paper's data).",
   "license_verified": {
     "status": "VERIFIED",
     "license": "US federal government work (US DOT Bureau of Transportation Statistics (BTS)); no licence statement on the source page",

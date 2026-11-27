@@ -27,9 +27,9 @@ Command line: `mtd-show [--family tabular] [--no-stats]`.
 ## What is in it
 | family | datasets | | provenance tier | datasets | | data | datasets |
 |---|---|---|---|---|---|---|---|
-| `tabular` | 85 | | A (declared by the data creators) | 129 | | data shipped (parquet) | 158 |
+| `tabular` | 85 | | A (declared by the data creators) | 130 | | data shipped (parquet) | 158 |
 | `multi_property` | 39 | | B (defined by a paper on this table) | 21 | | recipe-only | 3 |
-| `multi_output_sim` | 36 | | C (weaker, see below) | 11 | | | |
+| `multi_output_sim` | 36 | | C (weaker, see below) | 10 | | | |
 | `multi_horizon` | 1 | | | | | | |
 
 Families: `tabular` (observational / measured tables), `multi_property` (several chemical, material or biological
