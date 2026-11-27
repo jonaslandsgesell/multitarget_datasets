@@ -41,15 +41,6 @@ dataset_biomass_pyrolysis_bioliquid_water,multi_property,VERIFIED,cc-by-4.0 (Cre
 dataset_brgoch_superhard_moduli,multi_property,VERIFIED,MIT
 dataset_chemometrics_nir_glucose_ethanol,multi_property,VERIFIED,GPL (>= 3)
 dataset_copolymer_md_properties,multi_property,VERIFIED,cc-by-4.0 (Creative Commons Attribution 4.0 International)
-dataset_ecosis_angers2003_leaf,multi_property,VERIFIED,Other (Open) (EcoSIS licence category; no further terms stated)
-dataset_ecosis_bnl_eight_crops_leaf,multi_property,VERIFIED,ODC-By-1.0
-dataset_ecosis_cucurbita_pepo_stress,multi_property,VERIFIED,CC BY (version unspecified)
-dataset_ecosis_macrophytes_photophysiology,multi_property,VERIFIED,CC BY-NC (version unspecified)
-dataset_ecosis_nasa_fft_leaf_biochem,multi_property,VERIFIED,CC BY (version unspecified)
-dataset_ecosis_neon_fresh_leaf_pigments,multi_property,VERIFIED,ODbL-1.0
-dataset_ecosis_ngee_arctic_teller_leaf,multi_property,VERIFIED,CC BY (version unspecified)
-dataset_ecosis_pepper_leaf_n_k,multi_property,VERIFIED,Other (Open) (EcoSIS licence category; no further terms stated)
-dataset_ecosis_wheat_canopy_gilat,multi_property,VERIFIED,Other (Open) (EcoSIS licence category; no further terms stated)
 dataset_eucalyptus_f2_hybrid_gs,multi_property,VERIFIED,CC0-1.0
 dataset_hea_alcocrfenita_strength_ductility,multi_property,VERIFIED,CC-BY-4.0
 dataset_kothari_leaf_litter_chemistry,multi_property,VERIFIED,CC0-1.0

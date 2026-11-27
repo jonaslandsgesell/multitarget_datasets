@@ -24,29 +24,36 @@ def _h(df):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--only", nargs="*", help="dataset slugs (default: all)")
+    ap.add_argument("--jobs", type=int, default=4, help="parallel rebuilds (slow hosts such as EcoSIS idle for minutes per export)")
     ap.add_argument("--write", action="store_true", help="overwrite committed parquets")
     a = ap.parse_args(argv)
     folders = _folders()
     slugs = a.only or list(folders)
-    ok = bad = 0
-    for s in slugs:
+    from concurrent.futures import ThreadPoolExecutor
+
+    def run(s):
         f = folders[s]
         if not a.write:  # build in a scratch copy so committed files stay untouched
             root = Path(tempfile.mkdtemp())
-            tmp = root / "data" / f.parent.name / f.name
-            tmp.parent.mkdir(parents=True); shutil.copytree(f, tmp)
+            work = root / "data" / f.parent.name / f.name
+            work.parent.mkdir(parents=True); shutil.copytree(f, work)
             (REPO / "downloads").mkdir(exist_ok=True); (root / "downloads").symlink_to(REPO / "downloads")  # shared download cache
-            work = tmp
         else:
             work = f
         r = subprocess.run([sys.executable, "-I", str(Path(__file__).with_name("_driver.py")), str(work / "load.py")], capture_output=True, text=True)
         if r.returncode != 0:
-            bad += 1; print(f"FAIL  {s}: {r.stderr.strip().splitlines()[-1] if r.stderr.strip() else r.returncode}"); continue
-        same = _h(pd.read_parquet(work / "X.parquet")) == _h(pd.read_parquet(f / "X.parquet")) if not a.write else True
-        sameY = _h(pd.read_parquet(work / "Y.parquet")) == _h(pd.read_parquet(f / "Y.parquet")) if not a.write else True
-        tag = "ok   " if (same and sameY) else "DIFF "
-        ok += tag == "ok   "; bad += tag != "ok   "
-        print(f"{tag} {s}")
+            return s, "FAIL ", (r.stderr.strip().splitlines()[-1] if r.stderr.strip() else str(r.returncode))
+        if a.write:
+            return s, "ok   ", ""
+        same = _h(pd.read_parquet(work / "X.parquet")) == _h(pd.read_parquet(f / "X.parquet")) and \
+               _h(pd.read_parquet(work / "Y.parquet")) == _h(pd.read_parquet(f / "Y.parquet"))
+        return s, ("ok   " if same else "DIFF "), ""
+
+    ok = bad = 0
+    with ThreadPoolExecutor(a.jobs) as ex:
+        for s, tag, msg in ex.map(run, slugs):
+            ok += tag == "ok   "; bad += tag != "ok   "
+            print(f"{tag} {s} {msg}".rstrip(), flush=True)
     print(f"{ok} reproduced, {bad} failed/different of {len(slugs)}")
     return 1 if bad else 0
 

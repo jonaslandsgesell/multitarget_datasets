@@ -41,15 +41,6 @@ dataset_biomass_pyrolysis_bioliquid_water,ok: permissive (attribution/public dom
 dataset_brgoch_superhard_moduli,ok: permissive (attribution/public domain),MIT
 dataset_chemometrics_nir_glucose_ethanol,"ok: copyleft (GPL) - keep licence, share alike",GPL (>= 3)
 dataset_copolymer_md_properties,ok: permissive (attribution/public domain),cc-by-4.0 (Creative Commons Attribution 4.0 International)
-dataset_ecosis_angers2003_leaf,"kept: source labels data open/public, no explicit redistribution terms",Other (Open) (EcoSIS licence category; no further terms stated)
-dataset_ecosis_bnl_eight_crops_leaf,ok: permissive (attribution/public domain),ODC-By-1.0
-dataset_ecosis_cucurbita_pepo_stress,ok: permissive (attribution/public domain),CC BY (version unspecified)
-dataset_ecosis_macrophytes_photophysiology,ok: non-commercial use only (NC) - attribution; SA where marked,CC BY-NC (version unspecified)
-dataset_ecosis_nasa_fft_leaf_biochem,ok: permissive (attribution/public domain),CC BY (version unspecified)
-dataset_ecosis_neon_fresh_leaf_pigments,"ok: share-alike - keep licence, attribute",ODbL-1.0
-dataset_ecosis_ngee_arctic_teller_leaf,ok: permissive (attribution/public domain),CC BY (version unspecified)
-dataset_ecosis_pepper_leaf_n_k,"kept: source labels data open/public, no explicit redistribution terms",Other (Open) (EcoSIS licence category; no further terms stated)
-dataset_ecosis_wheat_canopy_gilat,"kept: source labels data open/public, no explicit redistribution terms",Other (Open) (EcoSIS licence category; no further terms stated)
 dataset_eucalyptus_f2_hybrid_gs,ok: permissive (attribution/public domain),CC0-1.0
 dataset_hea_alcocrfenita_strength_ductility,ok: permissive (attribution/public domain),CC-BY-4.0
 dataset_kothari_leaf_litter_chemistry,ok: permissive (attribution/public domain),CC0-1.0

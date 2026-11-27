@@ -1,0 +1,9 @@
+{"dataset": "dataset_ecosis_neon_fresh_leaf_pigments", "reason": "source export (EcoSIS) unreachable/timeouts in 3 independent rebuild runs with retries; not reproducibly downloadable"}
+{"dataset": "dataset_ecosis_wheat_canopy_gilat", "reason": "source export (EcoSIS) unreachable/timeouts in 3 independent rebuild runs with retries; not reproducibly downloadable"}
+{"dataset": "dataset_ecosis_angers2003_leaf", "reason": "EcoSIS export idles ~5 min per dataset and is intermittently unreachable; dropped as too slow/unreliable to rebuild"}
+{"dataset": "dataset_ecosis_bnl_eight_crops_leaf", "reason": "EcoSIS export idles ~5 min per dataset and is intermittently unreachable; dropped as too slow/unreliable to rebuild"}
+{"dataset": "dataset_ecosis_cucurbita_pepo_stress", "reason": "EcoSIS export idles ~5 min per dataset and is intermittently unreachable; dropped as too slow/unreliable to rebuild"}
+{"dataset": "dataset_ecosis_macrophytes_photophysiology", "reason": "EcoSIS export idles ~5 min per dataset and is intermittently unreachable; dropped as too slow/unreliable to rebuild"}
+{"dataset": "dataset_ecosis_nasa_fft_leaf_biochem", "reason": "EcoSIS export idles ~5 min per dataset and is intermittently unreachable; dropped as too slow/unreliable to rebuild"}
+{"dataset": "dataset_ecosis_ngee_arctic_teller_leaf", "reason": "EcoSIS export idles ~5 min per dataset and is intermittently unreachable; dropped as too slow/unreliable to rebuild"}
+{"dataset": "dataset_ecosis_pepper_leaf_n_k", "reason": "EcoSIS export idles ~5 min per dataset and is intermittently unreachable; dropped as too slow/unreliable to rebuild"}

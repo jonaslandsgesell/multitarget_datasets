@@ -1,6 +1,6 @@
 # multitarget_datasets
 
-125 real-world **multi-target regression datasets** (`dim(y) > 1`, tabular), each from a public no-login source,
+116 real-world **multi-target regression datasets** (`dim(y) > 1`, tabular), each from a public no-login source,
 with provenance, a verified licence statement and an automated check that the targets are native and non-deterministic.
 Built for benchmarking multivariate / probabilistic multi-output regression.
 
@@ -22,7 +22,7 @@ Command line: `mtd-show [--family tabular] [--no-stats]`. `show_datasets()` also
 
 ## Regenerate the data from the original sources (single command)
 ```bash
-mtd-regenerate                       # rebuilds all 125 datasets from their public URLs and compares with the committed parquets
+mtd-regenerate                       # rebuilds all 116 datasets from their public URLs and compares with the committed parquets
 mtd-regenerate --only uci_tetouan_power   # a subset
 mtd-regenerate --write               # overwrite the committed parquets with the rebuilt ones
 ```
@@ -42,9 +42,9 @@ mtd-kci-screen                    # d=2 on all datasets -> metadata/kci_screen_d
 mtd-kci-screen --target_dims 2 3 5 --workers 8 --only uci_tetouan_power
 ```
 The screen uses the first `d` targets in column order (`target_0, ...`) on a fixed 20% curation split (<= 1000 rows).
-Committed result at d=2 (`metadata/kci_screen_d2.csv`, 125 datasets): **48 (38%) conditionally dependent** (42 selected + 6 with scale
-ratio > 500), 41 KCI not significant, 18 significant but residual dcor < 0.20, 18 rejected as non-continuous (ordinal/count-like)
-targets. The standalone run gives the same decisions and p-values as ScoringBench's own screening script on all 125.
+Committed result at d=2 (`metadata/kci_screen_d2.csv`, 116 datasets): **45 (39%) conditionally dependent** (40 selected + 5 with scale
+ratio > 500), 35 KCI not significant, 18 significant but residual dcor < 0.20, 18 rejected as non-continuous (ordinal/count-like)
+targets. The standalone run gives the same decisions and p-values as ScoringBench's own screening script on all 116.
 
 ## Layout
 ```
@@ -56,7 +56,7 @@ index/                          INDEX.csv|md (host, found-via paper, original so
 metadata/                       licenses.csv, redistribution_assessment.csv, dataset_stats.csv
 provenance/                     COLLECTION_PROTOCOL.md, audit.jsonl, ledger/, relation_check_drops.jsonl, license_drops.jsonl
 ```
-Families: `tabular` 49, `multi_property` 43, `multi_output_sim` 32, `multi_horizon` 1.
+Families: `tabular` 49, `multi_property` 34, `multi_output_sim` 32, `multi_horizon` 1.
 
 ## How datasets were accepted
 Native targets declared by the data creators (tier A) or by a peer-reviewed benchmark paper (tier B); numeric regression
@@ -72,8 +72,8 @@ numbers in `index/target_relation_report.csv`) and a licence/redistribution revi
 - **Each dataset keeps its original licence**: `data/<family>/dataset_<slug>/LICENSE.txt` holds the statement fetched from
   the source (URL, retrieval date, verbatim text). `metadata/licenses.csv` lists them.
 - Redistribution review (`metadata/redistribution_assessment.csv`, not legal advice): datasets whose source grants no
-  right to redistribute were removed (`provenance/license_drops.jsonl`). Kept: 95 permissive, 13 GPL (R-package data),
-  4 share-alike (ODbL / CC BY-SA), **5 non-commercial only** (CC BY-NC / NC-SA), 6 where the source only labels the data
+  right to redistribute were removed (`provenance/license_drops.jsonl`). Kept: 91 permissive, 13 GPL (R-package data),
+  3 share-alike (ODbL / CC BY-SA), **4 non-commercial only** (CC BY-NC / NC-SA), 3 where the source only labels the data
   open/public ("Public", "Other (Open)", "available for public use"), 2 from MIT repositories with separate data terms
   (CDC NCHS Data User Agreement; NYC TLC / EPA data). Read the `LICENSE.txt` before reuse, and cite the source papers in `description.json`.
 
