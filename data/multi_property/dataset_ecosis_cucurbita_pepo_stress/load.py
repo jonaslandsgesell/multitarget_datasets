@@ -14,6 +14,47 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+
+# --- resilient downloads (added for reproducibility): retries with backoff on timeouts/5xx, and CRAN current<->Archive fallback ---
+import time as _time
+import urllib.error as _uerr
+import urllib.request as _ur
+_orig_urlopen = _ur.urlopen
+
+
+def _cran_alt(url):
+    m = re.match(r"(https?://cran\.r-project\.org/src/contrib)/Archive/[^/]+/([^/]+)$", url)
+    if m:
+        return f"{m.group(1)}/{m.group(2)}"
+    m = re.match(r"(https?://cran\.r-project\.org/src/contrib)/([^/]+\.tar\.gz)$", url)
+    if m:
+        pkg = m.group(2).split("_")[0]
+        return f"{m.group(1)}/Archive/{pkg}/{m.group(2)}"
+    return None
+
+
+def _resilient_urlopen(req, *args, **kwargs):
+    url = getattr(req, "full_url", req)
+    headers = dict(getattr(req, "headers", {}) or {})
+    cands = [url] + ([a] if (a := _cran_alt(url)) else [])
+    last = None
+    for cand in cands:
+        for attempt in range(6):
+            try:
+                return _orig_urlopen(_ur.Request(cand, headers=headers), *args, **kwargs)
+            except _uerr.HTTPError as e:
+                last = e
+                if e.code == 404 or e.code in (401, 403):
+                    break  # try the alternative URL, retrying will not help
+                _time.sleep(min(60, 5 * 2 ** attempt))
+            except (_uerr.URLError, TimeoutError, ConnectionError) as e:
+                last = e
+                _time.sleep(min(60, 5 * 2 ** attempt))
+    raise last
+
+
+_ur.urlopen = _resilient_urlopen
+
 SLUG = "ecosis_cucurbita_pepo_stress"
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]

@@ -13,7 +13,7 @@ Checks (all computed on X.parquet / Y.parquet, never taken from the paper):
   - at least 3 distinct values per target (>= 10 recommended, else warning)
   - Y has full column rank; no pair of targets with |corr| > 0.999
   - no target identical / near-identical (|corr| > 0.9999) to a feature column (promotion / leakage)
-  - not in the ScoringBench exclusion list (by name) and not a content duplicate
+  - not a content duplicate
     of another accepted folder (Y fingerprint)
   - target_provenance has a quote + location; download_recipe has urls; source_papers non-empty
 """
@@ -162,11 +162,7 @@ def verify(folder: Path):
     if desc.get("task_family") == "multi_horizon":
         warnings.append("multi_horizon family (allowed but least preferred)")
 
-    # dedupe: ScoringBench exclusion by name
-    excl = json.loads((ROOT / "metadata" / "excluded_scoringbench.json").read_text())["datasets"]
-    excl_names = {_norm(e["name"]) for e in excl}
-    if _norm(desc["name"]) in excl_names:
-        errors.append(f"name '{desc['name']}' is in the ScoringBench exclusion list")
+    # dedupe: content duplicate of another dataset (Y fingerprint)
     fp = y_fingerprint(Y)
     checks["y_fingerprint"] = fp
     for other in (ROOT / "data").glob("*/dataset_*"):

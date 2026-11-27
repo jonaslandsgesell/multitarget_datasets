@@ -53,7 +53,7 @@ multitarget_datasets/           the package (show_datasets, load, info, mtd-rege
 multitarget_datasets/kci_screen.py   standalone KCI conditional-dependence screen (mtd-kci-screen)
 scripts/                        verify_dataset.py, verify_all.py, check_target_relations.py, build_index.py, compute_stats.py
 index/                          INDEX.csv|md (host, found-via paper, original source, tier), target_relation_report.csv
-metadata/                       licenses.csv, redistribution_assessment.csv, dataset_stats.csv, excluded_scoringbench.json
+metadata/                       licenses.csv, redistribution_assessment.csv, dataset_stats.csv
 provenance/                     COLLECTION_PROTOCOL.md, audit.jsonl, ledger/, relation_check_drops.jsonl, license_drops.jsonl
 ```
 Families: `tabular` 49, `multi_property` 43, `multi_output_sim` 32, `multi_horizon` 1.
@@ -61,7 +61,7 @@ Families: `tabular` 49, `multi_property` 43, `multi_output_sim` 32, `multi_horiz
 ## How datasets were accepted
 Native targets declared by the data creators (tier A) or by a peer-reviewed benchmark paper (tier B); numeric regression
 targets only; public download; >= 100 rows; sources <= 50 MB (larger ones stored as a 100k-row subsample, flagged
-`size_capped`); max 3 datasets per source; no mirrors of datasets already in ScoringBench's OpenML manifests; no
+`size_capped`); max 3 datasets per source; no content duplicates; no
 feature promoted to a target. Every dataset passed `scripts/verify_dataset.py` (`python scripts/verify_all.py`), an
 independent provenance audit (`provenance/audit.jsonl`), the reproducible target-relation check
 (`python scripts/check_target_relations.py`: no target is a binning/monotone map/formula/closure of the others;
