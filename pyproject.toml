@@ -14,6 +14,10 @@ dependencies = ["numpy", "pandas", "pyarrow"]
 [project.scripts]
 mtd-regenerate = "multitarget_datasets.regenerate:main"
 mtd-show = "multitarget_datasets.cli:main"
+mtd-kci-screen = "multitarget_datasets.kci_screen:main"
+
+[project.optional-dependencies]
+screen = ["causal-learn", "scikit-learn", "threadpoolctl"]
 
 [tool.setuptools]
 packages = ["multitarget_datasets"]
