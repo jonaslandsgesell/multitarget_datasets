@@ -48,6 +48,7 @@ is verbatim when `target_provenance.verbatim` is true; otherwise it summarises t
 | check | script | what it tests |
 |---|---|---|
 | acceptance | `scripts/verify_dataset.py` (all: `scripts/verify_all.py`) | required fields, shapes, `target_0..` columns, numeric targets, >= 3 distinct values, full rank of Y, no two targets with abs(corr) > 0.999, no target copied into X (abs(corr) > 0.9999), provenance fields, `LICENSE.txt`, no content duplicate |
+| duplicates | `scripts/find_duplicates.py` | no two datasets share the same data: identical columns, targets with the same distribution (deciles within 1% of the std: subsamples, copies with rows removed), or targets whose values are contained in a column of another dataset (filtered copies, same data with other targets); every pair it reports is decided by hand |
 | target relations | `scripts/check_target_relations.py` | no target is a binning / monotone map / formula of other targets (numbers in `index/target_relation_report.csv`) |
 | reproducibility | `mtd-regenerate` | `load.py` rebuilds exactly the committed parquets (recipe-only: the stored hashes) from the public source |
 | conditional dependence | `mtd-kci-screen` | do the targets stay dependent given X (`metadata/kci_screen_d2.csv`) - informative, not an admission rule |

@@ -111,7 +111,8 @@ own screening script.
 ```
 data/<family>/dataset_<slug>/   X.parquet  Y.parquet  (Git LFS; none for recipe-only)   description.json   load.py   LICENSE.txt
 multitarget_datasets/           the package (show_datasets, load, info, mtd-regenerate, mtd-kci-screen)
-scripts/                        verify_dataset.py, verify_all.py, check_target_relations.py, build_index.py, compute_stats.py
+scripts/                        verify_dataset.py, verify_all.py, check_target_relations.py, find_duplicates.py,
+                                build_index.py, compute_stats.py
 templates/dataset_template/     starting point for a new dataset (see CONTRIBUTING.md)
 docs/collection_method.md       admission rules, provenance tiers, checks
 index/                          INDEX.csv|md (host, found-via paper, original source, tier), target_relation_report.csv

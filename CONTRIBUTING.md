@@ -62,6 +62,7 @@ shipped by the source). `<slug>` is lower case with underscores, e.g. `uci_gas_t
    ```bash
    python -I scripts/verify_dataset.py data/<family>/dataset_<slug> --write   # must print "passed": true
    python scripts/check_target_relations.py                                    # your dataset must not be DROP
+   python scripts/find_duplicates.py                                           # no pair with your dataset (or explain it)
    python scripts/build_index.py && python scripts/compute_stats.py            # index/ and metadata/
    mtd-regenerate --only <slug>                                                # must print "ok"
    ```
