@@ -1,0 +1,137 @@
+{
+  "dataset_id": "dataset_bts_ontime_flight_delays",
+  "source_id": "bts:ontime_reporting_2023_01",
+  "name": "US domestic flights, January 2023: departure and arrival delay (BTS On-Time Performance)",
+  "task_family": "tabular",
+  "n_observations": 527197,
+  "n_rows": 100000,
+  "d_x": 21,
+  "d_y": 2,
+  "target_cols": [
+    "DepDelay",
+    "ArrDelay"
+  ],
+  "feature_cols": [
+    "DayofMonth",
+    "DayOfWeek",
+    "CRSDepTime",
+    "CRSArrTime",
+    "CRSElapsedTime",
+    "Distance",
+    "Reporting_Airline_9E",
+    "Reporting_Airline_AA",
+    "Reporting_Airline_AS",
+    "Reporting_Airline_B6",
+    "Reporting_Airline_DL",
+    "Reporting_Airline_F9",
+    "Reporting_Airline_G4",
+    "Reporting_Airline_HA",
+    "Reporting_Airline_MQ",
+    "Reporting_Airline_NK",
+    "Reporting_Airline_OH",
+    "Reporting_Airline_OO",
+    "Reporting_Airline_UA",
+    "Reporting_Airline_WN",
+    "Reporting_Airline_YX"
+  ],
+  "drop_cols": [],
+  "size_capped": true,
+  "subsample_n_rows": 100000,
+  "subsample_seed": 0,
+  "redistribution": "full",
+  "download_recipe": {
+    "urls": [
+      "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2023_1.zip"
+    ],
+    "archive_member": "On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2023_1.csv",
+    "file_format": "zip of csv",
+    "parse_steps": [
+      "download https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2023_1.zip",
+      "read zip member(s) ['On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2023_1.csv'] in memory",
+      "pandas reader keyword arguments: {'usecols': ['DayofMonth', 'DayOfWeek', 'Reporting_Airline', 'CRSDepTime', 'CRSArrTime', 'CRSElapsedTime', 'Distance', 'DepDelay', 'ArrDelay', 'Cancelled', 'Diverted']}",
+      "prepare (flight_delays): bts/flight_delays: departure and arrival delay (minutes) from the flight plan. Only scheduled (pre-flight) columns are read; cancelled and diverted flights are removed. Airline becomes a one-hot feature.",
+      "targets = DepDelay, ArrDelay; features = all other columns",
+      "Drop rows where all targets are NaN; cast targets to float; rename to target_0..target_{d-1} in target_cols order; more than 100000 rows: random subsample of 100000 rows (numpy default_rng(0), sorted)."
+    ],
+    "sha256": {
+      "0_On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2023_1.zip": "327924faa362d360747e9e4cf37f461c877441916321754f1789fadd61fd403a"
+    }
+  },
+  "license": "US federal government work (US DOT Bureau of Transportation Statistics (BTS)); no licence statement on the source page",
+  "source_papers": [
+    {
+      "title": "A flight level analysis of departure delay and arrival delay using a copula-based joint framework",
+      "authors": "Tirtha, Bhowmik, Eluru",
+      "year": 2023,
+      "arxiv_id": null,
+      "doi": "10.1177/03611981221130031",
+      "url": null
+    },
+    {
+      "title": "Airline On-Time Performance data (Reporting Carrier On-Time Performance, 1987-present)",
+      "authors": "US DOT Bureau of Transportation Statistics",
+      "year": 2023,
+      "arxiv_id": null,
+      "doi": null,
+      "url": "https://www.transtats.bts.gov/"
+    }
+  ],
+  "target_provenance": {
+    "quote": "Tirtha et al. (2023) model departure delay and arrival delay of the same flight jointly (copula) on BTS on-time performance data (2019, 67 airports); our table is another month of the same source.",
+    "location": "doi:10.1177/03611981221130031",
+    "verbatim": false
+  },
+  "notes": "[T3] Do not add TaxiOut/TaxiIn/AirTime as targets: with CRSElapsedTime they make ArrDelay an exact linear function of the other targets. Drop cancelled/diverted flights. Heavy right tail; subsample. | Source: Same data source (BTS on-time performance, 2019, 67 airports) and same target pair, modelled jointly with a copula. Caveat: the paper discretises the delays (group generalized ordered logit).",
+  "found_via": {
+    "route": "imported from MT_ScoringBench_Datasets (datasets.json entry 'bts/flight_delays', commit a3fbbcb); targets declared by the paper there",
+    "paper": "Tirtha, Bhowmik & Eluru (2023), A flight level analysis of departure delay and arrival delay using a copula-based joint framework, Transportation Research Record, doi:10.1177/03611981221130031; data: US DOT Bureau of Transportation Statistics, On-Time Performance",
+    "query": null
+  },
+  "provenance_tier": "C",
+  "audit_status": "imported_not_audited",
+  "audit_note": "Tier C assigned at import from the MT_ScoringBench entry (targets_declared_by=paper) and its notes; not re-audited by the independent provenance audit (provenance/audit.jsonl).",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "US federal government work (US DOT Bureau of Transportation Statistics (BTS)); no licence statement on the source page",
+    "url": "https://www.transtats.bts.gov/",
+    "retrieved": "2026-11-27"
+  },
+  "imported_from": {
+    "repository": "MT_ScoringBench_Datasets",
+    "commit": "a3fbbcb",
+    "dataset_id": "bts/flight_delays"
+  },
+  "domain": "Transport & human activity",
+  "verification": {
+    "timestamp": "2026-11-27T11:54:49+00:00",
+    "verifier": "scripts/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 2,
+      "max_abs_target_corr": 0.96536,
+      "y_fingerprint": "e35c2c731f6b9a0d",
+      "n_rows": 100000,
+      "d_x": 21,
+      "d_y": 2,
+      "per_target": {
+        "target_0": {
+          "nunique": 634,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 668,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64"
+      },
+      "shape_fingerprint": "100000x21+2",
+      "content_hash_X": "d20f34608bd79361",
+      "content_hash_Y": "b3cab1380a8f00fb"
+    }
+  }
+}

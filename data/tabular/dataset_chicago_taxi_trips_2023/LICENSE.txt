@@ -1,0 +1,24 @@
+Dataset: Chicago taxi trips 2023 (1/16 sample): trip duration and distance from pickup area and time [chicago_taxi_trips_2023]
+Source licence page: https://www.chicago.gov/city/en/narr/foia/data_disclaimer.html
+Retrieved: 2026-11-27
+Licence as stated by source: City of Chicago Data Portal Terms of Use (no open licence)
+Verification: VERIFIED - licence statement taken directly from the source (see below)
+Imported from MT_ScoringBench_Datasets (entry 'chicago/taxi_trips', commit a3fbbcb).
+
+==============================================================================
+SOURCE'S OWN LICENCE STATEMENT (verbatim, as retrieved)
+==============================================================================
+City of Chicago, Data Terms of Use (https://www.chicago.gov/city/en/narr/foia/data_disclaimer.html, retrieved 2026-11-27), section USE OF DATA, verbatim:
+
+USE OF DATA The City may require a user of this data to terminate any and all display, distribution or other use of any or all of the data provided at this website for any reason including, without limitation, violation of these Terms of Use or other terms as defined by City agencies or departments contributing data to this website. Any user of this website providing any software application, or other secondary or derivative application using data supplied at this website shall do the following: Include the following disclaimer at the site where the software application, or other secondary or derivative application can be accessed or downloaded: “This site provides applications using data that has been modified for use from its original source, www.cityofchicago.org, the official website of the City of Chicago.  The City of Chicago makes no claims as to the content, accuracy, timeliness, or completeness of any of the data provided at this site.  The data provided at this site is subject to change at any time.  It is understood that the data provided at this site is being used at one’s own risk.” Comply with any additional Terms of Use set forth by the City agency or department providing data used by the software application, or other secondary or derivative application, including, without limitation, requirements to include additional citations or disclaimers at the site where the application can be accessed or downloaded.
+
+The City may require any user to stop distributing the data at any time; no open licence is granted.
+
+==============================================================================
+WHY THIS FOLDER HAS NO DATA FILES (recipe-only dataset)
+==============================================================================
+The statement above does not grant the right to redistribute (a modified copy of) the data. This repository therefore
+ships only the recipe: load.py downloads the data from the original source and builds X.parquet / Y.parquet locally.
+multitarget_datasets.load("chicago_taxi_trips_2023") does this on first use, into MTD_CACHE_DIR (default ~/.cache/multitarget_datasets).
+description.json -> verification.checks.content_hash_X / content_hash_Y let you check that your build equals the
+verified build. Respect the source's terms when you use the data.

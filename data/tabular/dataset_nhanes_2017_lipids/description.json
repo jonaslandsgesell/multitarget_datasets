@@ -1,0 +1,156 @@
+{
+  "dataset_id": "dataset_nhanes_2017_lipids",
+  "source_id": "nhanes:2017-2018:DEMO_J+BMX_J+HDL_J+TRIGLY_J+GLU_J+SMQ_J+ALQ_J+PAQ_J",
+  "name": "NHANES 2017-2018 fasting adults: HDL, LDL and triglycerides from demographics, body measures and lifestyle",
+  "task_family": "tabular",
+  "n_observations": 2468,
+  "n_rows": 2468,
+  "d_x": 19,
+  "d_y": 3,
+  "target_cols": [
+    "hdl",
+    "ldl",
+    "triglycerides"
+  ],
+  "feature_cols": [
+    "age",
+    "male",
+    "education",
+    "income_poverty_ratio",
+    "weight",
+    "height",
+    "bmi",
+    "waist",
+    "ever_smoked",
+    "alcohol_frequency",
+    "vigorous_activity",
+    "moderate_activity",
+    "sedentary_minutes",
+    "race_1",
+    "race_2",
+    "race_3",
+    "race_4",
+    "race_6",
+    "race_7"
+  ],
+  "drop_cols": [
+    "fasting_glucose"
+  ],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "redistribution": "full",
+  "download_recipe": {
+    "urls": [
+      "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DEMO_J.xpt",
+      "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/BMX_J.xpt",
+      "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/HDL_J.xpt",
+      "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/TRIGLY_J.xpt",
+      "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/GLU_J.xpt",
+      "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/SMQ_J.xpt",
+      "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/ALQ_J.xpt",
+      "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/PAQ_J.xpt"
+    ],
+    "archive_member": null,
+    "file_format": "SAS transport (xpt)",
+    "parse_steps": [
+      "download the NHANES XPT files {'2017': ['DEMO_J', 'BMX_J', 'HDL_J', 'TRIGLY_J', 'GLU_J', 'SMQ_J', 'ALQ_J', 'PAQ_J']}",
+      "per cycle: merge the files on SEQN; stack the cycles with column 'cycle'",
+      "prepare (nhanes_lipids): nhanes/lipids: HDL, LDL, triglycerides and fasting glucose of adults (NHANES 2017-2018 fasting subsample). Features are demographics, body measures, smoking, alcohol and physical activity; NHANES codes for refused / don't know become missing.",
+      "targets = hdl, ldl, triglycerides; features = all other columns except drop_cols ['fasting_glucose']",
+      "Drop rows where all targets are NaN; cast targets to float; rename to target_0..target_{d-1} in target_cols order; more than 100000 rows: random subsample of 100000 rows (numpy default_rng(0), sorted)."
+    ],
+    "sha256": {
+      "0_2017_DEMO_J.xpt": "c0b46e0345ea19404928656277c8b0d10b0cca348a9b2fe4fc3c67e8b7ee73ec",
+      "1_2017_BMX_J.xpt": "8d675e42d8826ac98714b2c3dd4c5138a5e353fb4424f7eff5e6db4a01ce838a",
+      "2_2017_HDL_J.xpt": "9f4eb41b89f0c9f3d6262f873e671eeb2f2eb40581a8426b2a3c8fd4fc19439e",
+      "3_2017_TRIGLY_J.xpt": "3995696f9686ad84aeb008c655639387adb45df5b6bee953acde6f474fe06ffc",
+      "4_2017_GLU_J.xpt": "5b38897d0d7bfbc69dd9ca74ffdaf2f6a9bed5a91d4a7bf46e07f1332cc3379e",
+      "5_2017_SMQ_J.xpt": "73c3708e540cbf520a566508aa629c3e4ba53cad77dae9388ca36384646455f4",
+      "6_2017_ALQ_J.xpt": "53006d407764ad16491f823d25f2781ba55363aee9cb304d3f5d9450cf25d5c1",
+      "7_2017_PAQ_J.xpt": "048120aa3a5c8b5cd457ad3e13dfd62d728b12ea6644960e933ad374ec907e79"
+    }
+  },
+  "license": "US federal public-domain data (CDC/NCHS NHANES); NCHS Data User Agreement applies",
+  "source_papers": [
+    {
+      "title": "Bayesian inference for multivariate meta-regression with a partially observed within-study sample covariance matrix",
+      "authors": "Yao, Kim, Chen, Ibrahim, Shah, Lin",
+      "year": 2015,
+      "arxiv_id": null,
+      "doi": "10.1080/01621459.2015.1006065",
+      "url": null
+    },
+    {
+      "title": "National Health and Nutrition Examination Survey 2017-2018",
+      "authors": "CDC / NCHS",
+      "year": 2020,
+      "arxiv_id": null,
+      "doi": null,
+      "url": "https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?BeginYear=2017"
+    }
+  ],
+  "target_provenance": {
+    "quote": "(LDL-C, HDL-C, TG) is the standard trivariate lipid endpoint, modelled jointly by Yao et al. (2015) on aggregate trial data (not NHANES); same targets, other data.",
+    "location": "doi:10.1080/01621459.2015.1006065",
+    "verbatim": false
+  },
+  "notes": "Adults of the fasting subsample; LDL is NHANES' Friedewald value (total cholesterol - HDL - TG/5, total cholesterol not included); features: demographics, body measures, smoking, alcohol, physical activity. Survey weights not used. | Source: (LDL-C, HDL-C, TG) is the standard trivariate lipid endpoint, modelled jointly in Yao et al. (aggregate trial data, not NHANES). fasting_glucose dropped to match. NHANES alternative with an exact source: Niu & Hoff (2019), Joint mean and covariance modeling of multiple health outcome measures, Annals of Applied Statistics 13(1), doi:10.1214/18-AOAS1187, model log ACR, DBP, BMI and fasting glucose jointly on NHANES 2009-2010 (n=2,613) given gender, age group, race/ethnicity and education.",
+  "found_via": {
+    "route": "imported from MT_ScoringBench_Datasets (datasets.json entry 'nhanes/lipids', commit a3fbbcb); targets declared by the paper there",
+    "paper": "Yao, Kim, Chen, Ibrahim, Shah & Lin (2015), Bayesian inference for multivariate meta-regression with a partially observed within-study sample covariance matrix, JASA 110(510):528-544, doi:10.1080/01621459.2015.1006065; data: CDC/NCHS, NHANES 2017-2018",
+    "query": null
+  },
+  "provenance_tier": "C",
+  "audit_status": "imported_not_audited",
+  "audit_note": "Tier C assigned at import from the MT_ScoringBench entry (targets_declared_by=paper) and its notes; not re-audited by the independent provenance audit (provenance/audit.jsonl).",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "US federal public-domain data (CDC/NCHS NHANES); NCHS Data User Agreement applies",
+    "url": "https://www.cdc.gov/nchs/data_access/restrictions.htm",
+    "retrieved": "2026-11-27"
+  },
+  "imported_from": {
+    "repository": "MT_ScoringBench_Datasets",
+    "commit": "a3fbbcb",
+    "dataset_id": "nhanes/lipids"
+  },
+  "domain": "Biology & medicine",
+  "verification": {
+    "timestamp": "2026-11-27T11:55:06+00:00",
+    "verifier": "scripts/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 3,
+      "max_abs_target_corr": 0.4182,
+      "y_fingerprint": "e9aa164e371c38f3",
+      "n_rows": 2468,
+      "d_x": 19,
+      "d_y": 3,
+      "per_target": {
+        "target_0": {
+          "nunique": 94,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 200,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 292,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64"
+      },
+      "shape_fingerprint": "2468x19+3",
+      "content_hash_X": "d3e80354217dd210",
+      "content_hash_Y": "29229aaa5b6d184e"
+    }
+  }
+}

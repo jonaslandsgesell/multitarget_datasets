@@ -1,0 +1,18 @@
+Dataset: YouTube vloggers: Big-Five personality impression scores from audiovisual behaviour [openml_youtube_personality]
+Source licence page: https://www.openml.org/d/41559
+Retrieved: 2026-11-27
+Licence as stated by source: Public (OpenML 'licence' field)
+Verification: VERIFIED - licence statement taken directly from the source (see below)
+Imported from MT_ScoringBench_Datasets (entry 'openml/youtube', commit a3fbbcb).
+
+==============================================================================
+SOURCE'S OWN LICENCE STATEMENT (verbatim, as retrieved)
+==============================================================================
+OpenML dataset 41559 (https://www.openml.org/d/41559; API https://www.openml.org/api/v1/json/data/41559), field values verbatim:
+  name: youtube
+  version: 3
+  licence: "Public"
+  citation: https://ieeexplore.ieee.org/document/6331531
+  default_target_attribute: gender,Extr,Agr,Cons,Emot,Open
+
+OpenML's 'Public' is a generic access flag, not a named licence with terms. NO NAMED LICENCE STATED AT SOURCE beyond OpenML's 'Public'.

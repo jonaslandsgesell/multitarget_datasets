@@ -115,3 +115,48 @@ dataset_wahls4ml_exemplar_fpga,tabular,VERIFIED,CC BY-NC 4.0
 dataset_wonji_biomass_boiler_mimo,tabular,VERIFIED,CC BY 4.0
 dataset_zeus_gpu_power_trace,tabular,VERIFIED,Apache-2.0
 dataset_zurich_3d_bodyscan_composition,tabular,VERIFIED,CC BY 4.0
+dataset_bts_ontime_flight_delays,tabular,VERIFIED,US federal government work (US DOT Bureau of Transportation Statistics (BTS)); no licence statement on the source page
+dataset_census_acs_wage_hours_ca2018,tabular,VERIFIED,US federal government work (US Census Bureau (American Community Survey public-use microdata)); no licence statement on the source page
+dataset_dheur_ansur2_foot_tibia,tabular,VERIFIED,MIT (repository LICENSE); original data: see LICENSE.txt
+dataset_dheur_calcofi_salinity_temperature,tabular,VERIFIED,MIT (repository LICENSE); original data: see LICENSE.txt
+dataset_dheur_feldman_protein_f7_f9,tabular,VERIFIED,MIT (repository LICENSE); original data: see LICENSE.txt
+dataset_dheur_feldman_blogfeedback,tabular,VERIFIED,MIT (repository LICENSE); original data: see LICENSE.txt
+dataset_dheur_feldman_kc_house,tabular,VERIFIED,MIT (repository LICENSE); original data: see LICENSE.txt
+dataset_dheur_camehl_household_expenditure,tabular,VERIFIED,MIT (repository LICENSE); original data: see LICENSE.txt
+dataset_avonet_bird_morphology,tabular,VERIFIED,CC BY 4.0
+dataset_biogen_adme_clearance_efflux,multi_property,VERIFIED,MIT (repository LICENSE)
+dataset_palmer_penguins_morphology,tabular,VERIFIED,CC0 1.0 (repository LICENSE.md)
+dataset_gpml_sarcos_inverse_dynamics,tabular,VERIFIED (no licence stated at source),NO LICENCE STATED AT SOURCE
+dataset_ucsb_thermoelectrics_s_sigma_kappa,multi_property,VERIFIED (no licence stated at source),NO LICENCE STATED AT SOURCE
+dataset_moleculenet_qm9_rdkit,multi_property,VERIFIED,CC0 1.0 (original QM9 deposit on figshare)
+dataset_mulan_oes10,tabular,VERIFIED,US public domain (BLS Occupational Employment Statistics); preprocessed by the Mulan authors
+dataset_mulan_oes97,tabular,VERIFIED,US public domain (BLS Occupational Employment Statistics); preprocessed by the Mulan authors
+dataset_nhanes_2017_blood_pressure,tabular,VERIFIED,US federal public-domain data (CDC/NCHS NHANES); NCHS Data User Agreement applies
+dataset_nhanes_2017_lipids,tabular,VERIFIED,US federal public-domain data (CDC/NCHS NHANES); NCHS Data User Agreement applies
+dataset_nhanes_2007_2012_spirometry,tabular,VERIFIED,US federal public-domain data (CDC/NCHS NHANES); NCHS Data User Agreement applies
+dataset_openml_methane_coal_mine,tabular,VERIFIED,CC0 (OpenML 'licence' field)
+dataset_mulan_atp1d,tabular,VERIFIED,Public (OpenML 'licence' field)
+dataset_mulan_enb,multi_output_sim,VERIFIED,Public (OpenML 'licence' field)
+dataset_openml_flycraft_demonstrations,multi_output_sim,VERIFIED,CC0 (OpenML 'licence' field)
+dataset_openml_iris_sepalwidth_petallength,tabular,VERIFIED,Public (OpenML 'licence' field)
+dataset_mulan_jura,tabular,VERIFIED,Public (OpenML 'licence' field)
+dataset_openml_mlr_glmnet_rng,tabular,VERIFIED,CC_BY-SA (OpenML 'licence' field)
+dataset_openml_mlr_knn_rng,tabular,VERIFIED,CC_BY-SA (OpenML 'licence' field)
+dataset_openml_mlr_ranger_rng,tabular,VERIFIED,CC_BY-SA (OpenML 'licence' field)
+dataset_mulan_rf1,tabular,VERIFIED,Public (OpenML 'licence' field)
+dataset_mulan_scm1d,tabular,VERIFIED,Public (OpenML 'licence' field)
+dataset_mulan_scm20d,tabular,VERIFIED,Public (OpenML 'licence' field)
+dataset_mulan_slump,multi_property,VERIFIED,Public (OpenML 'licence' field)
+dataset_openml_youtube_personality,tabular,VERIFIED,Public (OpenML 'licence' field)
+dataset_statlib_tecator_meat_nir,multi_property,VERIFIED,Public domain with permission note (Tecator statement; OpenML 'Public')
+dataset_mass_crabs_morphology,tabular,VERIFIED,GPL-2 | GPL-3 (R package MASS)
+dataset_uci_beijing_multisite_air_quality,tabular,VERIFIED,CC BY 4.0
+dataset_uci_seoul_temperature_bias_correction,tabular,VERIFIED,CC BY 4.0
+dataset_uci_bike_sharing_casual_registered,tabular,VERIFIED,CC BY 4.0
+dataset_uci_large_wave_farm_perth49,multi_output_sim,VERIFIED,CC BY 4.0
+dataset_uci_porto_taxi_destination,tabular,VERIFIED,CC BY 4.0
+dataset_uci_student_performance,tabular,VERIFIED,CC BY 4.0
+dataset_uci_video_transcoding,tabular,VERIFIED,CC BY 4.0
+dataset_uci_wave_energy_converters16,multi_output_sim,VERIFIED,CC BY 4.0
+dataset_zenodo_tallo_tree_allometry,tabular,VERIFIED,CC BY 4.0
+dataset_chicago_taxi_trips_2023,tabular,VERIFIED,City of Chicago Data Portal Terms of Use (no open licence)

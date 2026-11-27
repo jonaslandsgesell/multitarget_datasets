@@ -1,0 +1,18 @@
+Dataset: Jura topsoil heavy metals: Cd, Co, Cu (Mulan jura, OpenML copy) [mulan_jura]
+Source licence page: https://www.openml.org/d/41554
+Retrieved: 2026-11-27
+Licence as stated by source: Public (OpenML 'licence' field)
+Verification: VERIFIED - licence statement taken directly from the source (see below)
+Imported from MT_ScoringBench_Datasets (entry 'openml/jura', commit a3fbbcb).
+
+==============================================================================
+SOURCE'S OWN LICENCE STATEMENT (verbatim, as retrieved)
+==============================================================================
+OpenML dataset 41554 (https://www.openml.org/d/41554; API https://www.openml.org/api/v1/json/data/41554), field values verbatim:
+  name: jura
+  version: 3
+  licence: "Public"
+  citation: https://link.springer.com/article/10.1007%2Fs10994-016-5546-z
+  default_target_attribute: Cd,Co,Cu
+
+OpenML's 'Public' is a generic access flag, not a named licence with terms. NO NAMED LICENCE STATED AT SOURCE beyond OpenML's 'Public'.

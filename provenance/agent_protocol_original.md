@@ -1,3 +1,7 @@
+> **Historical record.** This is the instruction text given to the automated agents ("miners") that collected the
+> original 125 datasets; paths in it (`tools/`, `data/dataset_<slug>/`) refer to their working copy. The rules as they
+> apply to this repository are in [docs/collection_method.md](../docs/collection_method.md).
+
 # Miner protocol — truly multi-target tabular regression datasets
 
 Project root: the directory containing `tools/`, `data/`, `downloads/`, `.venv/`.

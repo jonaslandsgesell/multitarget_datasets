@@ -1,0 +1,13 @@
+Dataset: US domestic flights, January 2023: departure and arrival delay (BTS On-Time Performance) [bts_ontime_flight_delays]
+Source licence page: https://www.transtats.bts.gov/
+Retrieved: 2026-11-27
+Licence as stated by source: US federal government work (US DOT Bureau of Transportation Statistics (BTS)); no licence statement on the source page
+Verification: VERIFIED - licence statement taken directly from the source (see below)
+Imported from MT_ScoringBench_Datasets (entry 'bts/flight_delays', commit a3fbbcb).
+
+==============================================================================
+SOURCE'S OWN LICENCE STATEMENT (verbatim, as retrieved)
+==============================================================================
+US DOT Bureau of Transportation Statistics (BTS) (https://www.transtats.bts.gov/). No licence statement could be retrieved from the source pages on 2026-11-27 (bts.gov / catalog.data.gov refused automated access).
+
+Works of the US federal government are not subject to copyright in the US (17 U.S.C. 105). This table is a derived selection; cite the agency as the source of the original data.

@@ -1,0 +1,142 @@
+{
+  "dataset_id": "dataset_openml_methane_coal_mine",
+  "source_id": "openml:42701",
+  "name": "Methane concentration at three sensors of a Polish coal mine from the other sensor readings",
+  "task_family": "tabular",
+  "n_observations": 9199930,
+  "n_rows": 100000,
+  "d_x": 31,
+  "d_y": 3,
+  "target_cols": [
+    "MM263",
+    "MM264",
+    "MM256"
+  ],
+  "feature_cols": [
+    "year",
+    "month",
+    "day",
+    "hour",
+    "minute",
+    "second",
+    "AN311",
+    "AN422",
+    "AN423",
+    "TP1721",
+    "RH1722",
+    "BA1723",
+    "TP1711",
+    "RH1712",
+    "BA1713",
+    "MM252",
+    "MM261",
+    "MM262",
+    "MM211",
+    "CM861",
+    "CR863",
+    "P_864",
+    "TC862",
+    "WM868",
+    "AMP1_IR",
+    "AMP2_IR",
+    "DMP3_IR",
+    "DMP4_IR",
+    "AMP5_IR",
+    "F_SIDE",
+    "V"
+  ],
+  "drop_cols": [],
+  "size_capped": true,
+  "subsample_n_rows": 100000,
+  "subsample_seed": 0,
+  "redistribution": "full",
+  "download_recipe": {
+    "urls": [
+      "https://data.openml.org/datasets/0004/42701/dataset_42701.pq"
+    ],
+    "archive_member": null,
+    "file_format": "parquet (OpenML server copy)",
+    "parse_steps": [
+      "download https://data.openml.org/datasets/0004/42701/dataset_42701.pq (OpenML dataset 42701, version 1)",
+      "read the parquet file",
+      "targets = MM263, MM264, MM256; features = all other columns",
+      "Drop rows where all targets are NaN; cast targets to float; rename to target_0..target_{d-1} in target_cols order; more than 100000 rows: random subsample of 100000 rows (numpy default_rng(0), sorted)."
+    ],
+    "sha256": {
+      "dataset_42701.pq": "bdb3ab9621de819e282c51a8fd269157af111d58d47e55be9c2998ace01850cb"
+    }
+  },
+  "license": "CC0 (OpenML 'licence' field)",
+  "source_papers": [
+    {
+      "title": "A framework for learning and embedding multi-sensor forecasting models into a decision support system: A case study of methane concentration in coal mines",
+      "authors": "Slezak, Grzegorowski, Janusz, Kozielski, Nguyen, Sikora, Stawicki, Wrobel",
+      "year": 2018,
+      "arxiv_id": null,
+      "doi": null,
+      "url": "https://www.openml.org/d/42701"
+    }
+  ],
+  "target_provenance": {
+    "quote": "default_target_attribute: MM263,MM264,MM256 | description: \"**Author**: Marek Sikora, Lukasz Wrobel **Source**: coal mine in Poland - March 2, 2014 - June 16, 2014 **Please cite**: Slezak, D., Grzegorowski, M., Janusz, A., Kozielski, M., Nguyen, S. H., Sikora, M., Stawicki, S. &amp; Wrobel, L. (2018). A framework for learning and embedding multi-sensor forecasting models into a decision support system: A case study of methane concentration in coal mines. I\"",
+    "location": "https://www.openml.org/d/42701 (API https://www.openml.org/api/v1/json/data/42701: default_target_attribute, description)",
+    "verbatim": true
+  },
+  "notes": "OpenML version 1",
+  "found_via": {
+    "route": "imported from MT_ScoringBench_Datasets (datasets.json entry 'openml/Methane', commit a3fbbcb); targets declared by the uploader there",
+    "paper": "Slezak, D., Grzegorowski, M., Janusz, A., Kozielski, M., Nguyen, S. H., Sikora, M., Stawicki, S. &amp; Wrobel, L. (2018). A framework for learning and embedding multi-sensor forecasting models into a decision support system: A case study of methane concentration in coal mines. Information Sciences, 451, 112-133.",
+    "query": null
+  },
+  "provenance_tier": "A",
+  "audit_status": "imported_not_audited",
+  "audit_note": "Tier A assigned at import from the MT_ScoringBench entry (targets_declared_by=uploader) and its notes; not re-audited by the independent provenance audit (provenance/audit.jsonl).",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "CC0 (OpenML 'licence' field)",
+    "url": "https://www.openml.org/d/42701",
+    "retrieved": "2026-11-27"
+  },
+  "imported_from": {
+    "repository": "MT_ScoringBench_Datasets",
+    "commit": "a3fbbcb",
+    "dataset_id": "openml/Methane"
+  },
+  "verification": {
+    "timestamp": "2026-11-27T11:55:04+00:00",
+    "verifier": "scripts/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 3,
+      "max_abs_target_corr": 0.4319,
+      "y_fingerprint": "a3e96192638ea54f",
+      "n_rows": 100000,
+      "d_x": 31,
+      "d_y": 3,
+      "per_target": {
+        "target_0": {
+          "nunique": 24,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 23,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 22,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64"
+      },
+      "shape_fingerprint": "100000x31+3",
+      "content_hash_X": "64e1eca9a05e55ed",
+      "content_hash_Y": "5b87f69444f922dd"
+    }
+  }
+}

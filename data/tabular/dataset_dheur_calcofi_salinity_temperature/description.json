@@ -1,0 +1,124 @@
+{
+  "dataset_id": "dataset_dheur_calcofi_salinity_temperature",
+  "source_id": "github:Vekteur/multi-output-conformal-regression/data/del_barrio/calcofi.csv",
+  "name": "CalCOFI bottle database: salinity and temperature of a water sample from depth (Dheur et al. benchmark copy)",
+  "task_family": "tabular",
+  "n_observations": 857162,
+  "n_rows": 100000,
+  "d_x": 1,
+  "d_y": 2,
+  "target_cols": [
+    "Salnty",
+    "T_degC"
+  ],
+  "feature_cols": [
+    "Depthm"
+  ],
+  "drop_cols": [],
+  "size_capped": true,
+  "subsample_n_rows": 100000,
+  "subsample_seed": 0,
+  "redistribution": "full",
+  "download_recipe": {
+    "urls": [
+      "https://raw.githubusercontent.com/Vekteur/multi-output-conformal-regression/6d40a669492ef1c7860568315796a99a895d9548/data/del_barrio/calcofi.csv"
+    ],
+    "archive_member": null,
+    "file_format": "csv",
+    "parse_steps": [
+      "download https://raw.githubusercontent.com/Vekteur/multi-output-conformal-regression/6d40a669492ef1c7860568315796a99a895d9548/data/del_barrio/calcofi.csv",
+      "read the csv file",
+      "default pandas reader arguments",
+      "targets = Salnty, T_degC; features = all other columns",
+      "Drop rows where all targets are NaN; cast targets to float; rename to target_0..target_{d-1} in target_cols order; more than 100000 rows: random subsample of 100000 rows (numpy default_rng(0), sorted)."
+    ],
+    "sha256": {
+      "0_calcofi.csv": "3caa1250f9fd6cc44ef13b9e221388d97b0d1f06a2305b3383e9264edad4f33f"
+    }
+  },
+  "license": "MIT (repository LICENSE); original data: see LICENSE.txt",
+  "source_papers": [
+    {
+      "title": "Nonparametric Multiple-Output Center-Outward Quantile Regression",
+      "authors": "Eustasio del Barrio, Alberto Gonzalez-Sanz, Marc Hallin",
+      "year": 2024,
+      "arxiv_id": null,
+      "doi": "10.1080/01621459.2024.2366029",
+      "url": null
+    },
+    {
+      "title": "A Unified Comparative Study with Generalized Conformity Scores for Multi-Output Conformal Regression",
+      "authors": "Victor Dheur et al.",
+      "year": 2025,
+      "arxiv_id": "2501.10533",
+      "doi": null,
+      "url": "https://arxiv.org/abs/2501.10533"
+    },
+    {
+      "title": "CalCOFI bottle database",
+      "authors": "California Cooperative Oceanic Fisheries Investigations",
+      "year": null,
+      "arxiv_id": null,
+      "doi": null,
+      "url": "https://calcofi.org/data/oceanographic-data/bottle-database/"
+    }
+  ],
+  "target_provenance": {
+    "quote": "Dheur et al. (2025) benchmark multi-output regression on this table (data of del Barrio et al. 2024): salinity (Salnty) and temperature (T_degC) of the same water sample are the two targets, depth the feature.",
+    "location": "https://github.com/Vekteur/multi-output-conformal-regression/tree/6d40a669492ef1c7860568315796a99a895d9548 (moc/datamodules/real_datamodule.py, del_barrio loader)",
+    "verbatim": false
+  },
+  "notes": "Salinity and temperature of the same water sample; only feature is depth; 865k rows.",
+  "found_via": {
+    "route": "imported from MT_ScoringBench_Datasets (datasets.json entry 'dheur/calcofi', commit a3fbbcb); targets declared by the paper there",
+    "paper": "del Barrio, Gonzalez-Sanz & Hallin (2024), JASA; Dheur et al. (2025)",
+    "query": null
+  },
+  "provenance_tier": "B",
+  "audit_status": "imported_not_audited",
+  "audit_note": "Tier B assigned at import from the MT_ScoringBench entry (targets_declared_by=paper) and its notes; not re-audited by the independent provenance audit (provenance/audit.jsonl).",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "MIT (repository LICENSE); original data: see LICENSE.txt",
+    "url": "https://github.com/Vekteur/multi-output-conformal-regression",
+    "retrieved": "2026-11-27"
+  },
+  "imported_from": {
+    "repository": "MT_ScoringBench_Datasets",
+    "commit": "a3fbbcb",
+    "dataset_id": "dheur/calcofi"
+  },
+  "domain": "Environment & earth science",
+  "verification": {
+    "timestamp": "2026-11-27T11:54:57+00:00",
+    "verifier": "scripts/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 2,
+      "max_abs_target_corr": 0.50733,
+      "y_fingerprint": "1ef53e7a1ba96eee",
+      "n_rows": 100000,
+      "d_x": 1,
+      "d_y": 2,
+      "per_target": {
+        "target_0": {
+          "nunique": 5751,
+          "finite_share": 0.9533
+        },
+        "target_1": {
+          "nunique": 5462,
+          "finite_share": 0.9965
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64"
+      },
+      "shape_fingerprint": "100000x1+2",
+      "content_hash_X": "633111fe29487b0b",
+      "content_hash_Y": "c7761729345dc0f1"
+    }
+  }
+}

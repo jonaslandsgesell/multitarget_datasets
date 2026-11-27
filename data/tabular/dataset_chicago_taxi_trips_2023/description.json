@@ -1,0 +1,114 @@
+{
+  "dataset_id": "dataset_chicago_taxi_trips_2023",
+  "source_id": "socrata:data.cityofchicago.org/wrvz-psew",
+  "name": "Chicago taxi trips 2023 (1/16 sample): trip duration and distance from pickup area and time",
+  "task_family": "tabular",
+  "n_observations": 358265,
+  "n_rows": 100000,
+  "d_x": 6,
+  "d_y": 2,
+  "target_cols": [
+    "trip_seconds",
+    "trip_miles"
+  ],
+  "feature_cols": [
+    "pickup_community_area",
+    "pickup_centroid_latitude",
+    "pickup_centroid_longitude",
+    "month",
+    "weekday",
+    "hour"
+  ],
+  "drop_cols": [],
+  "size_capped": true,
+  "subsample_n_rows": 100000,
+  "subsample_seed": 0,
+  "redistribution": "recipe_only",
+  "download_recipe": {
+    "urls": [
+      "https://data.cityofchicago.org/resource/wrvz-psew.csv?%24select=trip_start_timestamp%2Ctrip_seconds%2Ctrip_miles%2Cpickup_community_area%2Cpickup_centroid_latitude%2Cpickup_centroid_longitude&%24where=trip_start_timestamp+between+%272023-01-01T00%3A00%3A00%27+and+%272023-12-31T23%3A59%3A59%27+AND+starts_with%28trip_id%2C+%270%27%29&%24limit=500000"
+    ],
+    "archive_member": null,
+    "file_format": "csv",
+    "parse_steps": [
+      "download https://data.cityofchicago.org/resource/wrvz-psew.csv?%24select=trip_start_timestamp%2Ctrip_seconds%2Ctrip_miles%2Cpickup_community_area%2Cpickup_centroid_latitude%2Cpickup_centroid_longitude&%24where=trip_start_timestamp+between+%272023-01-01T00%3A00%3A00%27+and+%272023-12-31T23%3A59%3A59%27+AND+starts_with%28trip_id%2C+%270%27%29&%24limit=500000",
+      "read the csv file",
+      "default pandas reader arguments",
+      "prepare (chicago_taxi): chicago/taxi_trips: trip duration and distance from pre-trip information. Only columns known at pickup are requested (pickup area/centroid, start time); fare, tips, totals and all dropoff columns are post-trip and never downloaded. Trips shorter than 1 minute or 0.1 miles and longer than 3 hours or 100 miles are removed.",
+      "targets = trip_seconds, trip_miles; features = all other columns",
+      "Drop rows where all targets are NaN; cast targets to float; rename to target_0..target_{d-1} in target_cols order; more than 100000 rows: random subsample of 100000 rows (numpy default_rng(0), sorted)."
+    ],
+    "sha256": {
+      "0_wrvz-psew.csv": "bec118ce4756a80b034f30723b502031504f2343f40d84848ff86876108f31f8"
+    }
+  },
+  "license": "City of Chicago Data Portal Terms of Use (no open licence)",
+  "source_papers": [
+    {
+      "title": "A unified neural network approach for estimating travel time and distance for a taxi trip",
+      "authors": "Jindal, Qin, Chen, Nokleby, Ye",
+      "year": 2017,
+      "arxiv_id": "1710.04350",
+      "doi": null,
+      "url": "https://arxiv.org/abs/1710.04350"
+    }
+  ],
+  "target_provenance": {
+    "quote": "Jindal et al. (2017) estimate travel time and travel distance of a taxi trip jointly (NYC taxi data); same target pair, other city. The paper also conditions on the destination; this entry only on the pickup.",
+    "location": "arXiv:1710.04350",
+    "verbatim": false
+  },
+  "notes": "Trips of 2023 whose hashed trip_id starts with '0' (a uniform ~1/16 sample, ~400k trips); only pre-trip columns are downloaded (pickup area and centroid, start time rounded to 15 min); fare, tips, totals, payment and dropoff are post-trip and not used. | Source: Joint prediction of trip time and trip distance (NYC taxi). Caveats: arXiv preprint; the paper also conditions on the destination, our entry only on the pickup.",
+  "found_via": {
+    "route": "imported from MT_ScoringBench_Datasets (datasets.json entry 'chicago/taxi_trips', commit a3fbbcb); targets declared by the paper there",
+    "paper": "Jindal, Qin, Chen, Nokleby & Ye (2017), A unified neural network approach for estimating travel time and distance for a taxi trip, arXiv:1710.04350; data: City of Chicago (2024), Taxi Trips 2013-2023",
+    "query": null
+  },
+  "provenance_tier": "C",
+  "audit_status": "imported_not_audited",
+  "audit_note": "Tier C assigned at import from the MT_ScoringBench entry (targets_declared_by=paper) and its notes; not re-audited by the independent provenance audit (provenance/audit.jsonl).",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "City of Chicago Data Portal Terms of Use (no open licence)",
+    "url": "https://www.chicago.gov/city/en/narr/foia/data_disclaimer.html",
+    "retrieved": "2026-11-27"
+  },
+  "imported_from": {
+    "repository": "MT_ScoringBench_Datasets",
+    "commit": "a3fbbcb",
+    "dataset_id": "chicago/taxi_trips"
+  },
+  "domain": "Transport & human activity",
+  "verification": {
+    "timestamp": "2026-11-27T11:54:47+00:00",
+    "verifier": "scripts/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 2,
+      "max_abs_target_corr": 0.71223,
+      "y_fingerprint": "7994858fcbe245d5",
+      "n_rows": 100000,
+      "d_x": 6,
+      "d_y": 2,
+      "per_target": {
+        "target_0": {
+          "nunique": 4809,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 3253,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64"
+      },
+      "shape_fingerprint": "100000x6+2",
+      "content_hash_X": "e6b75093a2f829de",
+      "content_hash_Y": "4dac31f3fb0d9030"
+    }
+  }
+}

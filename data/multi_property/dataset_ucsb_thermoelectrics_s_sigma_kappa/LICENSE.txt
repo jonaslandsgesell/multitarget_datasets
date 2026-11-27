@@ -1,0 +1,20 @@
+Dataset: UCSB experimental thermoelectrics: Seebeck coefficient, electrical and thermal conductivity [ucsb_thermoelectrics_s_sigma_kappa]
+Source licence page: https://hackingmaterials.lbl.gov/matminer/dataset_summary.html
+Retrieved: 2026-11-27
+Licence as stated by source: NO LICENCE STATED AT SOURCE
+Verification: VERIFIED - the source states no licence (see below)
+Imported from MT_ScoringBench_Datasets (entry 'matminer/ucsb_thermoelectrics', commit a3fbbcb).
+
+==============================================================================
+SOURCE'S OWN LICENCE STATEMENT (verbatim, as retrieved)
+==============================================================================
+matminer metadata for 'ucsb_thermoelectrics' (matminer 0.10.1): "Downloaded from Citrine." reference: https://citrination.com/datasets/150557/ - no licence is stated by matminer, and the figshare file (https://ndownloader.figshare.com/files/28333845) could not be resolved to a figshare item with a licence.
+
+==============================================================================
+WHY THIS FOLDER HAS NO DATA FILES (recipe-only dataset)
+==============================================================================
+The statement above does not grant the right to redistribute (a modified copy of) the data. This repository therefore
+ships only the recipe: load.py downloads the data from the original source and builds X.parquet / Y.parquet locally.
+multitarget_datasets.load("ucsb_thermoelectrics_s_sigma_kappa") does this on first use, into MTD_CACHE_DIR (default ~/.cache/multitarget_datasets).
+description.json -> verification.checks.content_hash_X / content_hash_Y let you check that your build equals the
+verified build. Respect the source's terms when you use the data.

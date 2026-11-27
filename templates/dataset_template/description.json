@@ -1,0 +1,45 @@
+{
+  "dataset_id": "dataset_<slug>",
+  "source_id": "<host>:<id at the host, e.g. uci:551, zenodo:1234567, github:owner/repo/path.csv>",
+  "name": "<human-readable title: what the rows are and what is predicted>",
+  "task_family": "<tabular | multi_property | multi_output_sim | multi_horizon>",
+  "n_observations": 0,
+  "n_rows": 0,
+  "d_x": 0,
+  "d_y": 2,
+  "target_cols": ["y1", "y2"],
+  "feature_cols": ["<filled from _build_info.json>"],
+  "drop_cols": [],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "redistribution": "full",
+  "download_recipe": {
+    "urls": ["https://example.org/path/to/data.csv"],
+    "sha256": {"0_data.csv": "<from _build_info.json>"},
+    "archive_member": null,
+    "file_format": "csv",
+    "parse_steps": [
+      "<every step load.py performs, in words: files read, sentinel codes, derived features, dropped columns>",
+      "Drop rows where all targets are NaN; cast targets to float; rename to target_0..target_{d-1} in target_cols order; more than 100000 rows: random subsample of 100000 rows (numpy default_rng(0), sorted)."
+    ]
+  },
+  "license": "<licence as stated by the source, e.g. CC BY 4.0>",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "<same as license>",
+    "url": "<page where the licence is stated>",
+    "retrieved": "<YYYY-MM-DD>"
+  },
+  "source_papers": [
+    {"title": "<original data paper>", "authors": "<authors>", "year": 2024, "arxiv_id": null, "doi": "<doi or null>", "url": "<url or null>"}
+  ],
+  "target_provenance": {
+    "quote": "<verbatim text of the source that names these columns as the targets / outputs>",
+    "location": "<URL + section of that text>",
+    "verbatim": true
+  },
+  "provenance_tier": "<A | B | C, see README 'Provenance tiers'>",
+  "notes": "<why columns were dropped, units, caveats (e.g. repeated measurements of one subject)>",
+  "found_via": {"route": "<how you found the dataset>", "paper": "<paper that pointed to it, or null>", "query": null}
+}

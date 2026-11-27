@@ -1,0 +1,16 @@
+Dataset: mlr kNN (hnsw) random configurations: misclassification error and log-loss on OpenML tasks [openml_mlr_knn_rng]
+Source licence page: https://www.openml.org/d/42454
+Retrieved: 2026-11-27
+Licence as stated by source: CC_BY-SA (OpenML 'licence' field)
+Verification: VERIFIED - licence statement taken directly from the source (see below)
+Imported from MT_ScoringBench_Datasets (entry 'openml/mlr_knn_rng', commit a3fbbcb).
+
+==============================================================================
+SOURCE'S OWN LICENCE STATEMENT (verbatim, as retrieved)
+==============================================================================
+OpenML dataset 42454 (https://www.openml.org/d/42454; API https://www.openml.org/api/v1/json/data/42454), field values verbatim:
+  name: mlr_knn_rng
+  version: 1
+  licence: "CC_BY-SA"
+  citation: 
+  default_target_attribute: perf.mmce,perf.logloss

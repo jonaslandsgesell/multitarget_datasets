@@ -1,0 +1,16 @@
+Dataset: Methane concentration at three sensors of a Polish coal mine from the other sensor readings [openml_methane_coal_mine]
+Source licence page: https://www.openml.org/d/42701
+Retrieved: 2026-11-27
+Licence as stated by source: CC0 (OpenML 'licence' field)
+Verification: VERIFIED - licence statement taken directly from the source (see below)
+Imported from MT_ScoringBench_Datasets (entry 'openml/Methane', commit a3fbbcb).
+
+==============================================================================
+SOURCE'S OWN LICENCE STATEMENT (verbatim, as retrieved)
+==============================================================================
+OpenML dataset 42701 (https://www.openml.org/d/42701; API https://www.openml.org/api/v1/json/data/42701), field values verbatim:
+  name: Methane
+  version: 1
+  licence: "CC0"
+  citation: Slezak, D., Grzegorowski, M., Janusz, A., Kozielski, M., Nguyen, S. H., Sikora, M., Stawicki, S. &amp; Wrobel, L. (2018). A framework for learning and embedding multi-sensor forecasting models into a decision support system: A case study of methane concentration in coal mines. Information Sciences, 451, 112-133.
+  default_target_attribute: MM263,MM264,MM256

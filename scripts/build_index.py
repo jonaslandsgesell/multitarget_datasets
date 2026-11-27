@@ -1,13 +1,14 @@
-"""Build data/INDEX.csv and data/INDEX.md from every data/dataset_*/description.json.
+"""Build index/INDEX.csv and index/INDEX.md from every data/<family>/dataset_*/description.json.
 
 Records for each dataset where it came from:
   - found_via:   paper / search route through which the miner discovered it
   - original:    the original data paper (first source paper that is not the discovery paper)
   - host:        the hosting service of the download URL (zenodo, mendeley, uci, github, ...)
   - url:         first download URL
-plus n, d_x, d_y, task_family, verification status, provenance tier and audit status.
+plus n, d_x, d_y, task_family, licence, redistribution (full / recipe_only), verification status, provenance tier,
+audit status and, for imported datasets, the collection they came from.
 
-Usage: .venv/bin/python -I tools/build_index.py
+Usage: python -I scripts/build_index.py
 """
 from __future__ import annotations
 
@@ -73,10 +74,12 @@ def main() -> None:
             "found_via": found_via,
             "original_source": original,
             "license": d.get("license"),
+            "redistribution": d.get("redistribution", "full"),
             "provenance_tier": d.get("provenance_tier", ""),
             "audit_status": d.get("audit_status", ""),
             "verified": ver.get("passed"),
             "miner": d.get("miner", ""),
+            "imported_from": (d.get("imported_from") or {}).get("repository", ""),
         })
     out_csv = ROOT / "index" / "INDEX.csv"
     with out_csv.open("w", newline="") as fh:
@@ -85,12 +88,12 @@ def main() -> None:
         w.writerows(rows)
     md = ["# Multi-target regression datasets — index", "",
           f"{len(rows)} datasets. Columns: where it was found (paper/search route), original source, download host.", "",
-          "| dataset | family | n | d_x | d_y | host | found via | original source | tier | audit |",
-          "|---|---|---|---|---|---|---|---|---|---|"]
+          "| dataset | family | n | d_x | d_y | host | found via | original source | tier | data | audit |",
+          "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         md.append(f"| [{r['dataset_id']}](../data/{r['task_family']}/{r['dataset_id']}/description.json) | {r['task_family']} | {r['n_observations']} | "
                   f"{r['d_x']} | {r['d_y']} | [{r['host']}]({r['url']}) | {str(r['found_via'])[:120]} | "
-                  f"{str(r['original_source'])[:120]} | {r['provenance_tier']} | {r['audit_status']} |")
+                  f"{str(r['original_source'])[:120]} | {r['provenance_tier']} | {'recipe' if r['redistribution'] == 'recipe_only' else 'parquet'} | {r['audit_status']} |")
     (ROOT / "index" / "INDEX.md").write_text("\n".join(md) + "\n")
     print(f"wrote {out_csv} and INDEX.md with {len(rows)} rows")
 

@@ -1,0 +1,11 @@
+Dataset: AVONET: six morphological traits of all bird species (BirdLife taxonomy) from ecology and range [avonet_bird_morphology]
+Source licence page: https://figshare.com/articles/dataset/16586228
+Retrieved: 2026-11-27
+Licence as stated by source: CC BY 4.0
+Verification: VERIFIED - licence statement taken directly from the source (see below)
+Imported from MT_ScoringBench_Datasets (entry 'figshare/avonet', commit a3fbbcb).
+
+==============================================================================
+SOURCE'S OWN LICENCE STATEMENT (verbatim, as retrieved)
+==============================================================================
+figshare API (https://api.figshare.com/v2/articles/16586228) field license: name = "CC BY 4.0", url = https://creativecommons.org/licenses/by/4.0/; item title: "AVONET: morphological, ecological and geographical data for all birds (Tobias et al 2022 Ecology Letters doi: https://doi.org/10.111/ele.13898)"

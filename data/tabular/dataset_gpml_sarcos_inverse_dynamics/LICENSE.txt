@@ -1,0 +1,20 @@
+Dataset: SARCOS robot arm inverse dynamics: 7 joint torques from joint positions, velocities and accelerations [gpml_sarcos_inverse_dynamics]
+Source licence page: http://gaussianprocess.org/gpml/data/
+Retrieved: 2026-11-27
+Licence as stated by source: NO LICENCE STATED AT SOURCE
+Verification: VERIFIED - the source states no licence (see below)
+Imported from MT_ScoringBench_Datasets (entry 'gpml/sarcos', commit a3fbbcb).
+
+==============================================================================
+SOURCE'S OWN LICENCE STATEMENT (verbatim, as retrieved)
+==============================================================================
+The GPML data page describes the data and links the files but states no licence or terms of use.
+
+==============================================================================
+WHY THIS FOLDER HAS NO DATA FILES (recipe-only dataset)
+==============================================================================
+The statement above does not grant the right to redistribute (a modified copy of) the data. This repository therefore
+ships only the recipe: load.py downloads the data from the original source and builds X.parquet / Y.parquet locally.
+multitarget_datasets.load("gpml_sarcos_inverse_dynamics") does this on first use, into MTD_CACHE_DIR (default ~/.cache/multitarget_datasets).
+description.json -> verification.checks.content_hash_X / content_hash_Y let you check that your build equals the
+verified build. Respect the source's terms when you use the data.

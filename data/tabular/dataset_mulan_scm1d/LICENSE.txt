@@ -1,0 +1,18 @@
+Dataset: TAC supply chain management: 16 product prices, next day (Mulan scm1d, OpenML copy) [mulan_scm1d]
+Source licence page: https://www.openml.org/d/41485
+Retrieved: 2026-11-27
+Licence as stated by source: Public (OpenML 'licence' field)
+Verification: VERIFIED - licence statement taken directly from the source (see below)
+Imported from MT_ScoringBench_Datasets (entry 'openml/scm1d', commit a3fbbcb).
+
+==============================================================================
+SOURCE'S OWN LICENCE STATEMENT (verbatim, as retrieved)
+==============================================================================
+OpenML dataset 41485 (https://www.openml.org/d/41485; API https://www.openml.org/api/v1/json/data/41485), field values verbatim:
+  name: scm1d
+  version: 2
+  licence: "Public"
+  citation: https://link.springer.com/article/10.1007%2Fs10994-016-5546-z
+  default_target_attribute: LBL,MTLp2,MTLp3,MTLp4,MTLp5,MTLp6,MTLp7,MTLp8,MTLp9,MTLp10,MTLp11,MTLp12,MTLp13,MTLp14,MTLp15,MTLp16
+
+OpenML's 'Public' is a generic access flag, not a named licence with terms. NO NAMED LICENCE STATED AT SOURCE beyond OpenML's 'Public'.

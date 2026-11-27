@@ -1,0 +1,17 @@
+Dataset: Yearly wage and weekly working hours of employed Californians (ACS PUMS 2018, 1-year) [census_acs_wage_hours_ca2018]
+Source licence page: https://www.census.gov/programs-surveys/acs/microdata.html
+Retrieved: 2026-11-27
+Licence as stated by source: US federal government work (US Census Bureau (American Community Survey public-use microdata)); no licence statement on the source page
+Verification: VERIFIED - licence statement taken directly from the source (see below)
+Imported from MT_ScoringBench_Datasets (entry 'census/acs_wage_hours', commit a3fbbcb).
+
+==============================================================================
+SOURCE'S OWN LICENCE STATEMENT (verbatim, as retrieved)
+==============================================================================
+US Census Bureau (American Community Survey public-use microdata) (https://www.census.gov/programs-surveys/acs/microdata.html). No licence statement could be retrieved from the source pages on 2026-11-27 (bts.gov / catalog.data.gov refused automated access).
+
+US Census Bureau, verbatim excerpts (retrieved 2026-11-27):
+  https://www.census.gov/data/developers/about/terms-of-service.html: "You may not modify or falsely represent content accessed through the API and still claim the source is the Census Bureau."
+  https://www.census.gov/about/policies/citation.html: "Data users who create their own estimates using data from disseminated tables and other data should cite the Census Bureau as the source of the original data only."
+
+Works of the US federal government are not subject to copyright in the US (17 U.S.C. 105). This table is a derived selection; cite the agency as the source of the original data.

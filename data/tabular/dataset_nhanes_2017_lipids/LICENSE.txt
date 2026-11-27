@@ -1,0 +1,20 @@
+Dataset: NHANES 2017-2018 fasting adults: HDL, LDL and triglycerides from demographics, body measures and lifestyle [nhanes_2017_lipids]
+Source licence page: https://www.cdc.gov/nchs/data_access/restrictions.htm
+Retrieved: 2026-11-27
+Licence as stated by source: US federal public-domain data (CDC/NCHS NHANES); NCHS Data User Agreement applies
+Verification: VERIFIED - licence statement taken directly from the source (see below)
+Imported from MT_ScoringBench_Datasets (entry 'nhanes/lipids', commit a3fbbcb).
+
+==============================================================================
+SOURCE'S OWN LICENCE STATEMENT (verbatim, as retrieved)
+==============================================================================
+CDC (https://www.cdc.gov/other/agencymaterials.html, retrieved 2026-11-27), verbatim excerpts:
+  "Most of the information on the CDC and ATSDR websites is not subject to copyright, is in the public domain,"
+  "may be freely used or reproduced without obtaining copyright permission."
+  "You may not change the substantive content of the materials"
+
+NCHS Data User Agreement (https://www.cdc.gov/nchs/data_access/restrictions.htm, retrieved 2026-11-27), verbatim:
+
+Data use restrictions Please read carefully before using publicly released NCHS data files The National Center for Health Statistics (NCHS), Centers for Disease Control and Prevention (CDC), conducts statistical and epidemiological activities under the authority granted by the Public Health Service Act (42 U.S.C. § 242k). NCHS survey data are protected by federal confidentiality laws including Section 308(d) Public Health Service Act [42 U.S.C. 242m(d)] and the Confidential Information Protection and Statistical Efficiency Act or CIPSEA [44 U.S.C. 3561-3583]. These confidentiality laws state the data collected by NCHS may be used only for statistical reporting and analysis. Any effort to determine the identity of individuals and establishments violates the assurances of confidentiality provided by federal law. Terms and conditions NCHS does all it can to ensure that the identity of individuals and establishments cannot be disclosed. All direct identifiers, as well as any characteristics that might lead to identification, are omitted from the dataset. Any intentional identification or disclosure of an individual or establishment violates the assurances of confidentiality given to the providers of the information. Therefore, users will— Use the data in this dataset for statistical reporting and analysis only. Make no attempt to learn the identity of any person or establishment included in these data. Not link this dataset with individually identifiable data from other NCHS or non-NCHS datasets. Not engage in any efforts to assess disclosure methodologies applied to protect individuals and establishments or any research on methods of re-identification of individuals and establishments. By using these data you signify your agreement to comply with the above-stated statutorily based requirements. Sanctions for violating NCHS Data Use Agreement Willfully disclosing any information that could identify a person or establishment in any manner to a person or agency not entitled to receive it, shall be guilty of a class E felony and imprisoned for not more than 5 years, or fined not more than $250,000, or both.
+
+This folder holds a derived analysis table (selected and recoded NHANES variables), not CDC materials; the source is NHANES (CDC/NCHS). Users must follow the NCHS Data User Agreement (statistical use only, no re-identification, no linkage).
