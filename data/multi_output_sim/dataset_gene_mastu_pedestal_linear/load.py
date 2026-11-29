@@ -170,7 +170,8 @@ def parse(paths):
     df = pd.read_csv(paths["data.csv"])
     preds = [c for c in df.columns if c.startswith("pred_") or c == "class_omega_name"]
     X = df.drop(columns=TARGET_COLS + preds + ["sample_id"] + REDUNDANT)
-    return X, df[TARGET_COLS], ["sample_id"] + preds + REDUNDANT
+    groups = df[["sample_id", "x0"]]  # pedestal equilibrium id (not an input) and radial position of the flux tube
+    return X, df[TARGET_COLS], ["sample_id"] + preds + REDUNDANT, groups
 
 
 META = {
@@ -195,16 +196,19 @@ META = {
 
 def download_and_build():
     paths = _fetch(URLS)
-    X, Yo, drop_cols = parse(paths)
+    X, Yo, drop_cols, groups = parse(paths)
     Yo = Yo[TARGET_COLS].apply(pd.to_numeric, errors="coerce").astype(float)
     keep = Yo.notna().any(axis=1).to_numpy()
     X = X.loc[keep].reset_index(drop=True)
     Yo = Yo.loc[keep].reset_index(drop=True)
-    n_obs = len(Yo)
+    groups = groups.loc[keep].reset_index(drop=True)
+    n_obs = len(Yo)  # 7,434 rows, below the cap
     if n_obs > CAP:
         idx = np.sort(np.random.default_rng(0).choice(n_obs, CAP, replace=False))
         X = X.iloc[idx].reset_index(drop=True)
         Yo = Yo.iloc[idx].reset_index(drop=True)
+        groups = groups.iloc[idx].reset_index(drop=True)
+    groups.to_parquet(HERE / "groups.parquet", index=False)  # row-aligned with X and Y
     Y = Yo.copy()
     Y.columns = [f"target_{i}" for i in range(Y.shape[1])]
     X.columns = [str(c) for c in X.columns]
@@ -216,6 +220,11 @@ def download_and_build():
 
 def load():
     return pd.read_parquet(HERE / "X.parquet"), pd.read_parquet(HERE / "Y.parquet")
+
+
+def load_groups():
+    """Columns sample_id (pedestal equilibrium, 115 groups), x0 (radial position); same row order as X and Y."""
+    return pd.read_parquet(HERE / "groups.parquet")
 
 
 if __name__ == "__main__":

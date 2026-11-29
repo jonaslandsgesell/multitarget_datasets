@@ -32,6 +32,22 @@
     "error",
     "runtime_s"
   ],
+  "split": {
+    "file": "split.parquet",
+    "column": "split",
+    "protocol": "column split = the authors' interpolation_split (train 31,500 rows / validation 6,750 / test 6,750 = 10,500 / 2,250 / 2,250 conditions); two further columns hold the authors' extrapolation splits: H2_extrapolation_role (H2_in_domain 32,142 rows, X_H2_fuel 0.10-0.60 / H2_OOD_test 12,858 rows, X_H2_fuel > 0.60) and pressure_extrapolation_role (P_train_1_20 21,924 rows, P_bar 1-20 / P_bridge_20_30 11,538 / P_OOD_test_30_40 11,538); all labels are the authors' own and constant within condition_id",
+    "quote": "Important reproducibility rules 1. Split by `condition_id`, never by individual mechanism row. ... 4. Primary conformal reporting is grouped by `condition_id`. [results/03_surrogate_models/Phase4A_Split_Leakage_Audit.csv:] JSR, 15000 conditions, 0 conditions_with_split_leakage, PASS",
+    "location": "README.md of the Mendeley zip (section 'Important reproducibility rules'); columns interpolation_split, H2_extrapolation_role, pressure_extrapolation_role of data/02_production/Phase3_JSR_Results_45000.csv; scenarios interpolation_test, H2_OOD_gt_0.60, P_bridge_20_30, P_OOD_30_40 in results/04_uncertainty_OOD/Phase4C_All_GroupedConformal.csv"
+  },
+  "groups": {
+    "file": "groups.parquet",
+    "column": "condition_id",
+    "basis": "source",
+    "n_groups": 15000,
+    "meaning": "the authors' operating condition id (JSRP000001-JSRP015000); 3 rows per condition, one per kinetic mechanism M1-M3, with identical X_H2_fuel, phi, T0_K, P_bar",
+    "quote": "1. Split by `condition_id`, never by individual mechanism row. ... 4. Primary conformal reporting is grouped by `condition_id`.",
+    "location": "README.md in the Mendeley 7bc949xj7g data.zip, section 'Important reproducibility rules'"
+  },
   "size_capped": false,
   "subsample_n_rows": null,
   "subsample_seed": null,
@@ -69,7 +85,7 @@
     "quote": "[SSRN 10.2139/ssrn.7446119:] The PGMTNN used a 10-dimensional input consisting of four standardized operating variables, three mechanism indicators and three task indicators. A shared 160\u201396\u201364 SiLU trunk mapped to seven outputs: IDT, NH\u2083, NO, NO\u2082, N\u2082O, NOx and SL. [Mendeley 7bc949xj7g:] Physics-Guided and Uncertainty-Aware Surrogate Modelling of NH3/H2 Combustion: Multi-Output Prediction of Reactivity, NOx, N2O and Ammonia Slip ... The computational production dataset comprises 99,057 complete machine-learning-ready simulation rows ... 45,000 jet-stirred-reactor simulations",
     "location": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7446119 (full text, PGMTNN description); https://data.mendeley.com/datasets/7bc949xj7g/1 (title/description) and README.md in the zip"
   },
-  "notes": "15,000 JSR conditions x 3 kinetic mechanisms (rows of one condition share inputs except mechanism_id; group by condition_id when splitting, as the authors' README requires). Only the JSR block is used: the IDT and flame blocks are separate simulations with other conditions and other outputs. The SSRN quote is from the paper's full text (SSRN blocks automated access).",
+  "notes": "15,000 JSR conditions x 3 kinetic mechanisms (rows of one condition share inputs except mechanism_id; group by condition_id when splitting, as the authors' README requires). Only the JSR block is used: the IDT and flame blocks are separate simulations with other conditions and other outputs. The SSRN quote is from the paper's full text (SSRN blocks automated access). The authors' fixed splits (interpolation train/validation/test plus H2 and pressure extrapolation roles) are in split.parquet (load_split() in load.py) and condition_id in groups.parquet (load_groups()). ExtraTrees on 3,999 rows (1,333 conditions), mean R2 over the 4 targets: random 5-fold 0.950, GroupKFold over condition_id 0.941.",
   "miner": "m6_process_energy_repo",
   "verification": {
     "timestamp": "2026-11-27T18:38:00+00:00",

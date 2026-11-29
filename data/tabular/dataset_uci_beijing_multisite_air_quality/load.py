@@ -77,6 +77,7 @@ REDISTRIBUTION = "full"
 DL_DIR = HERE.parents[2] / "downloads" / SLUG
 SIZE_CAP = 100000
 CAP_SEED = 0
+WEEK0 = pd.Timestamp("2013-03-01")  # first day of the series (a Friday): week k = days k*7 .. k*7+6 after it
 
 
 def _fetch(url, dest):
@@ -214,6 +215,10 @@ def download_and_build(out_dir=None):
     Y = Y.reset_index(drop=True).apply(pd.to_numeric, errors="coerce").astype(float)
     keep = Y.notna().any(axis=1).to_numpy()
     X, Y = X.loc[keep].reset_index(drop=True), Y.loc[keep].reset_index(drop=True)
+    # groups: calendar week of the hour, derived from the features year, month, day (all 12 stations share the clock)
+    date = pd.to_datetime(X[["year", "month", "day"]].astype(int))
+    groups = pd.DataFrame({"week": ((date - WEEK0).dt.days // 7).astype(int), "date": date.dt.strftime("%Y-%m-%d"),
+                           "hour": X["hour"].astype(int)})
     target_cols = [str(c) for c in Y.columns]
     Y.columns = [f"target_{i}" for i in range(Y.shape[1])]
     X.columns = [str(c) for c in X.columns]
@@ -222,8 +227,10 @@ def download_and_build(out_dir=None):
     if capped:
         idx = np.sort(np.random.default_rng(CAP_SEED).choice(n_obs, SIZE_CAP, replace=False))
         X, Y = X.iloc[idx].reset_index(drop=True), Y.iloc[idx].reset_index(drop=True)
+        groups = groups.iloc[idx].reset_index(drop=True)  # same subsample as X and Y
     X.to_parquet(out / "X.parquet", index=False)
     Y.to_parquet(out / "Y.parquet", index=False)
+    groups.to_parquet(out / "groups.parquet", index=False)  # row-aligned with X and Y
     info = {"n_observations": n_obs, "size_capped": capped, "target_cols": target_cols,
             "feature_cols": list(X.columns), "sha256": {p.name: sha256(p) for p in paths}}
     return X, Y, info
@@ -232,6 +239,12 @@ def download_and_build(out_dir=None):
 def load(out_dir=None):
     d = Path(out_dir) if out_dir else HERE
     return pd.read_parquet(d / "X.parquet"), pd.read_parquet(d / "Y.parquet")
+
+
+def load_groups(out_dir=None):
+    """Columns week (7-day blocks from Friday 2013-03-01, 0..208), date, hour; same row order as X and Y."""
+    d = Path(out_dir) if out_dir else HERE
+    return pd.read_parquet(d / "groups.parquet")
 
 
 if __name__ == "__main__":

@@ -1850,6 +1850,15 @@
     "SOC_to_clay_ratio (derived)",
     "TC, Labile_carbon, CaCO3, TN, pH_Acetate, CEC, Sand, Silt, Clay, Clay_in_suspension (each measured on <50% of samples)"
   ],
+  "groups": {
+    "file": "groups.parquet",
+    "column": "site",
+    "basis": "source",
+    "n_groups": 1168,
+    "meaning": "sampling site = source column Experiment_number as a string (Legend: \"Samples collected on the same site make up one experiment with a unique number\"; e.g. 572, 5_12), 1-64 rows per site (783 sites with 1 row, the rest mostly 2 depths or repeated years). Extra columns: experiment_prefix (part before \"_\", 588 groups, 1-235 rows: the project or campaign, e.g. 5_1..5_118 are sites of one research project) for a stricter split, and zip_code (source Zip_code, 623 values, NaN for 10 rows) for a spatial one",
+    "quote": "To avoid pseudo-independence of spectra, grouped samples from the same sites were either assigned to the calibration or validation set via the algorithm.",
+    "location": "Fohrafellner et al. 2026, ESSD 18, 219-229, doi 10.5194/essd-18-219-2026, section 'Spectroscopic modelling' (grouped 80/20 Kennard-Stone split; columns experiment_prefix and zip_code are not used there)"
+  },
   "size_capped": false,
   "subsample_n_rows": null,
   "subsample_seed": null,
@@ -1885,7 +1894,7 @@
     "quote": "'we created the first Austrian Near-Infrared (NIR) Soil Spectral Library (680 - 2500 nm) using 2,129 legacy samples ... Additionally, we utilized partial least squares regression modeling to evaluate the dataset's current effectiveness for soil health assessments. ... soil properties (soil organic carbon [SOC], SOC to clay ratio, total carbon, labile carbon, CaCO3, total nitrogen, plant available phosphorus, pH measured in CaCl2 and acetate, cation exchange capacity, texture ...) and measured NIR soil spectra'",
     "location": "https://zenodo.org/records/17941270 description; workbook tabs 'Document meta data' and 'Legend'"
   },
-  "notes": "Legacy samples from 610 sites/experiments (spatially grouped). Only the three soil properties with >=50% coverage are kept as targets; P is CAL-extractable and right-skewed.",
+  "notes": "Legacy samples from 1168 sites (source column Experiment_number; \"Samples collected on the same site make up one experiment with a unique number\", Legend sheet) of 588 projects (prefix of Experiment_number), spatially grouped. Only the three soil properties with >=50% coverage are kept as targets; P is CAL-extractable and right-skewed. Rows of one site (several depths or years) are grouped in groups.parquet (site = Experiment_number, also experiment_prefix and zip_code; load_groups() in load.py). ExtraTrees, mean R2 over the 3 targets: random 5-fold 0.35, GroupKFold over sites 0.26, over experiment prefixes 0.19, over zip codes 0.25.",
   "found_via": {
     "route": "Zenodo API search",
     "paper": "Fohrafellner et al. 2025, Austrian NIR Soil Spectral Library for Soil Health Assessments, Earth Syst. Sci. Data",

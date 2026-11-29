@@ -160,6 +160,13 @@
     "violentPerPop",
     "nonViolPerPop (sums of the per-capita targets, deterministic aggregates)"
   ],
+  "split": {
+    "file": "split.parquet",
+    "column": "fold",
+    "protocol": "UCI fold number 1..10 (int) for non-random 10-fold cross-validation: leave one fold out per run; the folds are contiguous blocks of rows in source order (222 rows in folds 1-5, 221 in folds 6-10); no single train/test split is prescribed",
+    "quote": "fold: fold number for non-random 10 fold cross validation, potentially useful for debugging, paired tests - not predictive (numeric - integer)",
+    "location": "https://archive.ics.uci.edu/dataset/211/communities+and+crime+unnormalized (Variable information)"
+  },
   "size_capped": false,
   "subsample_n_rows": null,
   "subsample_seed": null,
@@ -203,7 +210,7 @@
     "location": "https://archive.ics.uci.edu/api/dataset?id=211 (target_col, additional_info); joint use of 6 rates: CoCoNet, arXiv:2610.24246, Table 2 (results), Table 4 (n = 1,990, d_x = 124, p = 6), https://github.com/AI4OPT/CoCoNet/blob/1080953dc98d41fd3b63747bf497b12de2d6b025/configs/datasets.yaml (communities_crime)",
     "verbatim": false
   },
-  "notes": "Of the 18 native target columns, the 8 per-capita index-crime rates are used; the 8 raw counts (same quantities x population) and the 2 aggregate rates (sums) are dropped as redundant. Missing targets: rapesPerPop 208 rows (all but one in MI, MN, IL), arsonsPerPop 91, the others 0-13; 1,902 rows have all 8 targets. CoCoNet uses the first 6 rates without State (124 features) on the 1,990 rows with all 6 observed, the same count as in this table. Many zeros: murdPerPop 46 %, arsonsPerPop 15 %, rapesPerPop 9 % of the observed values.",
+  "notes": "Of the 18 native target columns, the 8 per-capita index-crime rates are used; the 8 raw counts (same quantities x population) and the 2 aggregate rates (sums) are dropped as redundant. Missing targets: rapesPerPop 208 rows (all but one in MI, MN, IL), arsonsPerPop 91, the others 0-13; 1,902 rows have all 8 targets. CoCoNet uses the first 6 rates without State (124 features) on the 1,990 rows with all 6 observed, the same count as in this table. Many zeros: murdPerPop 46 %, arsonsPerPop 15 %, rapesPerPop 9 % of the observed values. The UCI fold column is in split.parquet (column fold, 1..10; load_split() in load.py); ExtraTrees, mean R2 over the eight targets (each on its non-missing rows): random 10-fold 0.51, UCI folds 0.52 (no measurable shift).",
   "miner": "m5_prob_mogp",
   "verification": {
     "timestamp": "2026-11-29T10:01:44+00:00",

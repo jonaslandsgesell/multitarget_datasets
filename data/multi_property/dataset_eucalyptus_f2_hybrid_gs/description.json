@@ -24833,6 +24833,15 @@
     "soil",
     "spacing (site descriptors, collinear with tph)"
   ],
+  "groups": {
+    "file": "groups.parquet",
+    "column": "family",
+    "basis": "source",
+    "n_groups": 37,
+    "meaning": "full-sib family of the tree (source column family of Phenotypic_data.txt; reciprocal crosses of the same two parents share a family code); 37 families with 10-28 trees each (median 23); columns male, female (parent ids), trial (tph; the 768 genotyped trees are in TPH157 and TPH158, 6 families in both) and block",
+    "quote": "In the first one ( CV+Relatedness ) each family was used as a validation population, whereas the remaining 36 families were used jointly as a training population.",
+    "location": "Resende et al. 2017, Heredity, doi 10.1038/hdy.2017.37, section 'Cross-validations' (their main scheme CV-Relatedness also removes half-sibs, i.e. shared male/female parents, from training)"
+  },
   "size_capped": false,
   "subsample_n_rows": null,
   "subsample_seed": null,
@@ -24870,7 +24879,7 @@
     "quote": "'We report a genomic selection (GS) study of growth and wood quality traits in an outbred F2 hybrid Eucalyptus population (n=768) using high-density single-nucleotide polymorphism (SNP) genotyping. ... PAs under an additive+dominance model improved predictions by 5 to 14% for growth ... but no improvement was seen for wood traits.' Phenotypic_data.txt trait columns: MAI (mean annual increment), BWD (basic wood density), SPY (screened pulp yield).",
     "location": "https://zenodo.org/records/5006496 description (Dryad mirror)"
   },
-  "notes": "Full-sib family structure (pedigree file not used). Trees in 4 trials (tph); age ~3 years.",
+  "notes": "Full-sib family structure (pedigree file not used). The phenotype file holds 856 trees in 4 trials (tph: TPH157 464, TPH158 343, TPH159 29, TPH160 20); the 768 genotyped trees of this table are in TPH157 (445) and TPH158 (323) only, and 6 families occur in both; age ~3 years. Split by full-sib family (groups.parquet, load_groups() in load.py).",
   "found_via": {
     "route": "Zenodo API search (Dryad mirror)",
     "paper": "Resende et al. 2017, Assessing the expected response to genomic selection of individuals and families in Eucalyptus breeding with an additive-dominant model, Heredity doi:10.1038/hdy.2017.37",

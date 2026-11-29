@@ -29,6 +29,14 @@
     "max_peak_both (exactly max(loading_response_both, terminal_extension_both) in all rows -> deterministic, dropped)",
     "medial/lateral responses (published with different trial sets / predictor files; not row-aligned with the 'both' files)"
   ],
+  "groups": {
+    "file": "groups.parquet",
+    "column": "subject",
+    "basis": "structure",
+    "n_groups": 166,
+    "meaning": "walking subject, 0..165 in order of first appearance, derived from the source columns (DATASET_INDEX, SUBJECT_INDEX, MASS, HEIGHT, AGE, GENDER): the README says SUBJECT_INDEX 'is the index of the subject in the original dataset. If you use this column, you will have to rewrite these to avoid duplicates', and in the Schreiber dataset (DATASET_INDEX 1) 8 SUBJECT_INDEX values each cover two persons with different mass/height/age; the derived key gives the README's 166 subjects, each one contiguous block of 2-39 trials (median 17); columns DATASET_INDEX and SUBJECT_INDEX kept as in the source",
+    "source_protocol": "Lavikainen et al. (2023) use (nested) 5-fold cross-validation without grouping by subject (they weight trials per subject); CoCoNet uses random splits."
+  },
   "size_capped": false,
   "subsample_n_rows": null,
   "subsample_seed": null,
@@ -80,7 +88,7 @@
     "quote": "Predictors comprise 12 text files, each describing the input (predictor) variables we used to train artifical neural networks to predict knee joint loading peaks. Responses similarly comprise 12 text files, each describing the response (outcome) variables ... loading_response_both: the maximum of the first peak of stance for the sum of the loading of the medial and lateral compartments ... terminal_extension_both: the maximum of the second peak ... MFR_common: the medial force ratio for the entire stance phase ... MFR_TE: the medial force ratio for the second peak of stance",
     "location": "https://zenodo.org/record/7253458 README.txt (STRUCTURE OF THE DATASET)"
   },
-  "notes": "~2914 walking trials of 166 subjects (several trials per subject, so rows are clustered by subject). Responses come from OpenSim musculoskeletal simulation of measured gait. CoCoNet used a 12-target merged version; here only the row-aligned 'both' group is used and max_peak_both is excluded as an exact deterministic function of the other two peaks.",
+  "notes": "~2914 walking trials of 166 subjects (several trials per subject, so rows are clustered by subject). Responses come from OpenSim musculoskeletal simulation of measured gait. CoCoNet used a 12-target merged version; here only the row-aligned 'both' group is used and max_peak_both is excluded as an exact deterministic function of the other two peaks. Trials are grouped by subject in groups.parquet (load_groups() in load.py). ExtraTrees on all 2,914 rows, mean R2 over the 4 targets: random 5-fold 0.645, GroupKFold over subject 0.342.",
   "miner": "m5_prob_mogp",
   "verification": {
     "timestamp": "2026-11-26T22:34:41+00:00",

@@ -348,18 +348,25 @@ def parse(paths):
     assert len(Y) == len(P)
     X = P.drop(columns=["SUBJECT_INDEX"])
     X["DATASET_INDEX"] = X["DATASET_INDEX"].astype(int).astype(str)
-    return X, Y
+    # subject: SUBJECT_INDEX is the index within the original dataset and is reused in dataset 1 for 8 pairs of
+    # different persons; (DATASET_INDEX, SUBJECT_INDEX, MASS, HEIGHT, AGE, GENDER) gives the 166 subjects of the README,
+    # each one contiguous block of trials. subject = 0..165 in order of first appearance.
+    groups = pd.DataFrame({"subject": P.groupby(["DATASET_INDEX", "SUBJECT_INDEX", "MASS", "HEIGHT", "AGE", "GENDER"],
+                                                sort=False).ngroup(),
+                           "DATASET_INDEX": P["DATASET_INDEX"].astype(int), "SUBJECT_INDEX": P["SUBJECT_INDEX"].astype(int)})
+    return X, Y, groups
 
 # ----------------------------------------------------------------------------------------
 
 
 def download_and_build():
     paths = download()
-    X, Y = parse(paths)
+    X, Y, groups = parse(paths)
     X = X.reset_index(drop=True)
     Y = Y.reset_index(drop=True).apply(pd.to_numeric, errors="coerce").astype(float)
     keep = Y.notna().any(axis=1).to_numpy()
     X, Y = X.loc[keep].reset_index(drop=True), Y.loc[keep].reset_index(drop=True)
+    groups = groups.loc[keep].reset_index(drop=True)
     target_cols = [str(c) for c in Y.columns]
     Y.columns = [f"target_{i}" for i in range(Y.shape[1])]
     X.columns = [str(c) for c in X.columns]
@@ -368,8 +375,10 @@ def download_and_build():
     if capped:
         idx = np.sort(np.random.default_rng(SEED).choice(n_obs, CAP, replace=False))
         X, Y = X.iloc[idx].reset_index(drop=True), Y.iloc[idx].reset_index(drop=True)
+        groups = groups.iloc[idx].reset_index(drop=True)
     X.to_parquet(HERE / "X.parquet", index=False)
     Y.to_parquet(HERE / "Y.parquet", index=False)
+    groups.to_parquet(HERE / "groups.parquet", index=False)  # row-aligned with X and Y
     info = {"n_observations": n_obs, "size_capped": capped, "target_cols": target_cols,
             "feature_cols": list(X.columns), "sha256": [sha256(p) for p in paths]}
     return X, Y, info
@@ -377,6 +386,11 @@ def download_and_build():
 
 def load():
     return pd.read_parquet(HERE / "X.parquet"), pd.read_parquet(HERE / "Y.parquet")
+
+
+def load_groups():
+    """Columns subject (0..165), DATASET_INDEX, SUBJECT_INDEX (index in the original dataset); same row order as X and Y."""
+    return pd.read_parquet(HERE / "groups.parquet")
 
 
 if __name__ == "__main__":

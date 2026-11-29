@@ -283,6 +283,15 @@
     "SCC, Urea (other lab reference outcomes)",
     "Trans_Dark_*, Trans_White_*, Trans_Sample_* (raw detector readings; Trans_Tot_* kept)"
   ],
+  "groups": {
+    "file": "groups.parquet",
+    "column": "cow",
+    "basis": "source",
+    "n_groups": 41,
+    "meaning": "cow id from the source column Cow_ID (41 cows, 4-55 milkings each, median 32); column set gives the measurement set SET (1-8, 59-316 milkings each)",
+    "quote": "To prevent over-optimistic test results due to modeled cow-specific effects, all samples from the same cow were grouped either in the calibration or test set (Kemps et al., 2010)",
+    "location": "Diaz-Olivares et al. 2020, Comput. Electron. Agric., doi 10.1016/j.compag.2020.105734 (the creators' paper on the same 41-cow trial, reference [1] of the Data in Brief article; accepted manuscript at lirias.kuleuven.be); it reports 1165 spectra, this table has 1224 rows"
+  },
   "size_capped": false,
   "subsample_n_rows": null,
   "subsample_seed": null,
@@ -334,7 +343,7 @@
     "location": "doi:10.1016/j.dib.2023.109767 (Abstract): https://pubmed.ncbi.nlm.nih.gov/38075623/ ; also https://doaj.org/article/125bbdee409741ae884b1e19e6df5390 ; index record https://www.omicsdi.org/dataset/biostudies-literature/S-EPMC10700509",
     "verbatim": true
   },
-  "notes": "Repeated milkings of 41 cows over 8 measurement sets (group by cow for splits). SCC/urea reference values exist but are not declared prediction targets in the abstract and were dropped.",
+  "notes": "Repeated milkings of 41 cows over 8 measurement sets (group by cow for splits). SCC/urea reference values exist but are not declared prediction targets in the abstract and were dropped. Split by cow (groups.parquet, load_groups() in load.py): ExtraTrees, mean R2 over Fat, Prot, Lact, random 5-fold 0.48, GroupKFold over cows 0.31.",
   "found_via": {
     "route": "Zenodo API search; data descriptor located via Crossref",
     "paper": "Diaz-Olivares et al. 2023, Near-infrared spectra dataset of milk composition in transmittance mode, Data in Brief doi:10.1016/j.dib.2023.109767",

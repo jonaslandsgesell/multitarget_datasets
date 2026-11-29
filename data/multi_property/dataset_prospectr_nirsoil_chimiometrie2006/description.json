@@ -717,6 +717,13 @@
   "drop_cols": [
     "train (train/test indicator of the 2006 challenge)"
   ],
+  "split": {
+    "file": "split.parquet",
+    "column": "split",
+    "protocol": "train = training set (618 rows, source column train = 1), test = test/validation set (207 rows, train = 0) of the Chimiometrie 2006 challenge",
+    "quote": "The dataset includes 618 training and 207 test samples with 5 variables: ... train (binary vector indicating training (1) and validation (0) samples).",
+    "location": "https://github.com/cran/prospectr/blob/1ec6dc5f239a103e5700e236a47b141b732452e2/man/NIRsoil.Rd (details); challenge: Fernandez Pierna & Dardenne (2008), Chemometrics and Intelligent Laboratory Systems 91, 94-98"
+  },
   "size_capped": false,
   "subsample_n_rows": null,
   "subsample_seed": null,
@@ -760,7 +767,7 @@
     "location": "https://github.com/cran/prospectr/blob/master/man/NIRsoil.Rd (description; checked at commit 1ec6dc5f239a103e5700e236a47b141b732452e2)",
     "verbatim": true
   },
-  "notes": "825 soil samples (618 train + 207 test of the 2006 challenge, merged). Targets partially missing (rows with all three missing dropped).",
+  "notes": "825 soil samples (618 train + 207 test of the 2006 challenge, merged). Targets partially missing (rows with all three missing dropped). The challenge's train/test flag is in split.parquet (columns train, split; load_split() in load.py); ExtraTrees, mean R2 over the three targets (each on its non-missing rows): random 5-fold 0.48, train -> test 0.46.",
   "miner": "m5_prob_mogp",
   "verification": {
     "timestamp": "2026-11-29T15:11:55+00:00",

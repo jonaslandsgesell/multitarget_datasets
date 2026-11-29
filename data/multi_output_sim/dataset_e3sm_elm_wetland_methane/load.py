@@ -82,17 +82,19 @@ TARGET_COLS = ["EM", "PR", "DF", "EB", "AR"]
 
 
 def parse(files):
-    xs = []
-    for f in ["190-elm-samples.csv", "50-elm-test-samples.csv"]:
+    xs, sp = [], []
+    for f, part in [("190-elm-samples.csv", "train"), ("50-elm-test-samples.csv", "test")]:
         d = pd.read_csv(files[f])
         d = d[~d["Parameter"].astype(str).str.strip().isin(["Min Val", "Maxval"])]  # drop the bounds rows
         xs.append(d.drop(columns=["Parameter"]))
+        sp.append(pd.DataFrame({"file": f, "split": part}, index=range(len(d))))
     X = pd.concat(xs, ignore_index=True).astype(float)
+    split = pd.concat(sp, ignore_index=True)  # authors' train / test files (the file a row comes from)
     X.columns = [" ".join(c.split()) for c in X.columns]  # collapse embedded newlines in names
     Y = pd.read_csv(files["train_CH-CHA.csv"])
     Y.columns = [c.strip() for c in Y.columns]
     assert len(X) == len(Y) == 240
-    return X, Y[TARGET_COLS]
+    return X, Y[TARGET_COLS], split
 
 
 def _fetch(url, name):
@@ -129,12 +131,14 @@ def _cap(X, Y, cap=100000, seed=0):
 
 def download_and_build():
     files = {name: _fetch(url, name) for url, name in URLS}
-    X, Y = parse(files)
+    X, Y, split = parse(files)
     Y = Y.astype(float)
     keep = Y.notna().any(axis=1).to_numpy()
     X = X.loc[keep].reset_index(drop=True)
     Y = Y.loc[keep].reset_index(drop=True)
-    n_full = len(Y)
+    n_full = len(Y)  # 240 rows, below the cap of 100,000
+    split = split.loc[keep].reset_index(drop=True)
+    split.to_parquet(HERE / "split.parquet", index=False)  # row-aligned with X and Y
     X, Y = _cap(X, Y)
     Y.columns = [f"target_{i}" for i in range(Y.shape[1])]
     X.to_parquet(HERE / "X.parquet", index=False)
@@ -144,6 +148,11 @@ def download_and_build():
 
 def load():
     return pd.read_parquet(HERE / "X.parquet"), pd.read_parquet(HERE / "Y.parquet")
+
+
+def load_split():
+    """Columns file (source file of the inputs), split (train / test of the authors); same row order as X and Y."""
+    return pd.read_parquet(HERE / "split.parquet")
 
 
 if __name__ == "__main__":

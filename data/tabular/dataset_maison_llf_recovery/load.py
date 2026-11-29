@@ -68,12 +68,29 @@ def download_and_build():
     # Rename Y to target_0..target_4
     Y.columns = [f"target_{i}" for i in range(len(TARGET_COLS))]
 
+    # groups: participant (18 x 56 days) and biweekly assessment window (4 per participant, 14 days each),
+    # from the source id columns; no rows are dropped, so the source row order is kept
+    window = df.groupby("participant")["clinical-timestamp"].rank(method="dense").astype(int)
+    groups = pd.DataFrame({"participant": df["participant"].astype(int), "window": window,
+                           "clinical_date": df["clinical-timestamp"].astype(str), "date": df["timestamp"].astype(str)})
+
     X.to_parquet(DATA_DIR / "X.parquet", index=False)
     Y.to_parquet(DATA_DIR / "Y.parquet", index=False)
+    groups.to_parquet(DATA_DIR / "groups.parquet", index=False)  # row-aligned with X and Y
     print(f"Built X {X.shape} and Y {Y.shape}")
     return X, Y
 
 
+def load_groups():
+    """Columns participant, window (1-4, biweekly assessment window of the participant), clinical_date, date;
+    same row order as X and Y."""
+    import pandas as pd
+    return pd.read_parquet(DATA_DIR / "groups.parquet")
+
+
 if __name__ == "__main__":
+    import sys
+    if "--build" in sys.argv:
+        download_and_build()
     X, Y = load()
     print(f"X: {X.shape}, Y: {Y.shape}")

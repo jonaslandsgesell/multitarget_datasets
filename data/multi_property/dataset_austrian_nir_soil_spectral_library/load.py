@@ -159,7 +159,18 @@ def build(paths):
     bands = [c for c in d.columns if c.replace(".0", "").isdigit()]
     X = d[["Sampling_depth_from", "Sampling_depth_to"] + bands].apply(pd.to_numeric, errors="coerce").astype(float)
     X.columns = ["Sampling_depth_from", "Sampling_depth_to"] + [str(int(float(c))) for c in bands]
-    return X, d[TARGET_COLS]
+    groups = pd.DataFrame({"site": d["Experiment_number"].map(_site_id), "zip_code": pd.to_numeric(d["Zip_code"], errors="coerce")})
+    groups["experiment_prefix"] = groups["site"].str.split("_").str[0]
+    return X, d[TARGET_COLS], groups
+
+
+def _site_id(v):
+    """Experiment_number as a string id ('5_12', '572'; the xlsx stores plain numbers as floats)."""
+    if v is None or (isinstance(v, float) and np.isnan(v)):
+        return None
+    if isinstance(v, float):
+        return str(int(v)) if v == int(v) else str(v)
+    return str(v).strip()
 
 
 def download_and_build():
@@ -171,21 +182,22 @@ def download_and_build():
             _fetch(url, p)
         paths[fn] = p
         shas[url] = _sha256(p)
-    X, Yr = build(paths)
+    X, Yr, groups = build(paths)
     Yr = Yr[TARGET_COLS].apply(pd.to_numeric, errors="coerce").astype(float)
     keep = Yr.notna().any(axis=1).to_numpy()
-    X, Yr = X.loc[keep], Yr.loc[keep]
+    X, Yr, groups = X.loc[keep], Yr.loc[keep], groups.loc[keep]
     n_obs = len(X)
     capped = n_obs > 100000
     if capped:
         idx = np.sort(np.random.default_rng(0).choice(n_obs, 100000, replace=False))
-        X, Yr = X.iloc[idx], Yr.iloc[idx]
+        X, Yr, groups = X.iloc[idx], Yr.iloc[idx], groups.iloc[idx]
     X = X.reset_index(drop=True)
     Y = Yr.reset_index(drop=True)
     Y.columns = [f"target_{i}" for i in range(Y.shape[1])]
     X.columns = [str(c) for c in X.columns]
     X.to_parquet(HERE / "X.parquet", index=False)
     Y.to_parquet(HERE / "Y.parquet", index=False)
+    groups.reset_index(drop=True).to_parquet(HERE / "groups.parquet", index=False)  # row-aligned with X and Y
     info = {"n_observations": n_obs, "size_capped": capped, "sha256": shas,
             "feature_cols": list(X.columns), "target_cols": TARGET_COLS, "drop_cols": DROP_COLS}
     return X, Y, info
@@ -193,6 +205,11 @@ def download_and_build():
 
 def load():
     return pd.read_parquet(HERE / "X.parquet"), pd.read_parquet(HERE / "Y.parquet")
+
+
+def load_groups():
+    """Columns site (source Experiment_number = sampling site), zip_code, experiment_prefix; same row order as X and Y."""
+    return pd.read_parquet(HERE / "groups.parquet")
 
 
 if __name__ == "__main__":

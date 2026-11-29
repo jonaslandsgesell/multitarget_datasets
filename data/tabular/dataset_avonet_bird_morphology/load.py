@@ -203,22 +203,27 @@ def prepare(df: pd.DataFrame) -> pd.DataFrame:
 
 # ---------------------------------------------------------------- targets / features
 def parse(paths):
-    df = prepare(read(paths))
+    raw = read(paths)
+    df = prepare(raw)
     df.columns = [str(c) for c in df.columns]
     Y = df[TARGET_COLS]
     X = df[FEATURE_COLS] if FEATURE_COLS is not None else df.drop(columns=TARGET_COLS + DROP_COLS)
-    return X, Y
+    # groups: taxonomy (BirdLife) of each species, same rows as prepare() keeps; not features
+    g = raw.dropna(subset=TARGETS).reset_index(drop=True)
+    groups = pd.DataFrame({"family": g["Family1"], "order": g["Order1"], "species": g["Species1"]}).astype("string")
+    return X, Y, groups
 
 
 def download_and_build(out_dir=None):
     out = Path(out_dir) if out_dir else HERE
     out.mkdir(parents=True, exist_ok=True)
     paths = download()
-    X, Y = parse(paths)
+    X, Y, groups = parse(paths)
     X = X.reset_index(drop=True)
     Y = Y.reset_index(drop=True).apply(pd.to_numeric, errors="coerce").astype(float)
     keep = Y.notna().any(axis=1).to_numpy()
     X, Y = X.loc[keep].reset_index(drop=True), Y.loc[keep].reset_index(drop=True)
+    groups = groups.loc[keep].reset_index(drop=True)
     target_cols = [str(c) for c in Y.columns]
     Y.columns = [f"target_{i}" for i in range(Y.shape[1])]
     X.columns = [str(c) for c in X.columns]
@@ -227,8 +232,10 @@ def download_and_build(out_dir=None):
     if capped:
         idx = np.sort(np.random.default_rng(CAP_SEED).choice(n_obs, SIZE_CAP, replace=False))
         X, Y = X.iloc[idx].reset_index(drop=True), Y.iloc[idx].reset_index(drop=True)
+        groups = groups.iloc[idx].reset_index(drop=True)
     X.to_parquet(out / "X.parquet", index=False)
     Y.to_parquet(out / "Y.parquet", index=False)
+    groups.to_parquet(out / "groups.parquet", index=False)  # row-aligned with X and Y
     info = {"n_observations": n_obs, "size_capped": capped, "target_cols": target_cols,
             "feature_cols": list(X.columns), "sha256": {p.name: sha256(p) for p in paths}}
     return X, Y, info
@@ -237,6 +244,12 @@ def download_and_build(out_dir=None):
 def load(out_dir=None):
     d = Path(out_dir) if out_dir else HERE
     return pd.read_parquet(d / "X.parquet"), pd.read_parquet(d / "Y.parquet")
+
+
+def load_groups(out_dir=None):
+    """Columns family, order, species (BirdLife taxonomy); same row order as X and Y."""
+    d = Path(out_dir) if out_dir else HERE
+    return pd.read_parquet(d / "groups.parquet")
 
 
 if __name__ == "__main__":

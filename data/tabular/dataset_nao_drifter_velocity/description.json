@@ -25,6 +25,15 @@
   "drop_cols": [
     "id"
   ],
+  "groups": {
+    "file": "groups.parquet",
+    "column": "drifter",
+    "basis": "source",
+    "n_groups": 2594,
+    "meaning": "GDP drifter (buoy) id from the source column 'id', same random subsample as X and Y; 2594 drifters in the stored 100,000 rows, 1-308 rows (median 27) per drifter",
+    "quote": "To compare the models we randomly split the dataset, keeping each individual buoy record within the same set. We put 10% of records into the test set, 9% of the records into the validation set, and 81% into the training set.",
+    "location": "arXiv:2106.03823 (O'Malley et al.), Sec. 4.3"
+  },
   "size_capped": true,
   "subsample_n_rows": 100000,
   "subsample_seed": 0,
@@ -68,7 +77,7 @@
     "quote": "For the model output, we seek to predict two-dimensional oceanic near-surface velocities as functions of global remotely-sensed climate data. ... [Zenodo:] u, v: The velocities of the drifters (m/s).",
     "location": "https://arxiv.org/html/2106.03823 Section 4.1 (Data); https://zenodo.org/record/5644972 description"
   },
-  "notes": "Daily drogued-drifter observations in the North Atlantic 1992-2019; 414,697 rows -> 100k random subsample. Data origin (arXiv:2106.03823, Sec. 4.1): drifter positions and velocities from NOAA's Global Drifter Program (quality-controlled 6-hourly product, low-pass filtered to daily); geostrophic velocity from CMEMS SEALEVEL_GLO_PHY_L4_REP_OBSERVATIONS_008_047 and wind stress / wind speed from CMEMS WIND_GLO_WIND_L4_REP_OBSERVATIONS_012_006, interpolated to the drifter locations. Rows of one drifter are temporally and spatially dependent (successive days): the paper splits by drifter ('we randomly split the dataset, keeping each individual buoy record within the same set', Sec. 4.3); a random row split is far too optimistic. The drifter id is not a feature.",
+  "notes": "Daily drogued-drifter observations in the North Atlantic 1992-2019; 414,697 rows -> 100k random subsample. Data origin (arXiv:2106.03823, Sec. 4.1): drifter positions and velocities from NOAA's Global Drifter Program (quality-controlled 6-hourly product, low-pass filtered to daily); geostrophic velocity from CMEMS SEALEVEL_GLO_PHY_L4_REP_OBSERVATIONS_008_047 and wind stress / wind speed from CMEMS WIND_GLO_WIND_L4_REP_OBSERVATIONS_012_006, interpolated to the drifter locations. Rows of one drifter are temporally and spatially dependent (successive days): the paper splits by drifter ('we randomly split the dataset, keeping each individual buoy record within the same set', Sec. 4.3); a random row split is far too optimistic. The drifter id is not a feature. Split by drifter (groups.parquet, load_groups() in load.py). ExtraTrees, mean R2 over u and v on whole drifters drawn at random up to 4016 rows (111 drifters): random 5-fold 0.44, GroupKFold over drifters 0.38.",
   "miner": "m5_prob_mogp",
   "verification": {
     "timestamp": "2026-11-26T22:34:31+00:00",

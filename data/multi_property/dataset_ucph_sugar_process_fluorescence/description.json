@@ -4031,8 +4031,10 @@
   "groups": {
     "file": "groups.parquet",
     "column": "block",
+    "basis": "structure",
     "n_groups": 14,
-    "meaning": "week of the campaign (7-day blocks from 1995-10-02 to 1996-01-04, 10-21 consecutive shifts each); columns date and shift give the time order of the rows"
+    "meaning": "week of the campaign (7-day blocks from 1995-10-02 to 1996-01-04, 10-21 consecutive shifts each); columns date and shift give the time order of the rows",
+    "source_protocol": "Set by the curators. Bro (1999) fits without a test set and, with lagged data, on the first 50 or 150 samples in time."
   },
   "size_capped": false,
   "subsample_n_rows": null,

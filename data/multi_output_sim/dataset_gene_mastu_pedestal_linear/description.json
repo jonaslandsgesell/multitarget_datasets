@@ -43,6 +43,15 @@
     "omn_i",
     "omt_i"
   ],
+  "groups": {
+    "file": "groups.parquet",
+    "column": "sample_id",
+    "basis": "source",
+    "n_groups": 115,
+    "meaning": "the source's sample_id (string of 5 '-'-joined equilibrium parameters): one MAST-U pedestal equilibrium, simulated at 6 radial positions x0 (extra column) and a scan of kymin; 52-100 rows per group (median 65), contiguous in file order",
+    "quote": "All data points from the same HELENA sample are assigned to the same subset (training, validation or test), which guarantees that no equilibrium contributes simultaneously to multiple subsets.",
+    "location": "arXiv:2608.25945v1, section 'Training setup' (paper: 123 equilibria, 86/12/25; the Zenodo file holds 115 sample_id values and no subset column)"
+  },
   "size_capped": false,
   "subsample_n_rows": null,
   "subsample_seed": null,
@@ -74,13 +83,21 @@
       "arxiv_id": null,
       "doi": "10.5281/zenodo.21937872",
       "url": "https://zenodo.org/records/21937872"
+    },
+    {
+      "title": "Machine learning methods for modelling local, linear gyrokinetic simulations of MAST-U pedestal turbulence",
+      "authors": "A. Niemel\u00e4, D. Jordan, A. J\u00e4rvinen, A. Bruncrona, A. Kit, L. Frassinetti, D. Hatch, L. Leppin, S. Saarelma et al.",
+      "year": 2026,
+      "arxiv_id": "2608.25945",
+      "doi": null,
+      "url": "https://arxiv.org/abs/2608.25945"
     }
   ],
   "target_provenance": {
     "quote": "The true GENE outputs included in the dataset are the linear growth rate gamma, real frequency omega, and the transport ratios D_e/Chi_e and Chi_i/Chi_e. ... The MH-MLP predicts gamma, omega, D_e/Chi_e, and Chi_i/Chi_e. [GENE-NN README, 'Predicted targets':] The multi-head MLP model predicts: gamma | Linear growth rate; omega | Real mode frequency; Chi_i/Chi_e | Ratio of ion to electron heat diffusivity; D_e/Chi_e | Ratio of electron particle diffusivity to electron heat diffusivity. [GENE-NN model/MAST_U/MH_MLP/model_config.json:] \"target_cols\": [\"gamma\", \"omega\", \"Chi_i/Chi_e\", \"D_e/Chi_e\"]",
     "location": "https://zenodo.org/records/21937872 (record description); https://github.com/DIGIfusion/GENE-NN (README 'Predicted targets', model/MAST_U/MH_MLP/model_config.json)"
   },
-  "notes": "7434 flux-tube simulations; rows sharing sample_id come from the same pedestal equilibrium at different x0/kymin (group structure; sample_id dropped but rows kept in file order).",
+  "notes": "7434 flux-tube simulations; rows sharing sample_id come from the same pedestal equilibrium at different x0/kymin (group structure; sample_id dropped but rows kept in file order). Rows of one pedestal equilibrium are grouped by sample_id in groups.parquet (load_groups() in load.py). ExtraTrees on 3,969 rows (61 equilibria), mean R2 over the 4 targets: random 5-fold 0.846, GroupKFold over sample_id 0.769.",
   "miner": "m6_process_energy_repo",
   "verification": {
     "timestamp": "2026-11-27T17:23:14+00:00",

@@ -3,7 +3,7 @@
 load() -> (X, Y) from local parquets; download_and_build() re-downloads and rebuilds.
 Only stdlib + numpy/pandas/pyarrow.
 """
-import csv, hashlib, io, json, re, urllib.request, zipfile, gzip
+import csv, hashlib, io, json, re, sys, urllib.request, zipfile, gzip
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -200,12 +200,25 @@ def build_frame(frames):
     return df
 
 
+GROUP_COLS = ["specimen_id", "axial_region", "theta", "acquisition", "location_id", "control_setting_id"]
+
+
+def _hierarchy():
+    """data/measurement_hierarchy.csv of the same zip: same row order as data/acquisitions.csv."""
+    p = ROOT / "downloads" / SPEC["slug"] / SPEC["filenames"][0]
+    with zipfile.ZipFile(p) as z:
+        return pd.read_csv(io.BytesIO(z.read("data/measurement_hierarchy.csv")))
+
+
 def download_and_build():
     df = build_frame(_raw_frames())
+    groups = _hierarchy()[GROUP_COLS]
+    assert len(groups) == len(df)
     tcols, dcols = SPEC["target_cols"], SPEC["drop_cols"]
     Y = df[tcols].apply(pd.to_numeric, errors="coerce").astype(float)
     keep = Y.notna().any(axis=1)
     df, Y = df.loc[keep].reset_index(drop=True), Y.loc[keep].reset_index(drop=True)
+    groups = groups.loc[keep.to_numpy()].reset_index(drop=True)
     X = df.drop(columns=tcols + dcols)
     n_obs = len(X)
     cap = SPEC.get("cap", 100000)
@@ -213,9 +226,11 @@ def download_and_build():
         idx = np.random.RandomState(0).choice(n_obs, cap, replace=False)
         idx.sort()
         X, Y = X.iloc[idx].reset_index(drop=True), Y.iloc[idx].reset_index(drop=True)
+        groups = groups.iloc[idx].reset_index(drop=True)
     Y.columns = [f"target_{i}" for i in range(len(tcols))]
     X.to_parquet(HERE / "X.parquet", index=False)
     Y.to_parquet(HERE / "Y.parquet", index=False)
+    groups.to_parquet(HERE / "groups.parquet", index=False)  # row-aligned with X and Y
     return X, Y, n_obs
 
 
@@ -223,8 +238,14 @@ def load():
     return pd.read_parquet(HERE / "X.parquet"), pd.read_parquet(HERE / "Y.parquet")
 
 
+def load_groups():
+    """Columns specimen_id (68 specimens, 36 rows each), axial_region, theta, acquisition, location_id,
+    control_setting_id (from the source's measurement_hierarchy.csv); same row order as X and Y."""
+    return pd.read_parquet(HERE / "groups.parquet")
+
+
 if __name__ == "__main__":
-    if not (HERE / "X.parquet").exists():
+    if "--build" in sys.argv or not (HERE / "X.parquet").exists():
         download_and_build()
     X, Y = load()
     print("X", X.shape, "Y", Y.shape)

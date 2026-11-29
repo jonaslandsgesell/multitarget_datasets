@@ -61,6 +61,14 @@
     "Tail.Length",
     "Mass"
   ],
+  "groups": {
+    "file": "groups.parquet",
+    "column": "family",
+    "basis": "structure",
+    "n_groups": 243,
+    "meaning": "BirdLife family of the species (source column Family1, not a feature); 243 families with 1-449 species each (median 12); columns order (Order1, 36 orders) and species (Species1, one row per species)",
+    "source_protocol": "Tobias et al. (2022) and the authors' analysis code (ELECode) are descriptive and define no train/test protocol."
+  },
   "size_capped": false,
   "subsample_n_rows": null,
   "subsample_seed": null,
@@ -107,7 +115,7 @@
     "location": "https://onlinelibrary.wiley.com/doi/10.1111/ele.13898 (section 'Macroecological patterns of trait variation', Figure 6; checked in the CC BY repository copy https://pure-oai.bham.ac.uk/ws/files/162041938/Tobias_et_al_2022_AVONET.pdf)",
     "verbatim": true
   },
-  "notes": "Targets follow Tobias et al. (2022), Figure 6, which plots exactly these three traits against geography (latitude, vegetation) and lifestyle/diet, all of which are features here. Difference: Figure 6 shows tarsus and beak length relative to body mass (residuals of log length on log mass); here they are the raw values, and Mass is not used. The paper is descriptive ('rather than testing particular hypotheses') and defines no predictive task. Phylogeny makes rows dependent: a group split by family is the honest evaluation.",
+  "notes": "Targets follow Tobias et al. (2022), Figure 6, which plots exactly these three traits against geography (latitude, vegetation) and lifestyle/diet, all of which are features here. Difference: Figure 6 shows tarsus and beak length relative to body mass (residuals of log length on log mass); here they are the raw values, and Mass is not used. The paper is descriptive ('rather than testing particular hypotheses') and defines no predictive task. Phylogeny makes rows dependent: a group split by family is the honest evaluation. Group split by family: groups.parquet, load_groups() in load.py. ExtraTrees, mean R2 over the 3 targets on 4000 random rows: random 5-fold 0.33, GroupKFold over families 0.01.",
   "found_via": {
     "route": "imported from MT_ScoringBench_Datasets (datasets.json entry 'figshare/avonet', commit a3fbbcb); targets declared by the paper there",
     "paper": "Ahmad, Wanghe, Jialing, Blanco Gonzalez, Syms, Strelnikov, Bosso & Mao (2025), Climate-driven morphological variation in passerine birds, Global Ecology and Biogeography 34(11), doi:10.1111/geb.70164; data: Tobias et al. (2022), AVONET, Ecology Letters 25:581",

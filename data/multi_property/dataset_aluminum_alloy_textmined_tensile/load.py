@@ -15,6 +15,7 @@ import numpy as np
 import pandas as pd
 
 import re
+import sys
 
 # --- resilient downloads (added for reproducibility): retries with backoff on timeouts/5xx, and CRAN current<->Archive fallback ---
 import time as _time
@@ -118,16 +119,19 @@ def _build(paths):
     X["temper"] = d["temper"].astype("string")
     X["flag_special_processing"] = d["flag"].astype(str).str.upper().map({"TRUE": 1.0, "FALSE": 0.0})
     X["flag_note"] = d["flag_note"].astype("string")
-    return X, _make_Y(d)
+    # groups: the journal article each row was text-mined from (column doi); not a feature
+    groups = pd.DataFrame({"doi": d["doi"].astype(str).str.strip().to_numpy()}).astype("string")
+    return X, _make_Y(d), groups
 
 
 def download_and_build():
     paths = _fetch()
-    X, Y = _build(paths)
+    X, Y, groups = _build(paths)
     X = X.reset_index(drop=True)
     Y = Y.reset_index(drop=True)
     X.to_parquet(HERE / "X.parquet", index=False)
     Y.to_parquet(HERE / "Y.parquet", index=False)
+    groups.to_parquet(HERE / "groups.parquet", index=False)  # row-aligned with X and Y (same filter, no subsample)
     return X, Y
 
 
@@ -135,8 +139,15 @@ def load():
     return pd.read_parquet(HERE / "X.parquet"), pd.read_parquet(HERE / "Y.parquet")
 
 
+def load_groups():
+    """Column doi (source journal article of the row); same row order as X and Y."""
+    return pd.read_parquet(HERE / "groups.parquet")
+
+
 if __name__ == "__main__":
-    if (HERE / "X.parquet").exists() and (HERE / "Y.parquet").exists():
+    if "--build" in sys.argv:
+        X, Y = download_and_build()
+    elif (HERE / "X.parquet").exists() and (HERE / "Y.parquet").exists():
         X, Y = load()
     else:
         X, Y = download_and_build()
