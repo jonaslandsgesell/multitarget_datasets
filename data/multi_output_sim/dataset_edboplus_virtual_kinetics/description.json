@@ -5,7 +5,7 @@
   "task_family": "multi_output_sim",
   "n_observations": 480,
   "n_rows": 480,
-  "d_x": 8,
+  "d_x": 7,
   "d_y": 2,
   "target_cols": [
     "P",
@@ -15,13 +15,13 @@
     "Temperature",
     "Volume",
     "D",
-    "SM1",
     "SM2",
     "W",
     "Mixing",
     "Time"
   ],
   "drop_cols": [
+    "SM1",
     "SM1B",
     "SM2B",
     "SM3B",
@@ -47,9 +47,10 @@
     "file_format": "csv",
     "parse_steps": [
       "pd.read_csv(data.csv)",
-      "X = Temperature, Volume, D, SM1, SM2, W, Mixing, Time (reaction conditions)",
+      "X = Temperature, Volume, D, SM2, W, Mixing, Time (reaction conditions; the authors' 1_benchmark.py columns_regression without WB)",
+      "Dropped SM1: constant 1.0 in all 480 rows (no information); the authors' benchmark script does not use it either.",
       "Y = P (product, maximise), I1 (impurity, minimise) as declared objectives",
-      "Dropped other simulated outcome concentrations SM1B, SM2B, SM3B, WB, I2, I3, I4 (non-target outcomes; mass-balance-linked to the targets -> leakage). Note: the paper's benchmark script also feeds WB as a regressor; we drop it as it is an outcome."
+      "Dropped other simulated outcome concentrations SM1B, SM2B, SM3B, WB, I2, I3, I4 (non-target outcomes; mass-balance-linked to the targets -> leakage). Note: the paper's benchmark script also feeds WB as a regressor; we drop it as it is an outcome (remaining water: it falls with Time at fixed conditions, and the water consumed W - WB correlates 0.98 with I2 and 0.63 with the target I1)."
     ]
   },
   "license": "MIT (repository LICENSE)",
@@ -76,8 +77,8 @@
   "provenance_tier": "B",
   "miner": "m7_moo_realworld",
   "verification": {
-    "timestamp": "2026-11-26T23:04:57+00:00",
-    "verifier": "tools/verify_dataset.py",
+    "timestamp": "2026-11-27T17:13:12+00:00",
+    "verifier": "scripts/verify_dataset.py",
     "passed": true,
     "errors": [],
     "warnings": [],
@@ -86,7 +87,7 @@
       "max_abs_target_corr": 0.22614,
       "y_fingerprint": "55fa8cecc560c05c",
       "n_rows": 480,
-      "d_x": 8,
+      "d_x": 7,
       "d_y": 2,
       "per_target": {
         "target_0": {
@@ -102,8 +103,8 @@
         "target_0": "float64",
         "target_1": "float64"
       },
-      "shape_fingerprint": "480x8+2",
-      "content_hash_X": "c0078a1ca32fb3ef",
+      "shape_fingerprint": "480x7+2",
+      "content_hash_X": "bd85e3991581b8b8",
       "content_hash_Y": "5c089f3f71f6d6f6"
     }
   },

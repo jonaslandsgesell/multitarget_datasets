@@ -5,14 +5,13 @@
   "task_family": "tabular",
   "n_observations": 36733,
   "n_rows": 36733,
-  "d_x": 10,
+  "d_x": 9,
   "d_y": 2,
   "target_cols": [
     "CO",
     "NOX"
   ],
   "feature_cols": [
-    "year",
     "AT",
     "AP",
     "AH",
@@ -23,7 +22,16 @@
     "TEY",
     "CDP"
   ],
-  "drop_cols": [],
+  "drop_cols": [
+    "year (split column, see split.parquet)"
+  ],
+  "split": {
+    "file": "split.parquet",
+    "column": "split",
+    "protocol": "2011-2012 train (15039 rows), 2013 validation (7152 rows), 2014-2015 test (14542 rows)",
+    "quote": "Kindly follow the protocol mentioned in the paper (using the first three years' data for training/ cross-validation and the last two for testing) for reproducibility and comparability of works.",
+    "location": "https://archive.ics.uci.edu/dataset/551 (Dataset information); Kaya et al. 2019, Section 4.1 (years of the validation part as supplied by the manual review)"
+  },
   "size_capped": false,
   "subsample_n_rows": null,
   "subsample_seed": null,
@@ -38,31 +46,41 @@
     "file_format": "zip > 5 csv files (gt_2011..gt_2015.csv, header row)",
     "parse_steps": [
       "read each zip member gt_<year>.csv with pd.read_csv (default args)",
-      "insert column 'year' from file name (documented train/test protocol is by year)",
+      "insert column 'year' from file name (only used for the split)",
       "concatenate 2011..2015 in order",
-      "targets = CO, NOX; features = year, AT, AP, AH, AFDP, GTEP, TIT, TAT, TEY, CDP"
+      "targets = CO, NOX; features = AT, AP, AH, AFDP, GTEP, TIT, TAT, TEY, CDP",
+      "split.parquet = year + split (2011-2012 train, 2013 validation, 2014-2015 test), row-aligned with X and Y"
     ]
   },
   "license": "CC BY 4.0 (UCI)",
   "source_papers": [
     {
       "title": "Predicting CO and NOx emissions from gas turbines: novel data and a benchmark PEMS",
-      "authors": "H. Kaya, P. Tufekci, E. Uzun",
+      "authors": "H. Kaya, P. T\u00fcfekci, E. Uzun",
       "year": 2019,
       "arxiv_id": null,
       "doi": "10.3906/elk-1807-87",
+      "url": "https://journals.tubitak.gov.tr/elektrik/vol27/iss6/53/"
+    },
+    {
+      "title": "Gas Turbine CO and NOx Emission Data Set (UCI 551)",
+      "authors": "UCI lists no creators; data of Kaya et al. 2019",
+      "year": 2019,
+      "arxiv_id": null,
+      "doi": "10.24432/C5WC95",
       "url": "https://archive.ics.uci.edu/dataset/551"
     }
   ],
   "target_provenance": {
-    "quote": "The dataset contains 36733 instances of 11 sensor measures aggregated over one hour ... from a gas turbine ... for the purpose of studying flue gas emissions, namely CO and NOx (NO + NO2).",
-    "location": "https://archive.ics.uci.edu/dataset/551 (Dataset information); Kaya et al. 2019 predict CO and NOx from the other measurements"
+    "quote": "\"we introduce a novel PEMS dataset collected over five years from a gas turbine for the predictive modeling of the CO and NOx emissions\"; Section 3: \"two target variables\" (CO, NOx), nine inputs incl. TEY (Table 1).",
+    "location": "Kaya, T\u00fcfekci, Uzun 2019, doi:10.3906/elk-1807-87 (Abstract; Section 3; Table 1; protocol Section 4.1); UCI 551 description",
+    "verbatim": true
   },
-  "notes": "Hourly real plant data. TEY (turbine energy yield) is kept as a feature, as in the PEMS paper (UCI notes it may alternatively be used as a single target, but the dataset's stated purpose is CO and NOx). Rows chronological; 'year' added from file names.",
+  "notes": "Hourly real plant data, rows in chronological order. TEY (turbine energy yield) is kept as a feature, as in the PEMS paper (UCI notes it may alternatively be used as a single target, but the dataset's stated purpose is CO and NOx). 'year' (from the file names) is not a feature; it defines the creators' split in split.parquet, which is the standard split of this dataset (load_split() in load.py). The split is a real distribution shift: mean NOx is 67.6-70.0 in 2011-2013 and 59.9-60.1 in 2014-2015. ExtraTrees on the nine features, R2 for CO / NOx: random 60/40 split 0.79 / 0.88, 2011-2013 -> 2014-2015 0.60 / -0.33. The paper models CO and NOx separately.",
   "miner": "m3_engineering_sim",
   "verification": {
-    "timestamp": "2026-11-26T22:33:16+00:00",
-    "verifier": "tools/verify_dataset.py",
+    "timestamp": "2026-11-29T10:05:01+00:00",
+    "verifier": "scripts/verify_dataset.py",
     "passed": true,
     "errors": [],
     "warnings": [],
@@ -71,7 +89,7 @@
       "max_abs_target_corr": 0.34061,
       "y_fingerprint": "ad038d357633e4e2",
       "n_rows": 36733,
-      "d_x": 10,
+      "d_x": 9,
       "d_y": 2,
       "per_target": {
         "target_0": {
@@ -87,14 +105,14 @@
         "target_0": "float64",
         "target_1": "float64"
       },
-      "shape_fingerprint": "36733x10+2",
-      "content_hash_X": "c03f9fc2ac75d7f1",
+      "shape_fingerprint": "36733x9+2",
+      "content_hash_X": "98812d7955001df2",
       "content_hash_Y": "0678e839889b0e89"
     }
   },
   "provenance_tier": "A",
   "audit_status": "ok_A",
-  "audit_note": "UCI 551: data collected 'for the purpose of studying flue gas emissions, namely CO and NOx'; Kaya et al. 2019 (creators) predict CO and NOx.",
+  "audit_note": "UCI 551: data collected 'for the purpose of studying flue gas emissions, namely CO and NOx'; Kaya et al. 2019 (creators) introduce it 'for the predictive modeling of the CO and NOx emissions' (abstract, checked). Full text not accessible automatically: 'two target variables', Table 1 and Section 4.1 are quoted from the manual review. UCI sets no target role (all columns 'Feature').",
   "found_via": {
     "route": "paper-first search by m3_engineering_sim (ledger source_paper: Kaya et al. 2019); data at https://archive.ics.uci.edu/dataset/551",
     "paper": "Predicting CO and NOx emissions from gas turbines: novel data and a benchmark PEMS (10.3906/elk-1807-87)",

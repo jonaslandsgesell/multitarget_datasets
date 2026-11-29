@@ -3,7 +3,7 @@
 Sources:
   Zenodo 17943110 (CC0 1.0):
     https://zenodo.org/api/records/17943110/files/maison-llf-features.csv/content
-  Paper: Boursi et al. 2026, arXiv:2608.23531
+  Paper: Ray, Mishra, Abedi, Chu, Ahmad & Khan 2026, arXiv:2608.23531; data paper: Abedi, Chu & Khan 2025, Sci Data, doi:10.1038/s41597-025-05069-7
 
 5 targets: SIS, OHS, OKS, TUG, ChairStand (clinical outcomes predicted from daily sensor features).
 1008 participant-day instances, 46 sensor features, 5 clinical targets.

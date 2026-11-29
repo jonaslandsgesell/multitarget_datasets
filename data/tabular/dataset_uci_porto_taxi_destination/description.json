@@ -47,36 +47,44 @@
   "license": "CC BY 4.0",
   "source_papers": [
     {
-      "title": "Predicting taxi-passenger demand using streaming data",
-      "authors": "Moreira-Matias, Gama, Ferreira, Mendes-Moreira, Damas",
-      "year": 2013,
-      "arxiv_id": null,
-      "doi": "10.1109/TITS.2013.2262376",
-      "url": null
+      "title": "Artificial Neural Networks Applied to Taxi Destination Prediction",
+      "authors": "A. de Br\u00e9bisson, \u00c9. Simon, A. Auvolat, P. Vincent, Y. Bengio",
+      "year": 2015,
+      "arxiv_id": "1508.00021",
+      "doi": null,
+      "url": "https://arxiv.org/abs/1508.00021"
+    },
+    {
+      "title": "(Blue) Taxi Destination and Trip Time Prediction from Partial Trajectories",
+      "authors": "H. T. Lam, E. Diaz-Aviles, A. Pascale, Y. Gkoufas, B. Chen",
+      "year": 2015,
+      "arxiv_id": "1509.05257",
+      "doi": null,
+      "url": "https://arxiv.org/abs/1509.05257"
     },
     {
       "title": "Taxi Service Trajectory - Prediction Challenge, ECML PKDD 2015 (UCI 339)",
-      "authors": "UCI",
+      "authors": "L. Moreira-Matias, M. Ferreira, J. Mendes-Moreira, L. L., J. J.",
       "year": 2015,
       "arxiv_id": null,
       "doi": "10.24432/C55W25",
-      "url": null
+      "url": "https://archive.ics.uci.edu/dataset/339"
     }
   ],
   "target_provenance": {
-    "quote": "The ECML/PKDD 2015 Discovery Challenge on this data asks for the destination of a trip, i.e. the last GPS point of its trajectory (latitude, longitude).",
-    "location": "http://www.geolink.pt/ecmlpkdd2015-challenge/ (offline on 2026-11-27); https://archive.ics.uci.edu/dataset/339",
+    "quote": "UCI POLYLINE: \"The last list item corresponds to the trip's destination while the first one represents its start.\" ECML/PKDD 2015 challenge: \"predicting the destinations (latitude and longitude) of taxi trips based on initial partial trajectories\" (de Br\u00e9bisson et al. 2015). We predict the destination from the pickup point, time and call type only.",
+    "location": "https://archive.ics.uci.edu/dataset/339 (POLYLINE); arXiv:1508.00021 (Introduction); challenge page geolink.pt offline",
     "verbatim": false
   },
-  "notes": "Porto taxis 2013-2014; destination = last GPS point of the trajectory, the target of the ECML/PKDD 2015 challenge; features: pickup point, time, call type.",
+  "notes": "Porto taxis, 2013-07-01 to 2014-06-30; destination = last GPS point of the trajectory, the target of the ECML/PKDD 2015 challenge; features: pickup point, time, call type. Same targets as the challenge, but a different, harder and more multimodal task: the challenge gives the initial partial trajectory plus taxi ID, client or taxi stand ID and time; here only the pickup point, time and call type are inputs. month, weekday and hour are taken from the Unix timestamp in UTC (Porto is UTC+1 in summer). n_observations counts the filtered sample of 600,000 trips, not all 1,710,671 trips.",
   "found_via": {
     "route": "imported from MT_ScoringBench_Datasets (datasets.json entry 'uci/porto_taxi', commit a3fbbcb); targets declared by the paper there",
-    "paper": "Moreira-Matias et al. (2013), IEEE T-ITS; ECML/PKDD 2015 Discovery Challenge",
+    "paper": "ECML/PKDD 2015 Discovery Challenge (the import entry cited Moreira-Matias et al. 2013, 'Predicting taxi-passenger demand using streaming data', which is about demand, not destinations; replaced)",
     "query": null
   },
   "provenance_tier": "A",
-  "audit_status": "imported_not_audited",
-  "audit_note": "Tier A assigned at import from the MT_ScoringBench entry (targets_declared_by=paper) and its notes; not re-audited by the independent provenance audit (provenance/audit.jsonl).",
+  "audit_status": "ok_A",
+  "audit_note": "UCI 339 (by the challenge organisers) defines the last POLYLINE point as the trip's destination, and the challenge target is its latitude and longitude (de Br\u00e9bisson et al. 2015, Introduction; Lam et al. 2015, abstract). Borderline: same targets, but our inputs are fewer than in the challenge; original challenge page offline.",
   "license_verified": {
     "status": "VERIFIED",
     "license": "CC BY 4.0",
@@ -90,7 +98,7 @@
   },
   "domain": "Transport & human activity",
   "verification": {
-    "timestamp": "2026-11-27T11:55:17+00:00",
+    "timestamp": "2026-11-29T10:21:46+00:00",
     "verifier": "scripts/verify_dataset.py",
     "passed": true,
     "errors": [],

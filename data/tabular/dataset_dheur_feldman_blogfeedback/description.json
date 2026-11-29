@@ -342,19 +342,19 @@
     }
   ],
   "target_provenance": {
-    "quote": "Feldman, Bates & Romano (2023) defined columns 60 and 280 (0-based, no header) as the two-dimensional response of this table; Dheur et al. (2025) reuse it unchanged (in the original UCI data column 280, comments in the next 24 h, is the only target).",
-    "location": "https://github.com/Vekteur/multi-output-conformal-regression/tree/6d40a669492ef1c7860568315796a99a895d9548 (get_data_feldman)",
-    "verbatim": false
+    "quote": "[Feldman, Bates & Romano, arXiv:2110.00816, Appendix B.2:] The real data sets originally contained a one-dimensional response, so we increase the target dimension by considering one of the features as a response variable instead. [Table 5: Information about the real data sets. Columns: Data Set Name | Number of Samples | p | d | Additional Response] blog_data | 52397 | 279 | 2 | The time between the blog post publication and base-time",
+    "location": "https://arxiv.org/abs/2110.00816 (Appendix B.2, Table 5); code: https://github.com/Shai128/mqr/blob/c0fae37ce03385947347b15e4630725abe9b6890/datasets/datasets.py (GetDataset; response_col_dict and get_real_data, lines 636-672: Y = (X[:, response_col], y), the promoted column is removed from X)",
+    "verbatim": true
   },
-  "notes": "Data and targets exactly as in Dheur et al.'s loader (get_data_feldman, commit 6d40a66): features are all non-target columns. Target pair (columns 60, 280; 0-based, no header) defined by Feldman et al. (2023); in the original UCI BlogFeedback data column 280 (comments in the next 24 h) is the only target.",
+  "notes": "BlogFeedback training file (blogData_train.csv, 52,397 rows), exactly as in Feldman et al.: Y = (column 60, the time between blog post publication and base time, promoted from the features; column 280, comments in the next 24 h, the original UCI response), X = the other 279 columns (0-based, no header). Matches Table 5 (52397, p = 279, d = 2). Downloaded from the Dheur et al. benchmark copy, identical targets.",
   "found_via": {
     "route": "imported from MT_ScoringBench_Datasets (datasets.json entry 'dheur/feldman_blog', commit a3fbbcb); targets declared by the paper there",
     "paper": "Feldman, Bates & Romano (2023), Calibrated multiple-output quantile regression with representation learning, JMLR 24; Dheur et al. (2025)",
     "query": null
   },
   "provenance_tier": "B",
-  "audit_status": "imported_not_audited",
-  "audit_note": "Tier B assigned at import from the MT_ScoringBench entry (targets_declared_by=paper) and its notes; not re-audited by the independent provenance audit (provenance/audit.jsonl).",
+  "audit_status": "ok_B",
+  "audit_note": "Manual review 2026-11-28: tier B: Feldman et al. (2023) use this table with exactly this two-dimensional response (Appendix B.2, Table 5; checked against their code).",
   "license_verified": {
     "status": "VERIFIED",
     "license": "MIT (repository LICENSE); original data: see LICENSE.txt",
@@ -368,7 +368,7 @@
   },
   "domain": "Transport & human activity",
   "verification": {
-    "timestamp": "2026-11-27T11:54:51+00:00",
+    "timestamp": "2026-11-28T16:39:17+00:00",
     "verifier": "scripts/verify_dataset.py",
     "passed": true,
     "errors": [],

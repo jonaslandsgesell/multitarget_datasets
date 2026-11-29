@@ -70,7 +70,7 @@ URLS = [
     "https://raw.githubusercontent.com/Vekteur/multi-output-conformal-regression/6d40a669492ef1c7860568315796a99a895d9548/data/del_barrio/calcofi.csv"
 ]
 NAMES = ["0_calcofi.csv"]  # local file names of the downloads
-TARGET_COLS = ["Salnty", "T_degC"]
+TARGET_COLS = ["T_degC", "Salnty"]  # del Barrio et al. (2024), Sec. 4.2.1: Y = (temperature, salinity), X = depth
 FEATURE_COLS = None  # None: every column that is neither a target nor in DROP_COLS
 DROP_COLS = []
 REDISTRIBUTION = "full"
@@ -184,6 +184,10 @@ def read(paths):
 def parse(paths):
     df = read(paths)
     df.columns = [str(c) for c in df.columns]
+    # del Barrio et al. (2024), Sec. 4.2.1 / Fig. 10: empty values dropped (n = 814,247), depth below
+    # 200 m (n = 505,829; the count matches Depthm < 200, not <= 200)
+    df = df.dropna(subset=["Depthm", "T_degC", "Salnty"])
+    df = df[df["Depthm"] < 200].reset_index(drop=True)
     Y = df[TARGET_COLS]
     X = df[FEATURE_COLS] if FEATURE_COLS is not None else df.drop(columns=TARGET_COLS + DROP_COLS)
     return X, Y

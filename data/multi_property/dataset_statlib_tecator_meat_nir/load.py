@@ -184,6 +184,8 @@ def read(paths):
 def parse(paths):
     df = read(paths)
     df.columns = [str(c) for c in df.columns]
+    # rows 1-215 (C, M, T) as in Chaouch & Laib (2013); rows 216-240 are the extrapolation sets E1 and E2
+    df = df.iloc[:215].reset_index(drop=True)
     Y = df[TARGET_COLS]
     X = df[FEATURE_COLS] if FEATURE_COLS is not None else df.drop(columns=TARGET_COLS + DROP_COLS)
     return X, Y

@@ -1,0 +1,40 @@
+Dropped datasets that need a grouped / blocked split (manual review, 2026-11-29)
+A random K-fold split puts rows of the same group into training and test. They were dropped for now; they can come back
+once the benchmark supports grouped splits (restore: git checkout 30422b2 -- data/<family>/dataset_<name>).
+Other reasons for dropping (licence, tier C, source quality) are not listed here and may apply in addition.
+
+R2 = mean over the targets, ExtraTrees, 5 folds: random = shuffled K-fold, blocks = contiguous K-fold in row order (up to 4000
+rows; contiguous blocks are only a rough stand-in for the real groups, and sorted files lower the value as well).
+
+dataset                                    random  blocks  group to split by
+
+# group structure known and block split clearly lower (19)
+zenodo_tallo_tree_allometry                  0.73    0.49  contributing study: reference_id (column of Tallo.csv)  [tabular]
+lnp_atlas_size_pdi_ee                        0.54    0.07  publication: paper_doi  [multi_property]
+steel_pp_metals_literature                   0.65    0.18  article: source_id  [multi_property]
+nuclear_creep_properties                     0.48   -0.03  article: Reference  [multi_property]
+lpbf_process_tensile                         0.89    0.38  article: author / Link to paper  [multi_property]
+mpea_borg_tensile                            0.44    0.26  article: REFERENCE doi  [multi_property]
+lipodb_liposome_physchem                     0.38    0.01  article: publication columns of the source  [multi_property]
+openml_mlr_ranger_rng                        0.67   -0.09  OpenML task: task_id  [tabular]
+teabiosens_tea_sensory                       0.21    0.01  tea blend: Sample code (30 blends, X constant within a blend)  [tabular]
+blasechem_black_tea_sensory                  0.72    0.14  grade x season (12 cells of 10 samples)  [tabular]
+soynam_purdue_yield_components               0.00   -0.14  strain (several plots / years per line)  [multi_property]
+mlmrev_gcse_written_course                   0.26   -0.14  school (73 schools)  [tabular]
+gpml_sarcos_inverse_dynamics                 0.92    0.77  trajectory segment (consecutive rows)  [tabular]
+spwla_pdda2020_sonic                         0.97    0.61  well and depth interval  [tabular]
+uci_seoul_temperature_bias_correction        0.89    0.71  date (25 stations share a day)  [tabular]
+uci_bike_sharing_casual_registered           0.86    0.76  day or week (hourly series)  [tabular]
+uci_air_quality_italy                        0.92    0.82  day or week (hourly series)  [tabular]
+uci_video_transcoding                        0.93    0.83  source video: id  [tabular]
+mcglm_soil_chemistry_grid                    0.67    0.56  spatial block (10 x 25 grid)  [tabular]
+
+# group structure known, but the block split shows little or no effect or could not be measured (8)
+hea_alcocrfenita_strength_ductility          0.54    0.46  article: DOI  [multi_property]
+ucsb_thermoelectrics_s_sigma_kappa           0.77    0.69  material: several measurements per composition  [multi_property]
+bglr_mice_hs_traits                          0.05   -0.00  family / cage (related animals, cage was dropped)  [multi_property]
+bts_ontime_flight_delays                     0.01   -0.01  day / flight rotation  [tabular]
+chicago_taxi_trips_2023                       n/a     n/a  time (trips of one area and hour)  [tabular]
+drf_us_air_pollutants                        0.36    0.36  monitoring site / time  [tabular]
+uci_wave_energy_converters16                 0.96    0.94  optimiser run (near-identical layouts, 3414 exact duplicate rows)  [multi_output_sim]
+single_jersey_fabric_width_gsm               0.89    0.87  machine setting / order (99 % of the rows share their inputs with another row)  [tabular]

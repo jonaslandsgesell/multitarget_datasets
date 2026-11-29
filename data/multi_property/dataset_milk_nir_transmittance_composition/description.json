@@ -306,10 +306,18 @@
   "source_papers": [
     {
       "title": "Near-infrared spectra dataset of milk composition in transmittance mode",
-      "authors": "J.A. Diaz-Olivares, A. van Nuenen, M.J. Gote, V. Fonseca Diaz, W. Saeys, I. Adriaens, B. Aernouts",
+      "authors": "J.A. Diaz-Olivares, A. van Nuenen, M.J. Gote, V. Fonseca Díaz, W. Saeys, I. Adriaens, B. Aernouts",
       "year": 2023,
       "arxiv_id": null,
       "doi": "10.1016/j.dib.2023.109767",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38075623/"
+    },
+    {
+      "title": "Near-infrared spectra dataset of milk composition in transmittance mode (data)",
+      "authors": "J.A. Diaz-Olivares, A. van Nuenen, M.J. Gote, V. Fonseca Díaz, W. Saeys, I. Adriaens, B. Aernouts",
+      "year": 2023,
+      "arxiv_id": null,
+      "doi": null,
       "url": "https://zenodo.org/records/8263430"
     },
     {
@@ -322,8 +330,9 @@
     }
   ],
   "target_provenance": {
-    "quote": "Diaz-Olivares et al. 2020 (abstract): 'near-infrared (NIR) spectroscopy applied to milk analysis has proven useful for predicting the main components of raw milk (fat, protein, and lactose). In this contribution, we present and evaluate a precise tool for online milk composition analysis on the farm.' Zenodo/Data in Brief title: 'Near-infrared spectra dataset of milk composition in transmittance mode'; reference columns Fat, Prot, Lact.",
-    "location": "https://zenodo.org/records/8263430; https://doi.org/10.1016/j.compag.2020.105734 (abstract)"
+    "quote": "For these spectral measurements, laboratory reference values corresponding to the three main components of raw milk (fat, protein and lactose), urea and somatic cell count (SCC) are included. This data has been used to build multivariate calibration models to predict the three milk compounds, as well as develop strategies to monitor the prediction performance of the calibration models.",
+    "location": "doi:10.1016/j.dib.2023.109767 (Abstract): https://pubmed.ncbi.nlm.nih.gov/38075623/ ; also https://doaj.org/article/125bbdee409741ae884b1e19e6df5390 ; index record https://www.omicsdi.org/dataset/biostudies-literature/S-EPMC10700509",
+    "verbatim": true
   },
   "notes": "Repeated milkings of 41 cows over 8 measurement sets (group by cow for splits). SCC/urea reference values exist but are not declared prediction targets in the abstract and were dropped.",
   "found_via": {

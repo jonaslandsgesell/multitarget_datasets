@@ -66,12 +66,13 @@ _ur.urlopen = _resilient_urlopen
 
 HERE = Path(__file__).resolve().parent
 SLUG = "dheur_ansur2_foot_tibia"
-URLS = [
-    "https://raw.githubusercontent.com/Vekteur/multi-output-conformal-regression/6d40a669492ef1c7860568315796a99a895d9548/data/del_barrio/ansur2.csv"
+URLS = [  # primary source: the public ANSUR II female file (Penn State OPEN Design Lab)
+    "https://tools.openlab.psu.edu/publicData/ANSUR_II_FEMALE_Public.csv"
 ]
-NAMES = ["0_ansur2.csv"]  # local file names of the downloads
+NAMES = ["0_ANSUR_II_FEMALE_Public.csv"]  # local file names of the downloads
+# del Barrio et al. (2024), Sec. 4.2.2: X = stature, Y = (foot length, tibial height); all in mm in this file
 TARGET_COLS = ["footlength", "tibialheight"]
-FEATURE_COLS = None  # None: every column that is neither a target nor in DROP_COLS
+FEATURE_COLS = ["stature"]
 DROP_COLS = []
 REDISTRIBUTION = "full"
 DL_DIR = HERE.parents[2] / "downloads" / SLUG

@@ -336,9 +336,9 @@ def parse(paths):
     df = read_rda(paths[0])["meuse"]
     T = ["cadmium", "copper", "lead", "zinc"]
     Y = df[T].astype(float)
-    X = df.drop(columns=T)
-    for c in ["ffreq", "soil", "lime", "landuse"]:
-        X[c] = X[c].astype(str)
+    # gstat (Pebesma) models the four metals jointly from the location and the distance to the river only:
+    # demo/cokriging.R (~1, location) and vignette 'Cross variography' (~sqrt(dist)); the other covariates are not used
+    X = df[["x", "y", "dist"]].astype(float)
     return X, Y
 
 # ----------------------------------------------------------------------------------------

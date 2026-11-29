@@ -17,6 +17,18 @@
     "BakeMT",
     "Volume"
   ],
+  "discrete_targets": [
+    {
+      "target": "MixoAb",
+      "n_unique": 15,
+      "grid_step": 1.0
+    },
+    {
+      "target": "BakeAb",
+      "n_unique": 25,
+      "grid_step": 1.0
+    }
+  ],
   "feature_cols": [
     "Year",
     "Location_COLBY",
@@ -41414,12 +41426,21 @@
       "year": 2021,
       "arxiv_id": null,
       "doi": "10.1002/tpg2.20164",
+      "url": "https://doaj.org/article/8d682625ddfb428aa4b0f48794aad3c2"
+    },
+    {
+      "title": "Accelerating wheat breeding for end-use quality through association mapping and multivariate genomic prediction (data, Zenodo mirror of the Dryad deposit)",
+      "authors": "S. Zhang-Biehn, A.K. Fritz, G. Zhang, B. Evers, R. Regan, J. Poland",
+      "year": 2022,
+      "arxiv_id": null,
+      "doi": "10.5061/dryad.rbnzs7hbx",
       "url": "https://zenodo.org/records/7067356"
     }
   ],
   "target_provenance": {
-    "quote": "Zenodo 7067356: 'Advanced breeding lines (n=462) from 2015-2017 were genotyped using genotyping-by-sequencing (GBS) and evaluated for baking quality ... develop improved genomic selection (GS) models for the quality traits'. Readme.xlsx lists the quality traits: TestWt (lb/bu), G_Pro (%), F_Pro (%), MixoAb (%), MixoMT (min), BakeAb (%), BakeMT (min), Volume (cc), BakeScore (categorical).",
-    "location": "https://zenodo.org/records/7067356 description + Readme.xlsx"
+    "quote": "develop improved genomic selection (GS) models for the quality traits in hard\u2010winter wheat | By including secondary traits as additional predictor variables (univariate GS with covariates) or correlated response variables (multivariate GS), the prediction accuracies were increased | Readme.xlsx lists the quality traits: TestWt (lb/bu), G_Pro (%), F_Pro (%), MixoAb (%), MixoMT (min), BakeAb (%), BakeMT (min), Volume (cc), BakeScore (categorical).",
+    "location": "https://doaj.org/article/8d682625ddfb428aa4b0f48794aad3c2 (Abstract) | https://zenodo.org/records/7067356 (Readme.xlsx)",
+    "verbatim": false
   },
   "notes": "Plot/trial-level rows (line x location x year); lines repeat across trials (group by marker profile for splits). Traits measured on subsets (e.g. TestWt ~47%, bake traits ~78%). A few implausible values in source (TestWt=0, MixoMT=63) left as published.",
   "found_via": {
@@ -41430,8 +41451,8 @@
   "miner": "m4_env_agri_bio",
   "provenance_tier": "A",
   "verification": {
-    "timestamp": "2026-11-26T23:29:08+00:00",
-    "verifier": "tools/verify_dataset.py",
+    "timestamp": "2026-11-29T14:57:28+00:00",
+    "verifier": "scripts/verify_dataset.py",
     "passed": true,
     "errors": [],
     "warnings": [],

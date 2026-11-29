@@ -153,13 +153,13 @@ def _sheet_df(rows, header_row=0):
 URLS = [("https://zenodo.org/api/records/19176737/files/All_variables.xlsx/content", "All_variables.xlsx")]
 TARGET_COLS = ["Height (cm)", "LAI", "Biomass (Mg/ha)", "SPAD", "N Uptake (kg/ha)"]
 SPEC = ["NIR", "Rededge", "Red", "Green", "Blue", "NDVI", "NDRE", "GNDVI", "SR", "SRre", "CIre", "CIg", "EVI"]
-DROP_COLS = ["Rep", "GY (Mg/ha) (end-of-season plot yield, repeated over stages)", "HI (%) (end-of-season, repeated over stages)"]
+DROP_COLS = ["Year", "Growth Stage", "Treatment", "Rep", "GY (Mg/ha) (end-of-season plot yield, repeated over stages)", "HI (%) (end-of-season, repeated over stages)"]
 def build(paths):
     d = _sheet_df(list(_xlsx_sheets(paths["All_variables.xlsx"]).values())[0])
     d = d[d["Year"].notna()].reset_index(drop=True)
-    gs = pd.get_dummies(d["Growth Stage"].astype(str), prefix="Growth Stage").astype("int8")
-    tr = pd.get_dummies(d["Treatment"].astype(str), prefix="Treatment").astype("int8")
-    X = pd.concat([d[["Year"]].astype(float), gs, tr, d[SPEC].astype(float)], axis=1)
+    # the creators' models use the spectral data only (RF.R; Correlation_matrix.png shows the 5 responses and these 13
+    # variables); Year, Growth Stage and Treatment are not inputs there
+    X = d[SPEC].astype(float)
     return X, d[TARGET_COLS]
 
 

@@ -15,6 +15,13 @@
     "protein",
     "oil"
   ],
+  "discrete_targets": [
+    {
+      "target": "lodging",
+      "n_unique": 16,
+      "grid_step": 0.25
+    }
+  ],
   "feature_cols": [
     "loc",
     "year",
@@ -59,12 +66,17 @@
       "year": 1999,
       "arxiv_id": null,
       "doi": null,
-      "url": "https://three-mode.leidenuniv.nl/data/soybeaninf.htm"
+      "url": "https://searchworks.stanford.edu/view/4136017"
     }
   ],
   "target_provenance": {
-    "quote": "Yield and other traits of 58 varieties of soybeans, grown in four locations across two years in Australia. This is four-way data of Year x Loc x Gen x Trait. ... Source: Basford, K. E., and Tukey, J. W. (1999). Graphical analysis of multiresponse data illustrated with a plant breeding trial.",
-    "location": "https://github.com/cran/agridat/blob/522df4238c4cb7ba731c20fddccc99bf8fd04e03/man/australia.soybean.Rd (title/description/source)"
+    "quote": "Yield and other traits of 58 varieties of soybeans, grown in four locations across two years in Australia. This is four-way data of Year x Loc x Gen x Trait.",
+    "location": "https://github.com/cran/agridat/blob/522df4238c4cb7ba731c20fddccc99bf8fd04e03/man/australia.soybean.Rd (description, format)",
+    "supporting": "Source title 'Graphical Analysis of Multiresponse Data' (Basford & Tukey 1999); Rd references: 'multi-attribute genotype response across environments' (Basford 1982; Kroonenberg & Basford 1989)"
+  },
+  "feature_provenance": {
+    "location": "https://github.com/cran/agridat/blob/522df4238c4cb7ba731c20fddccc99bf8fd04e03/man/australia.soybean.Rd (title, description, format)",
+    "rationale": "loc, year, gen are the fully crossed design factors of the trial (58 x 4 x 2, one row per cell). They are set by design; the traits are measured. The X/Y split follows from the experimental design. The source analyses are exploratory and define no predictive task."
   },
   "notes": "n=464 = 58 genotypes x 4 locations x 2 years. X = loc, year, gen (categorical design factors); env dropped (= loc+year). Lodging is a mean lodging score (16 distinct values).",
   "miner": "m9_data_descriptors",

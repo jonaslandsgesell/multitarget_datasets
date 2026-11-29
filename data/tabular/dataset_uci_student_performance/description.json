@@ -12,6 +12,23 @@
     "G2",
     "G3"
   ],
+  "discrete_targets": [
+    {
+      "target": "G1",
+      "n_unique": 18,
+      "grid_step": 1.0
+    },
+    {
+      "target": "G2",
+      "n_unique": 17,
+      "grid_step": 1.0
+    },
+    {
+      "target": "G3",
+      "n_unique": 19,
+      "grid_step": 1.0
+    }
+  ],
   "feature_cols": [
     "age",
     "Medu",
@@ -111,7 +128,7 @@
     "location": "https://archive.ics.uci.edu/api/dataset?id=320 (variables)",
     "verbatim": true
   },
-  "notes": "[T2] prepare concatenates the two subject files with a subject flag. Integer grades 0-20 with dropout zeros: discrete, screening may reject. VERIFY nested zip (student.zip inside). | Source: The UCI variables table marks G1, G2 and G3 all with role Target.",
+  "notes": "prepare concatenates the two subject files with a subject flag. Integer grades 0-20 with dropout zeros: discrete, screening may reject. | Source: The UCI variables table marks G1, G2 and G3 all with role Target.",
   "found_via": {
     "route": "imported from MT_ScoringBench_Datasets (datasets.json entry 'uci/student_performance', commit a3fbbcb); targets declared by the uploader there",
     "paper": "Cortez & Silva (2008), Using data mining to predict secondary school student performance; UCI doi:10.24432/C5TG7T; data: Cortez & Silva (2008); UCI doi:10.24432/C5TG7T",

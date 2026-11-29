@@ -33,6 +33,13 @@
     "Isohamnetin.deoxyhesoxyl.hexoside",
     "Kaempferol.dideoxyhexosyl.hexoside"
   ],
+  "discrete_targets": [
+    {
+      "target": "X2.Propenyl",
+      "n_unique": 25,
+      "grid_step": 1.0
+    }
+  ],
   "feature_cols": [
     "chr1_PVV4",
     "chr1_AXR-1",

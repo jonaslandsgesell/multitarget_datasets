@@ -1,10 +1,10 @@
 """NACA0012 Airfoil - Lift and Drag coefficients from 18 shape parameters.
 
-Source (CC BY 4.0, data from SU2 Euler RANS solver):
+Source (CC BY 4.0, SU2 runs; Euler or RANS is not recorded):
   paulcon/as-data-sets GitHub:
-    https://raw.githubusercontent.com/paulcon/as-data-sets/master/aerospace_cfd/NACA0012_Airfoil/NACA0012.txt
+    https://raw.githubusercontent.com/paulcon/as-data-sets/a463bb39f4b7602c697a0cb2d3465259a8ef8a50/aerospace_cfd/NACA0012_Airfoil/NACA0012.txt
 
-1,756 SU2 computational runs; 18 Hicks-Henne bump shape parameters (inputs);
+1,756 SU2 runs, 1,755 after dropping the duplicated nominal run 945; 18 Hicks-Henne bump shape parameters (inputs);
 2 aerodynamic force coefficients (outputs):
   Lift - lift coefficient (C_L)
   Drag - drag coefficient (C_D)
@@ -16,10 +16,10 @@ from __future__ import annotations
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = Path(__file__).resolve().parents[3]
 DATA_DIR = ROOT
 
-DATA_URL = "https://raw.githubusercontent.com/paulcon/as-data-sets/master/aerospace_cfd/NACA0012_Airfoil/NACA0012.txt"
+DATA_URL = "https://raw.githubusercontent.com/paulcon/as-data-sets/a463bb39f4b7602c697a0cb2d3465259a8ef8a50/aerospace_cfd/NACA0012_Airfoil/NACA0012.txt"
 
 FEATURE_COLS = [f"x{i:02d}" for i in range(1, 19)]  # x01 .. x18
 TARGET_COLS = ['Lift', 'Drag']
@@ -55,6 +55,8 @@ def download_and_build():
 
     # Single header row: Run,x01,...,x18,Lift,Drag,dlift01,...,ddrag18
     df = pd.read_csv(dest, header=0)
+    # drop rows whose inputs repeat an earlier row's inputs: run 945 = run 1 (nominal design), 1756 -> 1755
+    df = df[~df.duplicated(subset=FEATURE_COLS, keep="first")].reset_index(drop=True)
 
     X = df[FEATURE_COLS].astype(float)
     Y = df[TARGET_COLS].astype(float)

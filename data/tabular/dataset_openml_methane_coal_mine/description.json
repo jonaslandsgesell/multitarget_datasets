@@ -12,6 +12,23 @@
     "MM264",
     "MM256"
   ],
+  "discrete_targets": [
+    {
+      "target": "MM263",
+      "n_unique": 24,
+      "grid_step": 0.1
+    },
+    {
+      "target": "MM264",
+      "n_unique": 23,
+      "grid_step": 0.1
+    },
+    {
+      "target": "MM256",
+      "n_unique": 22,
+      "grid_step": 0.1
+    }
+  ],
   "feature_cols": [
     "year",
     "month",
@@ -75,6 +92,14 @@
       "arxiv_id": null,
       "doi": null,
       "url": "https://www.openml.org/d/42701"
+    },
+    {
+      "title": "OpenML Benchmarking Suites",
+      "authors": "B. Bischl, G. Casalicchio, M. Feurer, P. Gijsbers, F. Hutter, M. Lang, R. G. Mantovani, J. N. van Rijn, J. Vanschoren",
+      "year": 2017,
+      "arxiv_id": "1708.03731",
+      "doi": null,
+      "url": "https://arxiv.org/abs/1708.03731"
     }
   ],
   "target_provenance": {

@@ -1,7 +1,7 @@
 {
   "dataset_id": "dataset_tomato_nir_taste_compounds",
   "source_id": "zenodo:10633732",
-  "name": "Tomato fruit NIR spectra (903-1680 nm) -> SSC, sugars and acids (5 varietal types)",
+  "name": "Tomato fruit NIR spectra (903-2095 nm) -> SSC, sugars and acids (5 varietal types)",
   "task_family": "multi_property",
   "n_observations": 650,
   "n_rows": 650,
@@ -14,6 +14,13 @@
     "GLUTAMIC (g kg-1)",
     "FRUCTOSE (g kg-1)",
     "GLUCOSE (g kg-1)"
+  ],
+  "discrete_targets": [
+    {
+      "target": "SSC (\u00baBrix)",
+      "n_unique": 115,
+      "grid_step": 0.05
+    }
   ],
   "feature_cols": [
     "type_processing_N",
@@ -197,10 +204,16 @@
     "2094.653"
   ],
   "drop_cols": [
-    "Sample",
-    "CAL/VAL split flag (sheet suffix)",
+    "Sample (running number within each sheet)",
+    "CAL/VAL split flag (sheet suffix; kept in split.parquet)",
     "General model sheets (duplicate union of the specific sheets)"
   ],
+  "split": {
+    "file": "split.parquet",
+    "column": "split",
+    "protocol": "train = calibration sets (488 rows), test = validation sets (162 rows) of the authors, per varietal type (processing N 126/42, processing E 135/45, cherry & cocktail 80/26, mid-sized 81/27, landraces 66/22)",
+    "location": "https://zenodo.org/records/10633732, workbook sheets <type>_CAL / <type>_VAL; results of the authors' PLS models in sheet 'Performance of NIR models' (Table 2)"
+  },
   "size_capped": false,
   "subsample_n_rows": null,
   "subsample_seed": null,
@@ -218,25 +231,35 @@
       "skip 'General model_*' sheets (they are the union of the specific sheets) and result-table sheets",
       "stack sheets; add one-hot varietal type columns type_*",
       "X = type_* + NIR absorbance bands (names = wavelength nm, 3 decimals)",
-      "Y = SSC (Brix), malic, citric, glutamic acid, fructose, glucose (g/kg)"
+      "Y = SSC (Brix), malic, citric, glutamic acid, fructose, glucose (g/kg)",
+      "split.parquet = calibration (train) / validation (test) flag from the sheet name, row-aligned with X and Y"
     ]
   },
-  "license": "CC-BY-SA-4.0",
+  "license": "CC-BY-SA-4.0 (ShareAlike: X.parquet, Y.parquet and split.parquet are adapted material and are distributed under CC BY-SA 4.0 as well; commercial use is allowed)",
   "source_papers": [
     {
       "title": "Non-destructive determination of taste-related compounds in tomato using NIR spectra",
-      "authors": "G. Ibanez, J. Cebolla-Cornejo, R. Marti, S. Rosello, M. Valcarcel",
+      "authors": "G. Ib\u00e1\u00f1ez, J. Cebolla-Cornejo, R. Mart\u00ed, S. Rosell\u00f3, M. Valc\u00e1rcel",
       "year": 2019,
       "arxiv_id": null,
       "doi": "10.1016/j.jfoodeng.2019.07.004",
+      "url": "https://doi.org/10.1016/j.jfoodeng.2019.07.004"
+    },
+    {
+      "title": "Non-destructive determination of taste-related compounds in tomato using NIR spectra (data)",
+      "authors": "G. Ib\u00e1\u00f1ez, J. Cebolla-Cornejo, R. Mart\u00ed, S. Rosell\u00f3, M. Valc\u00e1rcel",
+      "year": 2019,
+      "arxiv_id": null,
+      "doi": "10.5281/zenodo.10633732",
       "url": "https://zenodo.org/records/10633732"
     }
   ],
   "target_provenance": {
-    "quote": "'Near infrared (NIR) diffuse reflectance was used to predict the contents of taste-related compounds of tomato. ... Good performance was obtained for the prediction of soluble solids, sugars and acids ... Specific models averaged RMSEP (%mean) values lower than 6.1% for SSC, 13.3% for fructose, 14.1% for glucose, 12.7% for citric acid, 13.8% for malic acid and 21.9% for glutamic acid.'",
-    "location": "https://zenodo.org/records/10633732 description; workbook sheet 'Performance of NIR models' (Table 2)"
+    "quote": "Near infrared (NIR) diffuse reflectance was used to predict the contents of taste-related compounds of tomato. ... Specific models averaged RMSEP (%mean) values lower than 6.1% for SSC, 13.3% for fructose, 14.1% for glucose, 12.7% for citric acid, 13.8% for malic acid and 21.9% for glutamic acid.",
+    "location": "https://zenodo.org/records/10633732 (Description; workbook sheet 'Performance of NIR models', Table 2: SSC, Fructose, Glucose, Citric, Malic, Glutamic)",
+    "verbatim": true
   },
-  "notes": "Original CAL/VAL split is encoded only by sheet and not kept. Varietal type kept as one-hot features. Units of cherry/landrace sheets are g/kg like the others per header.",
+  "notes": "Varietal type kept as one-hot features; one model per target in the source. 174 bands; the band at about 2045.9 nm (between 2038.983 and 2052.889) is missing in every sheet of the workbook, i.e. at the source. Sample is only a running number within each sheet and names no variety or accession, so rows of the same variety cannot be grouped. Varietal type (type_*) gives an out-of-distribution split: PLS on the spectra has R2 0.35 / 0.29 / 0.49 / 0.20 / 0.30 / 0.27 (target order) on the authors' CAL -> VAL split, but negative R2 for all six targets when a whole type is left out; the source states that the models 'couldn't be extrapolated to external assays'. The 488/162 rows are the workbook's; Table 2 prints 487/163 for the general model. SSC is rounded: 97 % of the values lie within 0.001 of a multiple of 0.05 (115 distinct values); stored as published, dequantize when scoring densities. Fructose and glucose correlate with 0.93, SSC (refractometer) with them 0.78 / 0.83; SSC is measured separately, no target is a formula of the others. Two pairs of rows from different types have identical values in all six targets but different spectra (rows 367/470 and 383/542, 0-based), left as published.",
   "found_via": {
     "route": "Zenodo API search",
     "paper": "Ibanez et al. 2019, Non-destructive determination of taste-related compounds in tomato using NIR spectra, J. Food Eng. doi:10.1016/j.jfoodeng.2019.07.004",
@@ -245,8 +268,8 @@
   "miner": "m4_env_agri_bio",
   "provenance_tier": "A",
   "verification": {
-    "timestamp": "2026-11-26T23:38:02+00:00",
-    "verifier": "tools/verify_dataset.py",
+    "timestamp": "2026-11-29T15:27:58+00:00",
+    "verifier": "scripts/verify_dataset.py",
     "passed": true,
     "errors": [],
     "warnings": [],
@@ -297,7 +320,7 @@
     }
   },
   "audit_status": "ok_A",
-  "audit_note": "Zenodo 10633732: 'NIR diffuse reflectance was used to predict the contents of taste-related compounds of tomato ... soluble solids, sugars and acids' with RMSEP for SSC, fructose, glucose, citric acid, malic acid and glutamic acid = the 6 targets.",
+  "audit_note": "Zenodo 10633732: 'NIR diffuse reflectance was used to predict the contents of taste-related compounds of tomato ... soluble solids, sugars and acids' with RMSEP for SSC, fructose, glucose, citric acid, malic acid and glutamic acid = the 6 targets. Source checked again on 2026-11-29 (Zenodo description and Table 2 in the workbook); the article itself was not read.",
   "license_verified": {
     "status": "VERIFIED",
     "license": "CC BY-SA 4.0",

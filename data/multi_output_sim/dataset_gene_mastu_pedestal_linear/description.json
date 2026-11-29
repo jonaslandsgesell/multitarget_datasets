@@ -5,7 +5,7 @@
   "task_family": "multi_output_sim",
   "n_observations": 7434,
   "n_rows": 7434,
-  "d_x": 17,
+  "d_x": 11,
   "d_y": 4,
   "target_cols": [
     "gamma",
@@ -14,22 +14,16 @@
     "Chi_i/Chi_e"
   ],
   "feature_cols": [
-    "x0",
     "kymin",
     "beta",
     "coll",
     "q0",
     "shat",
-    "rhostar",
     "dpdx_pm",
     "Bref",
-    "Tref",
-    "nref",
     "Lref",
     "omn_e",
     "omt_e",
-    "omn_i",
-    "omt_i",
     "omegatorref"
   ],
   "drop_cols": [
@@ -41,7 +35,13 @@
     "class_omega_name",
     "pred_classreg_omega",
     "pred_classreg_Chi_i/Chi_e",
-    "pred_classreg_D_e/Chi_e"
+    "pred_classreg_D_e/Chi_e",
+    "x0",
+    "rhostar",
+    "Tref",
+    "nref",
+    "omn_i",
+    "omt_i"
   ],
   "size_capped": false,
   "subsample_n_rows": null,
@@ -55,13 +55,21 @@
     },
     "archive_member": null,
     "file_format": "csv",
-    "parse_steps": "pd.read_csv(gene_nn_mastu_db_v1.0.0.csv); Y = gamma, omega, D_e/Chi_e, Chi_i/Chi_e (true GENE outputs); X = x0, kymin, beta, coll, q0, shat, rhostar, dpdx_pm, Bref, Tref, nref, Lref, omn_e, omt_e, omn_i, omt_i, omegatorref; dropped sample_id and all surrogate-model prediction columns (pred_*, class_omega_name) to avoid leakage."
+    "parse_steps": "pd.read_csv(gene_nn_mastu_db_v1.0.0.csv); Y = gamma, omega, D_e/Chi_e, Chi_i/Chi_e (true GENE outputs); X = kymin, beta, coll, q0, shat, dpdx_pm, Bref, Lref, omn_e, omt_e, omegatorref (the 11 feature_cols of the authors' GENE-NN MH-MLP model_config.json); dropped sample_id and all surrogate-model prediction columns (pred_*, class_omega_name) to avoid leakage; dropped redundant inputs not used by the authors' model: omn_i, omt_i (identical to omn_e, omt_e in every row), rhostar, Tref, nref (exact functions of Bref, Lref, beta, coll: log-linear fit R^2 = 1.0), x0 (radial position, not a model input; R^2 = 0.991 from the 11 features)."
   },
   "license": "CC BY 4.0",
   "source_papers": [
     {
+      "title": "GENE-NN: Neural-network surrogate models for predicting local, linear gyrokinetic outputs from GENE (code and trained MAST-U models)",
+      "authors": "DIGIfusion (GitHub repository)",
+      "year": 2026,
+      "arxiv_id": null,
+      "doi": null,
+      "url": "https://github.com/DIGIfusion/GENE-NN"
+    },
+    {
       "title": "Dataset of local linear GENE simulation parameters, outputs, and surrogate-model predictions (Zenodo)",
-      "authors": "dataset authors (Zenodo 21937872)",
+      "authors": "A. M. Niemel\u00e4, A. J\u00e4rvinen, D. Jordan",
       "year": 2026,
       "arxiv_id": null,
       "doi": "10.5281/zenodo.21937872",
@@ -69,14 +77,14 @@
     }
   ],
   "target_provenance": {
-    "quote": "The true GENE outputs included in the dataset are the linear growth rate gamma, real frequency omega, and the transport ratios D_e/Chi_e and Chi_i/Chi_e. ... The MH-MLP predicts gamma, omega, D_e/Chi_e, and Chi_i/Chi_e.",
-    "location": "https://zenodo.org/records/21937872 (record description)"
+    "quote": "The true GENE outputs included in the dataset are the linear growth rate gamma, real frequency omega, and the transport ratios D_e/Chi_e and Chi_i/Chi_e. ... The MH-MLP predicts gamma, omega, D_e/Chi_e, and Chi_i/Chi_e. [GENE-NN README, 'Predicted targets':] The multi-head MLP model predicts: gamma | Linear growth rate; omega | Real mode frequency; Chi_i/Chi_e | Ratio of ion to electron heat diffusivity; D_e/Chi_e | Ratio of electron particle diffusivity to electron heat diffusivity. [GENE-NN model/MAST_U/MH_MLP/model_config.json:] \"target_cols\": [\"gamma\", \"omega\", \"Chi_i/Chi_e\", \"D_e/Chi_e\"]",
+    "location": "https://zenodo.org/records/21937872 (record description); https://github.com/DIGIfusion/GENE-NN (README 'Predicted targets', model/MAST_U/MH_MLP/model_config.json)"
   },
   "notes": "7434 flux-tube simulations; rows sharing sample_id come from the same pedestal equilibrium at different x0/kymin (group structure; sample_id dropped but rows kept in file order).",
   "miner": "m6_process_energy_repo",
   "verification": {
-    "timestamp": "2026-11-26T22:36:13+00:00",
-    "verifier": "tools/verify_dataset.py",
+    "timestamp": "2026-11-27T17:23:14+00:00",
+    "verifier": "scripts/verify_dataset.py",
     "passed": true,
     "errors": [],
     "warnings": [],
@@ -85,7 +93,7 @@
       "max_abs_target_corr": 0.68655,
       "y_fingerprint": "c7928fb5af96f853",
       "n_rows": 7434,
-      "d_x": 17,
+      "d_x": 11,
       "d_y": 4,
       "per_target": {
         "target_0": {
@@ -111,8 +119,8 @@
         "target_2": "float64",
         "target_3": "float64"
       },
-      "shape_fingerprint": "7434x17+4",
-      "content_hash_X": "b8d5905cb7a36503",
+      "shape_fingerprint": "7434x11+4",
+      "content_hash_X": "7480146315a2117e",
       "content_hash_Y": "96ed05d6cb991610"
     }
   },

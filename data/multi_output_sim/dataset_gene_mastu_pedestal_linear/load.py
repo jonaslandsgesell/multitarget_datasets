@@ -161,13 +161,16 @@ def _sha256(p):
 SLUG = "gene_mastu_pedestal_linear"
 URLS = [("https://zenodo.org/api/records/21937872/files/gene_nn_mastu_db_v1.0.0.csv/content", "data.csv")]
 TARGET_COLS = ["gamma", "omega", "D_e/Chi_e", "Chi_i/Chi_e"]
+# redundant inputs not used by the authors' MH-MLP (GENE-NN model_config.json feature_cols):
+# omn_i/omt_i equal omn_e/omt_e; rhostar, Tref, nref are exact functions of Bref, Lref, beta, coll; x0 not a model input
+REDUNDANT = ["x0", "rhostar", "Tref", "nref", "omn_i", "omt_i"]
 
 
 def parse(paths):
     df = pd.read_csv(paths["data.csv"])
     preds = [c for c in df.columns if c.startswith("pred_") or c == "class_omega_name"]
-    X = df.drop(columns=TARGET_COLS + preds + ["sample_id"])
-    return X, df[TARGET_COLS], ["sample_id"] + preds
+    X = df.drop(columns=TARGET_COLS + preds + ["sample_id"] + REDUNDANT)
+    return X, df[TARGET_COLS], ["sample_id"] + preds + REDUNDANT
 
 
 META = {
@@ -175,14 +178,15 @@ META = {
     "name": "Local linear GENE gyrokinetic simulations of the MAST-U pedestal (growth rate, frequency, transport ratios)",
     "task_family": "multi_output_sim",
     "file_format": "csv",
-    "parse_steps": "pd.read_csv(gene_nn_mastu_db_v1.0.0.csv); Y = gamma, omega, D_e/Chi_e, Chi_i/Chi_e (true GENE outputs); X = x0, kymin, beta, coll, q0, shat, rhostar, dpdx_pm, Bref, Tref, nref, Lref, omn_e, omt_e, omn_i, omt_i, omegatorref; dropped sample_id and all surrogate-model prediction columns (pred_*, class_omega_name) to avoid leakage.",
+    "parse_steps": "pd.read_csv(gene_nn_mastu_db_v1.0.0.csv); Y = gamma, omega, D_e/Chi_e, Chi_i/Chi_e (true GENE outputs); X = kymin, beta, coll, q0, shat, dpdx_pm, Bref, Lref, omn_e, omt_e, omegatorref (the 11 feature_cols of the authors' GENE-NN MH-MLP model_config.json); dropped sample_id and all surrogate-model prediction columns (pred_*, class_omega_name) to avoid leakage; dropped redundant inputs not used by the authors' model: omn_i, omt_i (identical to omn_e, omt_e in every row), rhostar, Tref, nref (exact functions of Bref, Lref, beta, coll: log-linear fit R^2 = 1.0), x0 (radial position, not a model input; R^2 = 0.991 from the 11 features).",
     "license": "CC BY 4.0",
     "source_papers": [
-        {"title": "Dataset of local linear GENE simulation parameters, outputs, and surrogate-model predictions (Zenodo)", "authors": "dataset authors (Zenodo 21937872)", "year": 2026, "arxiv_id": None, "doi": "10.5281/zenodo.21937872", "url": "https://zenodo.org/records/21937872"},
+        {"title": "GENE-NN: Neural-network surrogate models for predicting local, linear gyrokinetic outputs from GENE (code and trained MAST-U models)", "authors": "DIGIfusion (GitHub repository)", "year": 2026, "arxiv_id": None, "doi": None, "url": "https://github.com/DIGIfusion/GENE-NN"},
+        {"title": "Dataset of local linear GENE simulation parameters, outputs, and surrogate-model predictions (Zenodo)", "authors": "A. M. Niemelä, A. Järvinen, D. Jordan", "year": 2026, "arxiv_id": None, "doi": "10.5281/zenodo.21937872", "url": "https://zenodo.org/records/21937872"},
     ],
     "target_provenance": {
-        "quote": "The true GENE outputs included in the dataset are the linear growth rate gamma, real frequency omega, and the transport ratios D_e/Chi_e and Chi_i/Chi_e. ... The MH-MLP predicts gamma, omega, D_e/Chi_e, and Chi_i/Chi_e.",
-        "location": "https://zenodo.org/records/21937872 (record description)",
+        "quote": "The true GENE outputs included in the dataset are the linear growth rate gamma, real frequency omega, and the transport ratios D_e/Chi_e and Chi_i/Chi_e. ... The MH-MLP predicts gamma, omega, D_e/Chi_e, and Chi_i/Chi_e. [GENE-NN README, 'Predicted targets':] The multi-head MLP model predicts: gamma | Linear growth rate; omega | Real mode frequency; Chi_i/Chi_e | Ratio of ion to electron heat diffusivity; D_e/Chi_e | Ratio of electron particle diffusivity to electron heat diffusivity. [GENE-NN model/MAST_U/MH_MLP/model_config.json:] \"target_cols\": [\"gamma\", \"omega\", \"Chi_i/Chi_e\", \"D_e/Chi_e\"]",
+        "location": "https://zenodo.org/records/21937872 (record description); https://github.com/DIGIfusion/GENE-NN (README 'Predicted targets', model/MAST_U/MH_MLP/model_config.json)",
     },
     "notes": "7434 flux-tube simulations; rows sharing sample_id come from the same pedestal equilibrium at different x0/kymin (group structure; sample_id dropped but rows kept in file order).",
 }

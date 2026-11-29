@@ -64,6 +64,8 @@ ROOT = HERE.parents[2]
 SLUG = "uci_gas_turbine_co_nox"
 URLS = [("https://archive.ics.uci.edu/static/public/551/gas+turbine+co+and+nox+emission+data+set.zip", "gt.zip")]
 TARGET_COLS = ["CO", "NOX"]
+# protocol of the creators (Kaya et al. 2019; UCI 551): first three years training / validation, last two test
+SPLIT = {2011: "train", 2012: "train", 2013: "validation", 2014: "test", 2015: "test"}
 
 
 def parse(files):
@@ -74,8 +76,9 @@ def parse(files):
         parts.append(d)
     df = pd.concat(parts, ignore_index=True)
     Y = df[TARGET_COLS].copy()
-    X = df.drop(columns=TARGET_COLS)
-    return X, Y
+    X = df.drop(columns=TARGET_COLS + ["year"])  # year is not an input; it only defines the split
+    split = df[["year"]].assign(split=df["year"].map(SPLIT))
+    return X, Y, split
 
 
 def _fetch(url, name):
@@ -112,12 +115,14 @@ def _cap(X, Y, cap=100000, seed=0):
 
 def download_and_build():
     files = {name: _fetch(url, name) for url, name in URLS}
-    X, Y = parse(files)
+    X, Y, split = parse(files)
     Y = Y.astype(float)
     keep = Y.notna().any(axis=1).to_numpy()
     X = X.loc[keep].reset_index(drop=True)
     Y = Y.loc[keep].reset_index(drop=True)
-    n_full = len(Y)
+    n_full = len(Y)  # 36,733 rows, below the cap of 100,000
+    split = split.loc[keep].reset_index(drop=True)
+    split.to_parquet(HERE / "split.parquet", index=False)  # row-aligned with X and Y
     X, Y = _cap(X, Y)
     Y.columns = [f"target_{i}" for i in range(Y.shape[1])]
     X.to_parquet(HERE / "X.parquet", index=False)
@@ -127,6 +132,11 @@ def download_and_build():
 
 def load():
     return pd.read_parquet(HERE / "X.parquet"), pd.read_parquet(HERE / "Y.parquet")
+
+
+def load_split():
+    """Columns year, split (train / validation / test); same row order as X and Y."""
+    return pd.read_parquet(HERE / "split.parquet")
 
 
 if __name__ == "__main__":

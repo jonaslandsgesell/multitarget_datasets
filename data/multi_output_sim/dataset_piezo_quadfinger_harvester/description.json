@@ -43,7 +43,7 @@
       "Download umcm_a_2700000_sm4729.xlsx (figshare file 66900739; 'Full Dataset Extracted from COMSOL Simulations for Approach II').",
       "Parse sheet1 (stdlib xlsx reader), drop all-empty rows; row 2 (0-based, after dropping empty rows) holds variable names, row 3 units, data from row 4.",
       "Drop the empty separator column and the row-index column 'Variables'.",
-      "Targets = P1..P4 (peak power of each finger, mW). Drop Ptot (= P1+P2+P3+P4, derived total, would make Y rank-deficient).",
+      "Targets = P1..P4 (peak power at the first four vibration modes, mW; each from a frequency-domain simulation excited at the respective resonant frequency of an eigenfrequency analysis). Drop Ptot (= P1+P2+P3+P4, derived total, would make Y rank-deficient).",
       "X = L1..L4, d1..d3 (mm), R (kOhm)."
     ]
   },
@@ -51,18 +51,26 @@
   "source_papers": [
     {
       "title": "Single- and multi-output data-driven surrogate modelling for design optimization of multi-DOF piezoelectric energy harvesters",
-      "authors": "(Mechanics of Advanced Materials and Structures, 2026)",
+      "authors": "L. Pesaresi, M. Askari, M. Ghandchi Tehrani, E. Brusa, B. Askari",
       "year": 2026,
       "arxiv_id": null,
       "doi": "10.1080/15376494.2026.2700000",
+      "url": "https://www.tandfonline.com/doi/full/10.1080/15376494.2026.2700000"
+    },
+    {
+      "title": "Single- and multi-output data-driven surrogate modelling for design optimization of multi-DOF piezoelectric energy harvesters (supplementary data, Taylor & Francis figshare)",
+      "authors": "L. Pesaresi, M. Askari, M. Ghandchi Tehrani, E. Brusa, B. Askari",
+      "year": 2026,
+      "arxiv_id": null,
+      "doi": null,
       "url": "https://tandf.figshare.com/articles/dataset/Single-_and_multi-output_data-driven_surrogate_modelling_for_design_optimization_of_multi-DOF_piezoelectric_energy_harvesters/33065044"
     }
   ],
   "target_provenance": {
-    "quote": "Full Dataset Extracted from COMSOL Simulations for Approach II | Inputs: L1 L2 L3 L4 d1 d2 d3 R | Outputs: P1 P2 P3 P4 Ptot (mW). [figshare description: 'In Case Study I, a single-output model predicts the peak p[ower]...'; Case Study II multi-output]",
-    "location": "figshare 33065044, file umcm_a_2700000_sm4729.xlsx header rows; https://doi.org/10.1080/15376494.2026.2700000"
+    "quote": "[doi:10.1080/15376494.2026.2700000, abstract:] In Case Study II, a multi-output model simultaneously predicts the peak powers of the first four vibration modes, enabling direct representation of the coupled response. [full text:] Furthermore, a modification was made to the definition of the output variables in the dataset. To capture this behavior, an eigenfrequency analysis was first performed for each combination of the input variables to identify the first four resonant frequencies. These frequencies were then used as excitation frequencies in subsequent frequency-domain simulations. As a result, each input combination yields four corresponding peak power outputs, denoted as P1 to P4, corresponding to the first four vibration modes, respectively. [figshare file umcm_a_2700000_sm4729.xlsx header:] Full Dataset Extracted from COMSOL Simulations for Approach II | Inputs: L1 L2 L3 L4 d1 d2 d3 R | Outputs: P1 P2 P3 P4 Ptot (mW)",
+    "location": "https://www.tandfonline.com/doi/full/10.1080/15376494.2026.2700000 (abstract; full text, dataset description); figshare 33065044, file umcm_a_2700000_sm4729.xlsx header rows"
   },
-  "notes": "FE (COMSOL) simulated outputs; Ptot is the exact sum of the four finger powers (max abs diff 5e-6) and is dropped. The reduced 700-row file is a subset and the Approach-I file is single-output, so only the full Approach-II file is used (rule 6).",
+  "notes": "FE (COMSOL) simulated outputs; P1..P4 are the peak powers of the first four vibration modes (not of the four fingers). Ptot is the exact sum of the four mode powers (max abs diff 5e-6) and is dropped. The reduced 700-row file is a subset and the Approach-I file is single-output, so only the full Approach-II file is used (rule 6).",
   "verification": {
     "timestamp": "2026-11-26T22:32:43+00:00",
     "verifier": "tools/verify_dataset.py",

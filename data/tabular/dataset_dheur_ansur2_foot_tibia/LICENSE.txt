@@ -1,37 +1,22 @@
-Dataset: ANSUR II anthropometry of US Army personnel: foot length and tibial height (Dheur et al. benchmark copy) [dheur_ansur2_foot_tibia]
-Source licence page: https://github.com/Vekteur/multi-output-conformal-regression
-Retrieved: 2026-11-27
-Licence as stated by source: MIT (repository LICENSE); original data: see LICENSE.txt
-Verification: VERIFIED - licence statement taken directly from the source (see below)
-Imported from MT_ScoringBench_Datasets (entry 'dheur/ansur2', commit a3fbbcb).
+Dataset: ANSUR II female anthropometry of US Army personnel: foot length and tibial height from stature (del Barrio et al. 2024) [dheur_ansur2_foot_tibia]
+Source licence page: https://www.openlab.psu.edu/ansur2/
+Retrieved: 2026-11-28
+Licence as stated by source: no licence stated; US Army data released for public use (report NATICK/TR-15/007: "Approved for public release; distribution is unlimited")
+Verification: VERIFIED - statements taken directly from the source (see below)
+Notes: the data were previously downloaded from github.com/Vekteur/multi-output-conformal-regression, whose MIT licence covers that
+repository's code, not the data. They now come from the OPEN Design Lab (Penn State). The page links only to Penn State's general
+website terms; it states no licence or conditions for the data.
 
 ==============================================================================
-SOURCE'S OWN LICENCE STATEMENT (verbatim, as retrieved)
+SOURCE STATEMENTS (verbatim)
 ==============================================================================
-Data files originate from the repository Vekteur/multi-output-conformal-regression (commit 6d40a669492ef1c7860568315796a99a895d9548). The repository does not describe a separate licence for the data files; its repository LICENSE, verbatim:
+OPEN Design Lab, https://www.openlab.psu.edu/ansur2/ (retrieved 2026-11-28):
+"The Anthropometric Survey of US Army Personnel (ANSUR 2 or ANSUR II) data were published internally in 2012. They were made
+available publicly in 2017. [...] ANSUR II Data These are the publicly available data files as originally published. The rows are
+individuals in the sample. The columns are the anthropometric measures. The units are millimeters, except for mass, which is
+hectograms (even though the variable name says "weightkg")."
 
-MIT License
-
-Copyright (c) 2024 Victor Dheur
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-Original data source: ANSUR II (US Army anthropometric survey; publicly released 2017, US federal government work; the release page states no licence: 'They were made available publicly in 2017.')
-
-The MIT licence covers the repository as published by its owner; the terms of the original data source are quoted above.
+Survey report linked on that page, https://tools.openlab.psu.edu/publicData/ANSURII-TR15-007.pdf (Gordon et al. 2015, Report No.
+NATICK/TR-15/007), cover page and SF 298 box 12 "DISTRIBUTION / AVAILABILITY STATEMENT":
+"Approved for public release; distribution is unlimited"
+"U.S. Army Natick Soldier Research, Development and Engineering Center"

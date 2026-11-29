@@ -39,7 +39,7 @@ in `provenance/import_drops.jsonl`.
 | **B** | a later paper published or used this exact table as a multi-target task and defined these targets | Feldman et al. (2023) define (F7, F9) as the response of the protein table |
 | **C** | weaker: a paper models the same target set jointly on *other* data, or the source lists the columns as measured outcomes but states a different main task | NHANES blood pressure: systolic/diastolic modelled jointly on a Chinese cohort |
 
-All tier C datasets come from the import (the original collection accepted only A and B). Leave them out with
+No tier C dataset is left after the manual review (they came from the import; the original collection accepted only A and B). If new ones come in, leave them out with
 `show_datasets()` -> `df[df.tier != "C"]` if your use needs the stricter standard. `target_provenance.quote`
 is verbatim when `target_provenance.verbatim` is true; otherwise it summarises the cited source.
 

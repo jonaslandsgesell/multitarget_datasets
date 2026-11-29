@@ -1,7 +1,7 @@
 """Self-contained loader for dataset nhanes_2007_2012_spirometry.
 
-NHANES 2007-2012 spirometry: FEV1, FVC and PEF from age, sex and body measures
-Source: https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/SPX_G.htm
+NHANES 2007-2012 spirometry: FEV1 and FVC from sex, age, height and weight (refined dataset of Zavorsky 2024)
+Source: https://data.mendeley.com/datasets/dwjykg3xww/1
 Imported from MT_ScoringBench_Datasets (entry 'nhanes/spirometry', commit a3fbbcb).
 
 load(out_dir=None)               -> (X, Y) from X.parquet / Y.parquet next to this file (or in out_dir)
@@ -66,20 +66,12 @@ _ur.urlopen = _resilient_urlopen
 
 HERE = Path(__file__).resolve().parent
 SLUG = "nhanes_2007_2012_spirometry"
-URLS = [
-    "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/DEMO_E.xpt",
-    "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/BMX_E.xpt",
-    "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/SPX_E.xpt",
-    "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/DEMO_F.xpt",
-    "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/BMX_F.xpt",
-    "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/SPX_F.xpt",
-    "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/DEMO_G.xpt",
-    "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/BMX_G.xpt",
-    "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/SPX_G.xpt"
+URLS = [  # Zavorsky (2024), refined NHANES 2007-2012 spirometry dataset, Mendeley Data dwjykg3xww.1
+    "https://data.mendeley.com/public-files/datasets/dwjykg3xww/files/2ac262d6-7d46-426d-a6f0-b5c6b61d796a/file_downloaded"
 ]
-NAMES = ["0_2007_DEMO_E.xpt", "1_2007_BMX_E.xpt", "2_2007_SPX_E.xpt", "3_2009_DEMO_F.xpt", "4_2009_BMX_F.xpt", "5_2009_SPX_F.xpt", "6_2011_DEMO_G.xpt", "7_2011_BMX_G.xpt", "8_2011_SPX_G.xpt"]  # local file names of the downloads
-TARGET_COLS = ["fev1", "fvc", "pef"]
-FEATURE_COLS = None  # None: every column that is neither a target nor in DROP_COLS
+NAMES = ["0_NHANES_2007_2012_Only_Acceptable_Spirometry_Values.csv"]  # local file names of the downloads
+TARGET_COLS = ["Baseline_FEV1_L", "Baseline_FVC_L"]  # Zavorsky's third outcome, the ratio, is FEV1 / FVC
+FEATURE_COLS = ["male", "Age", "Height", "Weight"]  # predictors of his FEV1 and FVC equations (separate by sex)
 DROP_COLS = []
 REDISTRIBUTION = "full"
 DL_DIR = HERE.parents[2] / "downloads" / SLUG
@@ -119,41 +111,15 @@ def sha256(p):
     return h.hexdigest()
 
 
-# ---------------------------------------------------------------- reading the source files
-# CDC NHANES SAS transport (XPT) files, joined on the participant id SEQN per survey cycle; several cycles are
-# stacked, and the cycle (first survey year) is kept in the column "cycle".
-CYCLES = {'2007': ['DEMO_E', 'BMX_E', 'SPX_E'], '2009': ['DEMO_F', 'BMX_F', 'SPX_F'], '2011': ['DEMO_G', 'BMX_G', 'SPX_G']}
-
-
+# ---------------------------------------------------------------- reading the source file
 def read(paths):
-    it = iter(paths)
-    stacked = []
-    for cycle, names in CYCLES.items():
-        frames = [pd.read_sas(next(it), format="xport") for _ in names]
-        stacked.append(functools.reduce(lambda left, right: left.merge(right, on="SEQN"), frames).assign(cycle=int(cycle)))
-    return pd.concat(stacked, ignore_index=True)
+    return pd.read_csv(paths[0], encoding="utf-8-sig", low_memory=False)
 
 
-# ---------------------------------------------------------------- preparation (MT_ScoringBench_Datasets tools/prepare/nhanes_spirometry.py)
-# nhanes/spirometry: baseline FEV1, FVC and PEF (NHANES 2007-2012) from age, sex and body measures.
-#
-# Only tests with quality grade A or B for FVC and FEV1 are kept. Race and
-# ethnicity are left out on purpose (race-neutral reference equations, GLI
-# Global); the other spirometry volumes are parts of the same manoeuvre and are
-# not used.
-import pandas as pd
-
-GOOD = [b"A", b"B"]
-
-
+# ---------------------------------------------------------------- preparation
 def prepare(df: pd.DataFrame) -> pd.DataFrame:
-    good = df.SPXNQFVC.isin(GOOD) & df.SPXNQFV1.isin(GOOD)
-    out = pd.DataFrame({
-        "fev1": df.SPXNFEV1, "fvc": df.SPXNFVC, "pef": df.SPXNPEF,
-        "age": df.RIDAGEYR, "male": (df.RIAGENDR == 1).astype(int),
-        "height": df.BMXHT, "weight": df.BMXWT, "bmi": df.BMXBMI, "waist": df.BMXWAIST, "cycle": df.cycle,
-    })
-    return out[good].dropna(subset=["fev1", "fvc", "pef", "height"]).reset_index(drop=True)
+    df["male"] = (df["Sex"] == "Male").astype(int)
+    return df
 
 
 # ---------------------------------------------------------------- targets / features

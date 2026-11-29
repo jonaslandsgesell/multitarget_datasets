@@ -11,6 +11,13 @@
     "dg",
     "hg"
   ],
+  "discrete_targets": [
+    {
+      "target": "dg",
+      "n_unique": 24,
+      "grid_step": 0.1
+    }
+  ],
   "feature_cols": [
     "elev",
     "smi",

@@ -66,7 +66,7 @@ URLS = {
     "sobel.mat": "https://raw.githubusercontent.com/KastnerRG/spector/master/results_and_analysis/sobel.mat"
 }
 
-TARGET_COLS = ["run_results_timing", "logic_util", "ram_util", "dsp_util", "mem_util", "fmax"]
+TARGET_COLS = ["run_results_timing", "logic_util"]  # plot_all_DS.m line 65 and Gautier et al. (2016), Sec. III
 
 
 def _sha256(p):

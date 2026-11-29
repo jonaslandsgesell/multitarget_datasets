@@ -41,7 +41,7 @@
       "Drop rows where all targets are NaN; cast targets to float; rename to target_0..target_{d-1} in target_cols order."
     ]
   },
-  "license": "MIT + file LICENSE (agridat package); per-dataset permissions as stated in the Rd file",
+  "license": "GPL-3.0 (data set; Rd: 'Data included here via GPL3 license.'); agridat package code: MIT + file LICENSE",
   "source_papers": [
     {
       "title": "agridat: Agricultural Datasets (R package v1.27)",
@@ -57,7 +57,7 @@
       "year": 2016,
       "arxiv_id": null,
       "doi": "10.1111/ppa.12590",
-      "url": null
+      "url": "https://bsppjournals.onlinelibrary.wiley.com/doi/10.1111/ppa.12590"
     }
   ],
   "target_provenance": {
@@ -108,8 +108,8 @@
   "audit_note": "Lehner et al. 2016 model incidence-yield and incidence-sclerotial-production relationships, so yield and sclerotia are responses and mould incidence is correctly kept as a feature. Borderline: the paper fits the two relationships separately rather than as one joint vector.",
   "license_verified": {
     "status": "VERIFIED",
-    "license": "MIT + file LICENSE",
-    "url": "https://cran.r-project.org/package=agridat (DESCRIPTION; https://github.com/cran/agridat)",
+    "license": "GPL-3.0 (per-dataset statement in man/lehner.soybeanmold.Rd; package: MIT + file LICENSE)",
+    "url": "https://github.com/cran/agridat/blob/522df4238c4cb7ba731c20fddccc99bf8fd04e03/man/lehner.soybeanmold.Rd (data set); https://cran.r-project.org/package=agridat (package DESCRIPTION)",
     "retrieved": "2026-11-27"
   }
 }

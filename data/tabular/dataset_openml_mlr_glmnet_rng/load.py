@@ -72,7 +72,7 @@ URLS = [
 NAMES = ["dataset_42455.pq"]  # local file names of the downloads
 TARGET_COLS = ["perf.mmce", "perf.logloss"]
 FEATURE_COLS = None  # None: every column that is neither a target nor in DROP_COLS
-DROP_COLS = []
+DROP_COLS = ["dataset", "learner", "traintime", "predicttime"]  # 1:1 with task_id; constant; run times measured with the targets
 REDISTRIBUTION = "full"
 DL_DIR = HERE.parents[2] / "downloads" / SLUG
 SIZE_CAP = 100000
@@ -126,8 +126,11 @@ def read(paths):
 def parse(paths):
     df = read(paths)
     df.columns = [str(c) for c in df.columns]
+    df = df[df[TARGET_COLS].notna().any(axis=1)]  # before the categories are built: no levels without rows
     Y = df[TARGET_COLS]
     X = df[FEATURE_COLS] if FEATURE_COLS is not None else df.drop(columns=TARGET_COLS + DROP_COLS)
+    # the OpenML task id is a category, not a number (string levels: parquet keeps them as category)
+    X = X.assign(task_id=X["task_id"].astype(int).astype(str).astype("category"))
     return X, Y
 
 

@@ -122,8 +122,9 @@
     }
   ],
   "target_provenance": {
-    "quote": "Addor et al. 2017 separate the attributes into classes: climatic indices, hydrological signatures (camels_hydro: q_mean, runoff_ratio, slope_fdc, baseflow_index, stream_elas, q5, q95, high_q_freq, high_q_dur, low_q_freq, low_q_dur, zero_q_freq, hfd_mean, computed from observed streamflow) and landscape attributes. Addor et al. 2018: 'we use random forests to predict 15 hydrological signatures in 671 catchments from the CAMELS data set using catchment attributes (climate, topography, soils, vegetation, geology)'",
-    "location": "https://doi.org/10.1029/2018WR022606 (Abstract, Methods); camels_attributes_v2.0.pdf in Zenodo 15529996"
+    "quote": "13 of the 15 signatures predicted in Addor et al. (2018, Table 2), i.e. all signatures distributed in camels_hydro (Addor et al. 2017, Table 3)",
+    "location": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2018WR022606 (Sec. 2.5, Table 2); https://doi.org/10.5194/hess-21-5293-2017 (Table 3)",
+    "verbatim": false
   },
   "notes": "Hydrological signatures (streamflow-derived outcomes) are the declared prediction targets in Addor 2018; the landscape/climate attributes are predictors. zero_q_freq is mostly 0 (ephemeral streams only). Zenodo 15529996 is the NCAR authors' upload of the CAMELS attribute files.",
   "miner": "m4_env_agri_bio",

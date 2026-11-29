@@ -198,6 +198,8 @@ def prepare(df: pd.DataFrame) -> pd.DataFrame:
 def parse(paths):
     df = prepare(read(paths))
     df.columns = [str(c) for c in df.columns]
+    # as in CoCoNet (load_beijing_aq_6d): only rows with all six targets (420,768 -> 383,980)
+    df = df.dropna(subset=TARGET_COLS).reset_index(drop=True)
     Y = df[TARGET_COLS]
     X = df[FEATURE_COLS] if FEATURE_COLS is not None else df.drop(columns=TARGET_COLS + DROP_COLS)
     return X, Y

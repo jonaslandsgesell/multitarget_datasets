@@ -187,27 +187,27 @@
   "source_papers": [
     {
       "title": "Optimisation of large wave farms using a multi-strategy evolutionary framework",
-      "authors": "Neshat, Alexander, Sergiienko, Wagner",
+      "authors": "M. Neshat, B. Alexander, N. Y. Sergiienko, M. Wagner",
       "year": 2020,
-      "arxiv_id": null,
+      "arxiv_id": "2003.09594",
       "doi": "10.1145/3377930.3390235",
-      "url": null
+      "url": "https://arxiv.org/abs/2003.09594"
     },
     {
       "title": "Large-scale Wave Energy Farm (UCI 882)",
-      "authors": "UCI",
+      "authors": "M. Neshat, B. Alexander, N. Y. Sergiienko, M. Wagner (UCI dataset creators)",
       "year": 2023,
       "arxiv_id": null,
       "doi": "10.24432/C5GG7Q",
-      "url": null
+      "url": "https://archive.ics.uci.edu/dataset/882"
     }
   ],
   "target_provenance": {
-    "quote": "As the second plan, predicting the power output of each converter in the wave farm can be interesting.",
-    "location": "https://archive.ics.uci.edu/dataset/882 (Additional Variable Information)",
+    "quote": "[UCI 882, Additional Variable Information:] The main goal is predicting the total power output of the wave farm based on the coordination of WECs (X1, Y1, X2, Y2,..., Xn, Yn). As the second plan, predicting the power output of each converter in the wave farm can be interesting. [UCI 882, What do the instances in this dataset represent?:] Each instance represents the coordination of wave energy converters in a wave farm plus the total power output and individual power of each converter and q-factor. [arXiv:2003.09594, Sec. 2:] We develop a new hybrid multi-strategy evolutionary algorithm for optimising the positions of buoys in the wave farm to maximise the average total farm power output.",
+    "location": "https://archive.ics.uci.edu/dataset/882 (Additional Variable Information; Dataset Information); https://arxiv.org/abs/2003.09594 (Sec. 2 Related Work, last paragraph)",
     "verbatim": true
   },
-  "notes": "[T2] target_cols left null on purpose: fill with the 49 per-converter power columns after inspecting the header; drop total power and q-factor (functions of the targets). d=49: only for RQ2 or as a d-sweep source. | Source: The UCI page names total power as the main task and predicting the power output of each converter as the second task. Introductory paper: Neshat et al. (2020).",
+  "notes": "Total_Power and qW (q-factor) dropped: functions of the 49 per-converter power targets. d=49: only for RQ2 or as a d-sweep source. | Source: The UCI page names total power as the main task and predicting the power output of each converter as the second task. Introductory paper: Neshat et al. (2020).",
   "found_via": {
     "route": "imported from MT_ScoringBench_Datasets (datasets.json entry 'uci/large_wave_energy_farm', commit a3fbbcb); targets declared by the uploader there",
     "paper": "Neshat, Alexander, Sergiienko & Wagner (2020), GECCO, doi:10.1145/3377930.3390235; UCI doi:10.24432/C5GG7Q; data: Neshat et al. (2020); UCI doi:10.24432/C5GG7Q",

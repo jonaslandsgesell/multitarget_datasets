@@ -1,102 +1,99 @@
 {
   "dataset_id": "dataset_nhanes_2007_2012_spirometry",
-  "source_id": "nhanes:2007-2012:DEMO+BMX+SPX",
-  "name": "NHANES 2007-2012 spirometry: FEV1, FVC and PEF from age, sex and body measures",
+  "source_id": "mendeley:dwjykg3xww.1",
+  "name": "NHANES 2007-2012 spirometry: FEV1 and FVC from sex, age, height and weight (refined dataset of Zavorsky 2024)",
   "task_family": "tabular",
-  "n_observations": 16958,
-  "n_rows": 16958,
-  "d_x": 7,
-  "d_y": 3,
+  "n_observations": 16596,
+  "n_rows": 16596,
+  "d_x": 4,
+  "d_y": 2,
   "target_cols": [
-    "fev1",
-    "fvc",
-    "pef"
+    "Baseline_FEV1_L",
+    "Baseline_FVC_L"
   ],
   "feature_cols": [
-    "age",
     "male",
-    "height",
-    "weight",
-    "bmi",
-    "waist",
-    "cycle"
+    "Age",
+    "Height",
+    "Weight"
   ],
-  "drop_cols": [],
+  "drop_cols": [
+    "SEQN",
+    "Baseline_PEF_Ls",
+    "Baseline_FEV1_FVC_Ratio",
+    "Baseline_FEF2575_Ls",
+    "Baseline_Extrapolated_Volume",
+    "Baseline_Forced_Expiratory_Time",
+    "Race",
+    "BMI"
+  ],
   "size_capped": false,
   "subsample_n_rows": null,
   "subsample_seed": null,
   "redistribution": "full",
   "download_recipe": {
     "urls": [
-      "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/DEMO_E.xpt",
-      "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/BMX_E.xpt",
-      "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2007/DataFiles/SPX_E.xpt",
-      "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/DEMO_F.xpt",
-      "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/BMX_F.xpt",
-      "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2009/DataFiles/SPX_F.xpt",
-      "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/DEMO_G.xpt",
-      "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/BMX_G.xpt",
-      "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/SPX_G.xpt"
+      "https://data.mendeley.com/public-files/datasets/dwjykg3xww/files/2ac262d6-7d46-426d-a6f0-b5c6b61d796a/file_downloaded"
     ],
     "archive_member": null,
-    "file_format": "SAS transport (xpt)",
+    "file_format": "csv (UTF-8 with BOM)",
     "parse_steps": [
-      "download the NHANES XPT files {'2007': ['DEMO_E', 'BMX_E', 'SPX_E'], '2009': ['DEMO_F', 'BMX_F', 'SPX_F'], '2011': ['DEMO_G', 'BMX_G', 'SPX_G']}",
-      "per cycle: merge the files on SEQN; stack the cycles with column 'cycle'",
-      "prepare (nhanes_spirometry): nhanes/spirometry: baseline FEV1, FVC and PEF (NHANES 2007-2012) from age, sex and body measures. Only tests with quality grade A or B for FVC and FEV1 are kept. Race and ethnicity are left out on purpose (race-neutral reference equations, GLI Global); the other spirometry volumes are parts of the same manoeuvre and are not used.",
-      "targets = fev1, fvc, pef; features = all other columns",
-      "Drop rows where all targets are NaN; cast targets to float; rename to target_0..target_{d-1} in target_cols order; more than 100000 rows: random subsample of 100000 rows (numpy default_rng(0), sorted)."
+      "pd.read_csv(NHANES_2007_2012_Only_Acceptable_Spirometry_Values.csv, encoding='utf-8-sig'): 16,596 participants, 73 columns",
+      "targets = Baseline_FEV1_L, Baseline_FVC_L (litres)",
+      "features = male (Sex == 'Male'), Age (years, as stored in the file in quarter-year steps), Height (cm), Weight (kg)",
+      "not used: Baseline_PEF_Ls (measured, but not an outcome in the source), Baseline_FEV1_FVC_Ratio (= FEV1 / FVC), the other measures of the same manoeuvre (FEF25-75, extrapolated volume, forced expiratory time), Race and BMI (not in the FEV1/FVC equations; BMI = weight / height^2), SEQN (id), transformed copies of age and height, and all z-scores, limits and classifications derived from the targets",
+      "cast targets to float; rename to target_0..target_1 in target_cols order"
     ],
     "sha256": {
-      "0_2007_DEMO_E.xpt": "02b8e97703d04bc99769c751881bece51ac9ba68cf18a2992a45d3bdfb856147",
-      "1_2007_BMX_E.xpt": "b67b50dbd12c9510b49b6348b595b9fd073c422c0c6eac182f90ac57b491a97d",
-      "2_2007_SPX_E.xpt": "88b4012ccd64f3f276f1afe64feddc26705f62891e0fdd3f16ea36d68dcefe03",
-      "3_2009_DEMO_F.xpt": "78c4d4a6e5eafa9da3bbb24a90d140fef5d8c0cda932a7ff8ee609288d4fae07",
-      "4_2009_BMX_F.xpt": "1fa42e07764037674c3f56e1e76f990e10c32245897597de3d731c57b91d869a",
-      "5_2009_SPX_F.xpt": "99477440c27a4b4423a47bf42632a14fca3281545e42937fc42e0523f0abbcfb",
-      "6_2011_DEMO_G.xpt": "eaf0525d1952626885af3e935415a1f66ad62c18698080e7354789c125af252d",
-      "7_2011_BMX_G.xpt": "4814bfc3047ed400b9d43d285f8c3ea7c940ac6489404a9b699579715d158ec3",
-      "8_2011_SPX_G.xpt": "58177b07ad94a2c005b0c9494cddb82fc94ec8f5c6c13a91b83da035f20770d9"
+      "0_NHANES_2007_2012_Only_Acceptable_Spirometry_Values.csv": "27683dd1f6c8b5b382a18d74a52a9f2ffbea0279419ceafd1b85e669a04e4a59"
     }
   },
-  "license": "US federal public-domain data (CDC/NCHS NHANES); NCHS Data User Agreement applies",
+  "license": "CC BY 4.0 (refined dataset, Mendeley Data dwjykg3xww.1); underlying NHANES data: NCHS Data User Agreement applies",
   "source_papers": [
     {
-      "title": "Spirometric reference values from a sample of the general U.S. population",
-      "authors": "Hankinson, Odencrantz, Fedan",
-      "year": 1999,
+      "title": "A refined spirometry dataset for comparing segmented (piecewise) linear models to that of GAMLSS",
+      "authors": "G. S. Zavorsky",
+      "year": 2024,
       "arxiv_id": null,
-      "doi": null,
-      "url": null
+      "doi": "10.1016/j.dib.2024.111062",
+      "url": "https://doi.org/10.1016/j.dib.2024.111062"
     },
     {
-      "title": "Spirometry data from NHANES 2007-2012 (refined version)",
-      "authors": "Zavorsky",
+      "title": "Debunking the GAMLSS myth: Simplicity reigns in pulmonary function diagnostics",
+      "authors": "G. S. Zavorsky",
+      "year": 2024,
+      "arxiv_id": null,
+      "doi": "10.1016/j.rmed.2024.107836",
+      "url": "https://doi.org/10.1016/j.rmed.2024.107836"
+    },
+    {
+      "title": "Refined NHANES 2007-2012 spirometry dataset for the comparison of segmented (piecewise) linear models to that of GAMLSS (Mendeley Data)",
+      "authors": "G. S. Zavorsky",
       "year": 2024,
       "arxiv_id": null,
       "doi": "10.17632/dwjykg3xww.1",
-      "url": null
+      "url": "https://data.mendeley.com/datasets/dwjykg3xww/1"
     }
   ],
   "target_provenance": {
-    "quote": "Hankinson et al. (1999) give NHANES III reference equations for FEV1, FVC and PEF as functions of age, sex and height (one equation per quantity); same targets on an earlier NHANES survey.",
-    "location": "Am. J. Respir. Crit. Care Med. 159 (1999)",
-    "verbatim": false
+    "quote": "[Zavorsky 2024, Data in Brief, Sec. 4:] Reference equations for FEV 1 , FVC, and the FEV 1 /FVC ratio were developed using three modeling techniques: GAMLSS and segmented linear regression (SLR) for FEV 1 and FVC, and multiple linear regression and GAMLSS for the FEV 1 /FVC ratio. [...] All analyses were performed in the R programming environment, with age, height, and weight identified as key predictors.",
+    "location": "https://doi.org/10.1016/j.dib.2024.111062 (Sec. 4 'Experimental Design, Materials and Methods'; open access, PMC11684394); R code in the supplement mmc1.docx (equations separately for males and females); https://data.mendeley.com/datasets/dwjykg3xww/1 (description)",
+    "verbatim": true
   },
-  "notes": "[T3] ~16-20k participants aged 6-79 over three cycles. prepare: merge on SEQN, keep quality grades A/B (SPXNQFVC, SPXNQFV1), add cycle. Race/ethnicity left out on purpose (race-neutral GLI Global); add RIDRETH1 only as an ablation. A refined version is on Mendeley Data (doi:10.17632/dwjykg3xww.1, CC BY 4.0).",
+  "notes": "Exactly the refined table of Zavorsky (2024): 16,596 NHANES 2007-2012 participants aged 6-80 with grade A or B spirometry. Checked against the NHANES files by SEQN: FEV1, FVC, height and weight are identical for all 16,596; the 362 participants of the earlier own build (16,958) that are missing here have no A/B effort quality (351) or no weight (11). Targets are his FEV1 and FVC; his third outcome FEV1/FVC is an exact function of them. PEF was dropped: it is a column of the file, but no source models it on this survey. Features follow his FEV1 and FVC equations (age, height, weight, separately by sex); all ethnic groups are pooled, as in the paper. The paper fits FEV1 and FVC separately, not jointly. FEV1 <= FVC in every row.",
   "found_via": {
     "route": "imported from MT_ScoringBench_Datasets (datasets.json entry 'nhanes/spirometry', commit a3fbbcb); targets declared by the paper there",
-    "paper": "Hankinson et al. (1999), Am. J. Respir. Crit. Care Med. 159 (NHANES III reference equations for FEV1, FVC, PEF); Zavorsky (2024), Data in Brief, doi:10.17632/dwjykg3xww.1",
+    "paper": "Zavorsky (2024), Data in Brief, doi:10.1016/j.dib.2024.111062; data doi:10.17632/dwjykg3xww.1 (named in the imported entry)",
     "query": null
   },
-  "provenance_tier": "C",
-  "audit_status": "imported_not_audited",
-  "audit_note": "Tier C assigned at import from the MT_ScoringBench entry (targets_declared_by=paper) and its notes; not re-audited by the independent provenance audit (provenance/audit.jsonl).",
+  "provenance_tier": "A",
+  "audit_status": "ok_A",
+  "audit_note": "Manual review 2026-11-29 (was tier C via Hankinson et al. 1999, NHANES III): the creator of this refined dataset declares FEV1 and FVC as the modelled outcomes (Data in Brief, Sec. 4). Borderline: one equation per outcome and sex, no joint model.",
   "license_verified": {
     "status": "VERIFIED",
-    "license": "US federal public-domain data (CDC/NCHS NHANES); NCHS Data User Agreement applies",
-    "url": "https://www.cdc.gov/nchs/data_access/restrictions.htm",
-    "retrieved": "2026-11-27"
+    "license": "CC BY 4.0 (refined dataset, Mendeley Data dwjykg3xww.1); underlying NHANES data: NCHS Data User Agreement applies",
+    "url": "https://data.mendeley.com/datasets/dwjykg3xww/1",
+    "retrieved": "2026-11-29"
   },
   "imported_from": {
     "repository": "MT_ScoringBench_Datasets",
@@ -105,40 +102,35 @@
   },
   "domain": "Biology & medicine",
   "verification": {
-    "timestamp": "2026-11-27T11:55:08+00:00",
+    "timestamp": "2026-11-29T08:21:09+00:00",
     "verifier": "scripts/verify_dataset.py",
     "passed": true,
     "errors": [],
     "warnings": [],
     "checks": {
-      "y_rank": 3,
-      "max_abs_target_corr": 0.94676,
-      "y_fingerprint": "da42a0ee9e9edcdc",
-      "n_rows": 16958,
-      "d_x": 7,
-      "d_y": 3,
+      "y_rank": 2,
+      "max_abs_target_corr": 0.94652,
+      "y_fingerprint": "332df0384b71fcca",
+      "n_rows": 16596,
+      "d_x": 4,
+      "d_y": 2,
       "per_target": {
         "target_0": {
-          "nunique": 3997,
+          "nunique": 3983,
           "finite_share": 1.0
         },
         "target_1": {
-          "nunique": 4807,
-          "finite_share": 1.0
-        },
-        "target_2": {
-          "nunique": 7781,
+          "nunique": 4790,
           "finite_share": 1.0
         }
       },
       "y_dtypes": {
         "target_0": "float64",
-        "target_1": "float64",
-        "target_2": "float64"
+        "target_1": "float64"
       },
-      "shape_fingerprint": "16958x7+3",
-      "content_hash_X": "2559f0bc4c7c6e69",
-      "content_hash_Y": "0b8c69eddb2a5130"
+      "shape_fingerprint": "16596x4+2",
+      "content_hash_X": "e724789789c6d84e",
+      "content_hash_Y": "524226176f8f11e7"
     }
   }
 }

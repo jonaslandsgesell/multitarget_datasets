@@ -49,7 +49,7 @@
   "source_papers": [
     {
       "title": "Multivariate Probabilistic Regression with Natural Gradient Boosting",
-      "authors": "Michael O'Malley, Adam M. Sykulski, Romina Laso-Jadart, Mohammed-Amin Madoui",
+      "authors": "M. O'Malley, A. M. Sykulski, R. Lumpkin, A. Schuler",
       "year": 2021,
       "arxiv_id": "2106.03823",
       "doi": null,
@@ -68,7 +68,7 @@
     "quote": "For the model output, we seek to predict two-dimensional oceanic near-surface velocities as functions of global remotely-sensed climate data. ... [Zenodo:] u, v: The velocities of the drifters (m/s).",
     "location": "https://arxiv.org/html/2106.03823 Section 4.1 (Data); https://zenodo.org/record/5644972 description"
   },
-  "notes": "Daily drogued-drifter observations in the North Atlantic 1992-2019 with interpolated CMEMS wind / geostrophic covariates. 414,697 rows -> 100k random subsample. Rows are temporally/spatially dependent (same drifter on successive days); id dropped.",
+  "notes": "Daily drogued-drifter observations in the North Atlantic 1992-2019; 414,697 rows -> 100k random subsample. Data origin (arXiv:2106.03823, Sec. 4.1): drifter positions and velocities from NOAA's Global Drifter Program (quality-controlled 6-hourly product, low-pass filtered to daily); geostrophic velocity from CMEMS SEALEVEL_GLO_PHY_L4_REP_OBSERVATIONS_008_047 and wind stress / wind speed from CMEMS WIND_GLO_WIND_L4_REP_OBSERVATIONS_012_006, interpolated to the drifter locations. Rows of one drifter are temporally and spatially dependent (successive days): the paper splits by drifter ('we randomly split the dataset, keeping each individual buoy record within the same set', Sec. 4.3); a random row split is far too optimistic. The drifter id is not a feature.",
   "miner": "m5_prob_mogp",
   "verification": {
     "timestamp": "2026-11-26T22:34:31+00:00",
@@ -104,7 +104,7 @@
   },
   "provenance_tier": "A",
   "audit_status": "ok_A",
-  "audit_note": "Zenodo 5644972 by the NGBoost-multivariate authors: drifter velocities u, v are the model output predicted from remotely sensed covariates (arXiv 2106.03823 Sec. 4.1).",
+  "audit_note": "Zenodo 5644972 by the NGBoost-multivariate authors (O'Malley, Sykulski, Lumpkin, Schuler): drifter velocities u, v are the model output predicted from remotely sensed covariates (arXiv 2106.03823 Sec. 4.1). Authors corrected 2026-11-28.",
   "found_via": {
     "route": "paper-first search by m5_prob_mogp (ledger source_paper: O'Malley et al. 2021 arXiv:2106.03823); data at https://zenodo.org/record/5644972",
     "paper": "Multivariate Probabilistic Regression with Natural Gradient Boosting (2106.03823)",
@@ -115,5 +115,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/5644972",
     "retrieved": "2026-11-27"
-  }
+  },
+  "requires": [
+    "h5py"
+  ]
 }

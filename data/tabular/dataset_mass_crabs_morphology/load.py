@@ -71,7 +71,7 @@ URLS = [
 ]
 NAMES = ["0_crabs.csv"]  # local file names of the downloads
 TARGET_COLS = ["CW", "FL", "RW"]
-FEATURE_COLS = None  # None: every column that is neither a target nor in DROP_COLS
+FEATURE_COLS = ["CL", "BD"]  # Dang et al. (2017), Sec. 6.2.3: CL and BD are the predictors; sex and colour are the 4 known classes, not inputs
 DROP_COLS = ["rownames", "index"]
 REDISTRIBUTION = "full"
 DL_DIR = HERE.parents[2] / "downloads" / SLUG

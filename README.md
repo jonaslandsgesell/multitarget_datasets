@@ -1,6 +1,6 @@
 # multitarget_datasets
 
-161 real-world **multi-target regression datasets** (`dim(y) > 1`, tabular), each with
+127 real-world **multi-target regression datasets** (`dim(y) > 1`, tabular), each with
 - **where it comes from**: download URL, sha256 of the source file, the papers, and the sentence of the source that
   declares the target columns (`description.json`),
 - **its licence**: the source's own statement, copied word for word (`LICENSE.txt`),
@@ -27,9 +27,9 @@ Command line: `mtd-show [--family tabular] [--no-stats]`.
 ## What is in it
 | family | datasets | | provenance tier | datasets | | data | datasets |
 |---|---|---|---|---|---|---|---|
-| `tabular` | 85 | | A (declared by the data creators) | 130 | | data shipped (parquet) | 158 |
-| `multi_property` | 39 | | B (defined by a paper on this table) | 21 | | recipe-only | 3 |
-| `multi_output_sim` | 36 | | C (weaker, see below) | 10 | | | |
+| `tabular` | 65 | | A (declared by the data creators) | 103 | | data shipped (parquet) | 127 |
+| `multi_property` | 29 | | B (defined by a paper on this table) | 24 | | recipe-only | 0 |
+| `multi_output_sim` | 32 | | C (weaker, see below) | 0 | | | |
 | `multi_horizon` | 1 | | | | | | |
 
 Families: `tabular` (observational / measured tables), `multi_property` (several chemical, material or biological
@@ -46,32 +46,42 @@ Every folder `data/<family>/dataset_<slug>/` holds:
 | `LICENSE.txt` | the source's licence statement, verbatim, with URL and retrieval date |
 | `load.py` | `download_and_build()` rebuilds the parquets from the public source; `load()` reads them |
 | `X.parquet`, `Y.parquet` | features (original names) and targets `target_0..` (original names in `target_cols`); Git LFS |
+| `split.parquet` | only where the data creators prescribe a split (`uci_gas_turbine_co_nox`, `tomato_nir_taste_compounds`): row-aligned column `split` (train / validation / test), described in the field `split` of `description.json`; Git LFS |
+| `groups.parquet` | only where rows cluster by something that is not a feature (`ucph_sugar_process_fluorescence`: time block): row-aligned group column for a grouped split, described in the field `groups` of `description.json`; Git LFS |
 
 **Provenance tiers.** **A**: the data creators/uploaders declare these columns as the outputs. **B**: a paper
 published or used this exact table with these targets. **C** (weaker): a paper models the same targets jointly on
 other data, or the source names the columns as measured outcomes but a different main task. Details and examples:
 [docs/collection_method.md](docs/collection_method.md).
 
+**Discrete targets.** `discrete_targets` in `description.json` lists every target with at most 30 distinct values,
+plus single targets with more values on a coarse grid (CO in `uci_beijing_multisite_air_quality`: 99 % multiples of 100; SSC in `tomato_nir_taste_compounds`: 97 % multiples of 0.05)
+(`n_unique`; `grid_step` = spacing of the values, `null` if they are not on a regular grid). Density-based scores such
+as the NLL can be gamed on such targets (sharp peaks on the grid points) and become unstable; dequantize them
+(add uniform noise of width `grid_step`) or score them with CRPS / energy score only.
+
 The repository merges two independently built collections: 116 datasets collected paper-first and audited
 (`provenance/`; 9 more were dropped because their source could not be rebuilt reliably, see
 `provenance/reproducibility_drops.jsonl`), and 45 datasets imported from MT_ScoringBench_Datasets (marked `imported_from` in their
-`description.json`; datasets in both collections are kept once, see `provenance/import_drops.jsonl`).
+`description.json`; datasets in both collections are kept once, see `provenance/import_drops.jsonl`). A manual review of every
+source (November 2026) then dropped 38 of these 161 datasets and added 4 (MEPS panels 19-21, QM8): 127 remain. Dropped datasets
+that need a grouped split are listed in `provenance/dropped_needs_group_split.txt`.
 
 ## Licences - read this
 - **Code and docs: MIT** (`LICENSE`).
 - **Each dataset keeps its original licence**: `data/<family>/dataset_<slug>/LICENSE.txt` holds the statement taken from
   the source (URL, retrieval date, verbatim text). `metadata/licenses.csv` lists them, `metadata/redistribution_assessment.csv`
   says why each dataset may be shipped (not legal advice).
-- **Recipe-only datasets** (3): when the source grants no right to redistribute the data (no licence stated at the
+- **Recipe-only datasets** (currently none): when the source grants no right to redistribute the data (no licence stated at the
   source, or terms of use that the provider can revoke), the folder has **no parquets**, only `description.json`, `load.py` and
   `LICENSE.txt`. `mtd.load(name)` then downloads the data from the original source and builds it into a local cache
   (`MTD_CACHE_DIR`, default `~/.cache/multitarget_datasets`) on first use, and checks it against the hashes of the verified
   build. They are marked `redistribution = recipe_only` in `show_datasets()`.
-- Shipped data: 109 permissive (attribution / public domain), 14 GPL (R-package data), 6 share-alike (CC BY-SA / ODbL),
-  **4 non-commercial only** (CC BY-NC / NC-SA), 12 where the source only labels the data open/public (e.g. OpenML "Public",
-  "available for public use"), 8 from MIT repositories with separate data terms (e.g. the CDC NCHS Data User Agreement),
-  3 NHANES tables (US public-domain data, NCHS Data User Agreement) and 2 US federal government works whose source
-  page states no licence (BTS, Census; 17 U.S.C. 105).
+- Shipped data: 88 permissive (attribution / public domain), 11 GPL (R-package data), 5 share-alike (CC BY-SA / ODbL),
+  12 where the source only labels the data open/public (e.g. OpenML "Public", "available for public use"), 6 from MIT
+  repositories with separate data terms (e.g. the CDC NCHS Data User Agreement), 3 MEPS tables (AHRQ, MEPS Data Use Agreement),
+  1 refined NHANES table (CC BY 4.0, NCHS Data User Agreement for the underlying data) and 1 US Army survey released for
+  public use (ANSUR II). **None is restricted to non-commercial use.**
   Read the `LICENSE.txt` before reuse, and cite the source papers in `description.json`.
 
 ## Adding a dataset
@@ -102,8 +112,8 @@ mtd-kci-screen                    # d=2 on all datasets -> metadata/kci_screen_d
 mtd-kci-screen --target_dims 2 3 5 --workers 8 --only uci_tetouan_power
 ```
 The screen uses the first `d` targets in column order (`target_0, ...`) on a fixed 20% curation split (<= 1000 rows).
-Committed result at d=2 (`metadata/kci_screen_d2.csv`): **70 of 161 (43%) conditionally dependent** (64 selected + 6 with scale
-ratio > 500), 47 KCI not significant, 20 significant but residual dcor < 0.20, 24 rejected as non-continuous
+Committed result at d=2 (`metadata/kci_screen_d2.csv`): **54 of 127 (43%) conditionally dependent** (49 selected + 5 with scale
+ratio > 500), 37 KCI not significant, 20 significant but residual dcor < 0.20, 16 rejected as non-continuous
 (ordinal/count-like) targets. On the original 116 datasets it gives the same decisions and p-values as ScoringBench's
 own screening script.
 
@@ -127,4 +137,4 @@ Some datasets are small (100-300 rows). Audits of the original collection were d
 fetched source text; a few quotes are paraphrases (see `provenance/audit.jsonl`), and imported datasets were not
 re-audited (`audit_status: imported_not_audited`; `target_provenance.verbatim` says whether the quote is verbatim).
 The relation check can miss relations hidden by noise and may flag repeated-measure data conservatively. Several
-sources contribute many datasets (e.g. 11 Mulan MTR sets, 9 tables from Dheur et al.'s benchmark repository).
+sources contribute many datasets (e.g. 10 Mulan MTR sets, 7 tables from Dheur et al.'s benchmark repository).

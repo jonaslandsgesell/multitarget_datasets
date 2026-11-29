@@ -63,8 +63,8 @@ RAW = ROOT / "downloads" / SLUG
 
 # local file name -> URL
 URLS = {
-    "data.csv": "https://raw.githubusercontent.com/the-matter-lab/olympus/main/src/olympus/datasets/dataset_redoxmers/data.csv",
-    "descriptors.csv": "https://raw.githubusercontent.com/the-matter-lab/olympus/main/src/olympus/datasets/dataset_redoxmers/descriptors.csv"
+    "data.csv": "https://raw.githubusercontent.com/the-matter-lab/olympus/440b6b58ebfcaa2391cff7e94b570fb4fda98d68/src/olympus/datasets/dataset_redoxmers/data.csv",
+    "descriptors.csv": "https://raw.githubusercontent.com/the-matter-lab/olympus/440b6b58ebfcaa2391cff7e94b570fb4fda98d68/src/olympus/datasets/dataset_redoxmers/descriptors.csv"
 }
 
 TARGET_COLS = ["abs_lam_diff", "ered", "gsol"]

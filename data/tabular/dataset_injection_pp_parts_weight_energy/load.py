@@ -185,7 +185,7 @@ META = {
         "quote": "For each injection batch, the dataset provides: Process parameters used during the injection cycle. Individual part-weight measurements for batch (5 injected parts by batch). Average part weight. Energy consumption. Cycle time. Qualitative viability label. ... intended to support research in ... surrogate modeling, multi-objective optimization",
         "location": "https://zenodo.org/records/20309380 (record description)",
     },
-    "notes": "1000 batches, 777 with at least one measured target. Of the declared outcomes, cycle_time is an exact linear function of the process settings (not a stochastic response) and replicate weights are summarised by weight_avg; both excluded and listed in drop_cols.",
+    "notes": "1000 batches, 777 with at least one measured target. Of the declared outcomes, cycle_time is an exact linear function of the process settings (not a stochastic response) and replicate weights are summarised by weight_avg; both excluded and listed in drop_cols. Correction: 860 batches have at least one of the two targets (739 weight, 777 energy). Perez-Gonzalez et al. (2026) optimise three objectives: target-weight accuracy, energy consumption and cycle time. Cycle time is calculated analytically from the process settings (exact linear function of X, R² = 1), so its conditional distribution is degenerate; it is dropped. Target-weight accuracy is a function of weight_avg, which is kept as the target.",
 }
 
 # ---------------- generic build ----------------

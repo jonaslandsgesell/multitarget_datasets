@@ -1,0 +1,142 @@
+{
+  "dataset_id": "dataset_perovskite_modules_pce_jsc_ff",
+  "source_id": "zenodo:19021279",
+  "name": "Perovskite solar modules literature dataset (PCE, Jsc, FF)",
+  "task_family": "multi_property",
+  "n_observations": 332,
+  "n_rows": 332,
+  "d_x": 29,
+  "d_y": 3,
+  "target_cols": [
+    "Efficiency (%)",
+    "Jsc (mA/cm2)",
+    "FF (%)"
+  ],
+  "feature_cols": [
+    "Area (cm2)",
+    "Substrate",
+    "Substrate function (eV)",
+    "Cs",
+    "FA",
+    "MA",
+    "Br",
+    "I",
+    "Cl",
+    "perovskite Eg (eV)",
+    "ETL_1",
+    "ETL_1 CB (eV)",
+    "ETL_1 VB (eV)",
+    "ETL_2",
+    "ETL_2 CB (eV)",
+    "ETL_2 VB (eV)",
+    "HTL_1",
+    "HTL_1 CB (eV)",
+    "HTL_1 VB (eV)",
+    "HTL_2",
+    "HTL_2 CB (eV)",
+    "HTL_2 VB (eV)",
+    "Electrode",
+    "Electrode function (eV)",
+    "Additive_1",
+    "Additive_2",
+    "Surface passivator",
+    "Structure",
+    "Preparation process"
+  ],
+  "drop_cols": [
+    "Publication time",
+    "Voc (V) (three-class classification target in the source)",
+    "humidity(%)",
+    "temperature(\u2103)",
+    "Light intensity(mW/cm2)",
+    "Test time\uff08h\uff09",
+    "lifetime",
+    "DOI"
+  ],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "download_recipe": {
+    "urls": [
+      "https://zenodo.org/api/records/19021279/files/original%20dataset.xlsx/content"
+    ],
+    "local_files": [
+      "original dataset.xlsx"
+    ],
+    "sha256": {
+      "original dataset.xlsx": "5742d751e9e1f2776ef335581d07cb7d88dad050188d8884411a7a3d6af259ce"
+    },
+    "archive_member": null,
+    "file_format": "xlsx single sheet",
+    "parse_steps": "pd.read_excel(file); X = all device/composition columns (area, substrate + work function, Cs/FA/MA/Br/I/Cl fractions, bandgap, ETL/HTL layers + band edges, electrode + work function, additives, passivator, structure, preparation process) with string columns kept as strings; Y = [Efficiency (%) (PCE), Jsc (mA/cm2), FF (%)]. Dropped: Voc (V) (with Voc, PCE = Voc*Jsc*FF/100 would be determined by the other targets; neither target nor feature here), stability-test block (humidity, temperature, light intensity, test time, lifetime: a separate, sparsely reported outcome), publication time and DOI."
+  },
+  "license": "CC BY 4.0",
+  "source_papers": [
+    {
+      "title": "Machine learning-guided scalable manufacturing of high-efficiency perovskite solar modules (data and code)",
+      "authors": "Luo, Long",
+      "year": 2026,
+      "arxiv_id": null,
+      "doi": "10.5281/zenodo.19021279",
+      "url": "https://zenodo.org/records/19021279"
+    }
+  ],
+  "target_provenance": {
+    "quote": "This code constructs a multi-objective predictive model for perovskite solar cells based on XGBoost, performing regression predictions for PCE, Jsc, and FF, and a three-class classification prediction for Voc.",
+    "location": "https://zenodo.org/records/19021279 (Description, third paragraph; XGBoost.ipynb)",
+    "verbatim": true
+  },
+  "notes": "Targets are the three regression targets of the source's multi-objective model (XGBoost.ipynb); Voc is a three-class target there (cut at its quartiles) and is neither target nor feature here. The two other notebooks of the record (PCE Prediction.ipynb, Robustness Verification.ipynb, the 'four-target prediction model') also regress Voc; PCE, Jsc and FF are regressed in all three. PCE = Voc*Jsc*FF/100 holds within 0.1 for 91 % of the rows, so all four together would be redundant. Without Voc the relation is not exact but remains strong: PCE from Jsc and FF, degree-2 polynomial, 5-fold CV R2 0.85 (Voc varies little: mean 1.09, std 0.12). The source normalises the cation and halide fractions, encodes the categories and imputes medians; here the raw columns are kept. 150 of 332 rows share their features with another row.",
+  "miner": "m2_materials_chem",
+  "verification": {
+    "timestamp": "2026-11-29T15:11:54+00:00",
+    "verifier": "scripts/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 3,
+      "max_abs_target_corr": 0.83175,
+      "y_fingerprint": "9ac29b958485b6dc",
+      "n_rows": 332,
+      "d_x": 29,
+      "d_y": 3,
+      "per_target": {
+        "target_0": {
+          "nunique": 278,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 322,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 225,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64"
+      },
+      "shape_fingerprint": "332x29+3",
+      "content_hash_X": "ec6ddd768ac91b9d",
+      "content_hash_Y": "e14972939195fce5"
+    }
+  },
+  "provenance_tier": "A",
+  "audit_status": "ok_A",
+  "audit_note": "Zenodo 19021279 (data and code by Luo, Long): 'regression predictions for PCE, Jsc, and FF, and a three-class classification prediction for Voc'; exactly these three regression targets are kept (one model per target in the source). Earlier version of this folder kept Voc and dropped PCE.",
+  "found_via": {
+    "route": "paper-first search by m2_materials_chem (ledger source_paper: Zenodo 19021279); data at https://zenodo.org/records/19021279",
+    "paper": "Machine learning-guided scalable manufacturing of high-efficiency perovskite solar modules (data and code) (10.5281/zenodo.19021279)",
+    "query": null
+  },
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "Creative Commons Attribution 4.0 International (cc-by-4.0)",
+    "url": "Zenodo",
+    "retrieved": "2026-11-27"
+  }
+}

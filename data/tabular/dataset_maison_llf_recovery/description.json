@@ -14,6 +14,33 @@
     "tug",
     "chairstand"
   ],
+  "discrete_targets": [
+    {
+      "target": "sis",
+      "n_unique": 16,
+      "grid_step": 1.0
+    },
+    {
+      "target": "ohs",
+      "n_unique": 27,
+      "grid_step": 1.0
+    },
+    {
+      "target": "oks",
+      "n_unique": 28,
+      "grid_step": 1.0
+    },
+    {
+      "target": "tug",
+      "n_unique": 29,
+      "grid_step": 1.0
+    },
+    {
+      "target": "chairstand",
+      "n_unique": 15,
+      "grid_step": 1.0
+    }
+  ],
   "feature_cols": [
     "acceleration-count",
     "acceleration-mean",
@@ -120,25 +147,41 @@
       "Drop rows where ALL targets are NaN (none needed; all rows have at least 4 of 5 targets non-missing)."
     ]
   },
-  "license": "CC0 1.0 Universal (public domain). Cite: Boursi et al. 2026 arXiv:2608.23531 / Zenodo doi:10.5281/zenodo.17943110",
+  "license": "CC0 1.0 Universal (public domain). Cite: Ray et al. 2026 arXiv:2608.23531; Abedi et al. 2025, Sci Data 12, 733, doi:10.1038/s41597-025-05069-7; Zenodo doi:10.5281/zenodo.17943110",
   "source_papers": [
     {
       "title": "Predicting Multiple Clinical Outcomes Related to Functional Recovery and Social Isolation Among Older Adults After Lower-Limb Fracture or Hip Replacement",
-      "authors": "Boursi et al.",
+      "authors": "S. Ray, P. K. Mishra, A. Abedi, C. H. Chu, A. Ahmad, S. S. Khan",
       "year": 2026,
       "arxiv_id": "2608.23531",
       "doi": null,
       "url": "https://arxiv.org/abs/2608.23531"
+    },
+    {
+      "title": "Multimodal sensor dataset for monitoring older adults post lower limb fractures in community settings",
+      "authors": "A. Abedi, C. H. Chu, S. S. Khan",
+      "year": 2025,
+      "arxiv_id": null,
+      "doi": "10.1038/s41597-025-05069-7",
+      "url": "https://doi.org/10.1038/s41597-025-05069-7"
+    },
+    {
+      "title": "MAISON-LLF dataset (Zenodo)",
+      "authors": "A. Abedi, C. Chu, S. S. Khan",
+      "year": 2025,
+      "arxiv_id": null,
+      "doi": "10.5281/zenodo.17943110",
+      "url": "https://zenodo.org/records/17943110"
     }
   ],
   "target_provenance": {
     "quote": "Five clinical outcomes were assessed every two weeks: the Social Isolation Scale, Oxford Hip Score, Oxford Knee Score, Timed Up and Go test, and 30-second Chair Stand test.",
     "location": "arXiv:2608.23531 abstract; data at https://zenodo.org/records/17943110"
   },
-  "notes": "1008 participant-day instances from 18 older adults monitored for up to 8 weeks after lower-limb fracture or hip replacement, using wearable sensors (accelerometer, heart rate, GPS, sleep, step count). Clinical assessments were collected biweekly and assigned to preceding 14-day windows of sensor data. All 5 targets are whole-number scores (integer counts or Likert sums); TUG is in seconds. 14 TUG=0 entries from participant 9 converted to NaN. All 1008 rows have values for 4/5 targets; 994/1008 (98.6%) have all 5 targets. The same clinical score repeats within each 14-day assessment window for a participant.",
+  "notes": "1008 participant-day instances from 18 older adults monitored for up to 8 weeks after lower-limb fracture or hip replacement, using wearable sensors (accelerometer, heart rate, GPS, sleep, step count). Clinical assessments were collected biweekly and assigned to preceding 14-day windows of sensor data. All 5 targets are whole-number scores (integer counts or Likert sums); TUG is in seconds. 14 TUG=0 entries from participant 9 converted to NaN. All 1008 rows have values for 4/5 targets; 994/1008 (98.6%) have all 5 targets. The same clinical score repeats within each 14-day assessment window for a participant. Features are imputed: 'For days with missing sensor recordings for a participant, the corresponding sensor values were imputed using the mean of that participant's other days within the same week and biweekly clinical assessment period' (Zenodo 17943110 description); the imputation was done at the sensor level before feature extraction.",
   "found_via": {
-    "route": "arXiv search 'multi-output regression' -> arXiv:2608.23531 (Boursi et al. 2026) -> Zenodo record 17943110",
-    "paper": "Boursi et al. (2026) 'Predicting Multiple Clinical Outcomes Related to Functional Recovery and Social Isolation Among Older Adults After Lower-Limb Fracture or Hip Replacement', arXiv:2608.23531",
+    "route": "arXiv search 'multi-output regression' -> arXiv:2608.23531 (Ray et al. 2026) -> Zenodo record 17943110",
+    "paper": "Ray, Mishra, Abedi, Chu, Ahmad & Khan (2026) 'Predicting Multiple Clinical Outcomes Related to Functional Recovery and Social Isolation Among Older Adults After Lower-Limb Fracture or Hip Replacement', arXiv:2608.23531",
     "query": "multi-output regression dataset 2026 tabular clinical outcomes"
   },
   "miner": "m1_mtr_core",

@@ -263,11 +263,11 @@
   "source_papers": [
     {
       "title": "MoleculeNet: a benchmark for molecular machine learning",
-      "authors": "Wu et al.",
+      "authors": "Z. Wu, B. Ramsundar, E.N. Feinberg, J. Gomes, C. Geniesse, A.S. Pappu, K. Leswing, V. Pande",
       "year": 2018,
       "arxiv_id": "1703.00564",
       "doi": "10.1039/C7SC02664A",
-      "url": null
+      "url": "https://arxiv.org/pdf/1703.00564"
     },
     {
       "title": "Quantum chemistry structures and properties of 134 kilo molecules",
@@ -275,23 +275,23 @@
       "year": 2014,
       "arxiv_id": null,
       "doi": "10.1038/sdata.2014.22",
-      "url": null
+      "url": "https://doi.org/10.1038/sdata.2014.22"
     }
   ],
   "target_provenance": {
-    "quote": "MoleculeNet (Wu et al. 2018) defines the QM9 property columns of this CSV as its 12 regression tasks; kept are mu, alpha, homo, lumo, r2, zpve, u0, cv (gap = lumo - homo and the near copies u298/h298/g298 of u0 are left out).",
-    "location": "doi:10.1039/C7SC02664A (QM9 task list)",
-    "verbatim": false
+    "quote": "QM9 SMILES, 3D coordinates 12 Regression 133885 Random MAE | mu, alpha, HOMO, LUMO, gap, R2, ZPVE, U0, U, H, G, Cv",
+    "location": "arXiv:1703.00564, Table 1 (p. 8, row QM9) | Table 12 (p. 53, task column); joint training: Table 9 (p. 52, Multitask and Multitask(CM) on QM9)",
+    "verbatim": true
   },
-  "notes": "130,831 small organic molecules (133,885 minus the 3054 that failed the authors' geometry consistency check), DFT-computed properties (MoleculeNet QM9 tasks without gap = lumo - homo and the near copies u298/h298/g298 of u0); features: RDKit 2D descriptors of the SMILES.",
+  "notes": "130,831 small organic molecules (133,885 minus the 3054 that failed the authors' geometry consistency check), DFT-computed properties (MoleculeNet QM9 tasks without gap = lumo - homo and the near copies u298/h298/g298 of u0); features: RDKit 2D descriptors of the SMILES. Kept are 8 of the 12 MoleculeNet tasks: gap is exactly lumo - homo, and u298/h298/g298 are near copies of u0. Features differ from MoleculeNet: there 'geometric properties (atomic coordinates) are integrated into features' (p. 8-9), here RDKit 2D descriptors of the SMILES. The DFT values depend on the 3D geometry, so 2D features leave a residual uncertainty that the source does not have.",
   "found_via": {
     "route": "imported from MT_ScoringBench_Datasets (datasets.json entry 'moleculenet/qm9', commit a3fbbcb); targets declared by the paper there",
     "paper": "Ramakrishnan et al. (2014), Scientific Data; Wu et al. (2018), MoleculeNet",
     "query": null
   },
   "provenance_tier": "B",
-  "audit_status": "imported_not_audited",
-  "audit_note": "Tier B assigned at import from the MT_ScoringBench entry (targets_declared_by=paper) and its notes; not re-audited by the independent provenance audit (provenance/audit.jsonl).",
+  "audit_status": "ok_B",
+  "audit_note": "MoleculeNet (Wu et al. 2018) defines 12 regression tasks on this table (Table 1; names in Table 12) and trains multitask networks on them (Table 9); tables checked in arXiv:1703.00564. Kept: 8 tasks; features are RDKit 2D descriptors instead of 3D coordinates.",
   "license_verified": {
     "status": "VERIFIED",
     "license": "CC0 1.0 (original QM9 deposit on figshare)",

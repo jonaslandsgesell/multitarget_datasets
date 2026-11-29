@@ -58,8 +58,16 @@
   "license": "CC BY-SA 4.0",
   "source_papers": [
     {
-      "title": "Towards a Comprehensive Benchmark for High-Level Synthesis Targeted to FPGAs",
+      "title": "Towards a Comprehensive Benchmark for High-Level Synthesis Targeted to FPGAs (NeurIPS 2023 Datasets and Benchmarks)",
       "authors": "Y. Bai, A. Sohrabizadeh, Z. Qin, Z. Hu, Y. Sun, J. Cong",
+      "year": 2023,
+      "arxiv_id": null,
+      "doi": null,
+      "url": "https://papers.neurips.cc/paper_files/paper/2023/file/8dfc3a2720a4112243a285b98e0d4415-Paper-Datasets_and_Benchmarks.pdf"
+    },
+    {
+      "title": "HLSyn (GitHub repository with the data; the paper links https://github.com/UCLA-DM/HLSyn)",
+      "authors": "Z. Qin et al.",
       "year": 2023,
       "arxiv_id": null,
       "doi": null,
@@ -67,10 +75,10 @@
     }
   ],
   "target_provenance": {
-    "quote": "The value of each design data point contains the following fields: points: the dictionary stores the specific values for each pragma parameter. valid: if the design is a valid design. Notice that if for a design point valid=False but perf != 0, it can still be used for regression task. perf: value of the performance target. res_util: a dictionary of values for the resource utilization targets",
-    "location": "https://github.com/ZongyueQin/HLSyn/blob/main/README.md (section 'Data Content and Format')"
+    "quote": "The value of each design data point contains the following fields: points: the dictionary stores the specific values for each pragma parameter. valid: if the design is a valid design. Notice that if for a design point valid=False but perf != 0, it can still be used for regression task. perf: value of the performance target. res_util: a dictionary of values for the resource utilization targets [Bai et al. 2023, Sec. 4:] The labels come in the form of 5 target values: PERF, DSP, BRAM, LUT, and FF. [...] For the valid designs, we perform the regression task of predicting each one of the 5 target values. Table 4 shows the statistics of the prediction targets, i.e., output of a machine learning model. [Table 4:] Dataset statistics for the output.",
+    "location": "https://github.com/ZongyueQin/HLSyn/blob/main/README.md (section 'Data Content and Format'); https://papers.neurips.cc/paper_files/paper/2023/file/8dfc3a2720a4112243a285b98e0d4415-Paper-Datasets_and_Benchmarks.pdf (Sec. 4, Table 4; Table 2: GEMM-P has 1160 designs in SDx (v1))"
   },
-  "notes": "Kernel gemm-p, HLS tool version v18 (AMD/Xilinx SDx 2018.3); every design synthesised by the authors. Targets are latency and the four absolute resource counts (util-* dropped as exact rescalings). Pragma knobs take few discrete values by design. One of 3 HLSyn kernels taken (gemm-p, mvt, 2mm: largest v18 regression sets; max 3 per source).",
+  "notes": "Kernel gemm-p, HLS tool version v18 (AMD/Xilinx SDx 2018.3); every design synthesised by the authors. Targets are latency and the four absolute resource counts (util-* dropped as exact rescalings). Pragma knobs take few discrete values by design. One of 3 HLSyn kernels taken (gemm-p, mvt, 2mm: largest v18 regression sets; max 3 per source). The v18 gemm-p file has 1160 designs, as in Table 2 of Bai et al. (2023); 698 are valid, the paper's regression set for this kernel. This table keeps all 737 designs with perf != 0 (39 of them invalid), as the README allows. Table 4 of the paper reports transformed target ranges, aggregated over all kernels.",
   "found_via": {
     "route": "GitHub repository search 'HLSyn' (following FPGA/HLS DSE lead after DB4HLS was too large)",
     "paper": "Towards a Comprehensive Benchmark for High-Level Synthesis Targeted to FPGAs (NeurIPS 2023 Datasets and Benchmarks)",
@@ -126,7 +134,7 @@
     }
   },
   "audit_status": "ok_A",
-  "audit_note": "HLSyn README: 'perf: value of the performance target; res_util: ... the resource utilization targets' (explicit target declaration). Kept as the single representative of the HLSyn v18 kernels, which share the identical target set.",
+  "audit_note": "HLSyn README: 'perf: value of the performance target; res_util: ... the resource utilization targets' (explicit target declaration); Bai et al. (2023), Sec. 4 and Table 4: the 5 targets PERF, DSP, BRAM, LUT, FF. Kept as the single representative of the HLSyn v18 kernels, which share the identical target set.",
   "license_verified": {
     "status": "VERIFIED",
     "license": "CC-BY-SA-4.0",

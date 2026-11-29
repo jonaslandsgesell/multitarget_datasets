@@ -63,7 +63,7 @@ RAW = ROOT / "downloads" / SLUG
 
 # local file name -> URL
 URLS = {
-    "LNP_Automation_Dataset_three_objectives.xlsx": "https://raw.githubusercontent.com/the-matter-lab/olympus/main/src/olympus/datasets/dataset_lnp3/raw/LNP_Automation_Dataset_three_objectives.xlsx"
+    "LNP_Automation_Dataset_three_objectives.xlsx": "https://raw.githubusercontent.com/the-matter-lab/olympus/440b6b58ebfcaa2391cff7e94b570fb4fda98d68/src/olympus/datasets/dataset_lnp3/raw/LNP_Automation_Dataset_three_objectives.xlsx"
 }
 
 TARGET_COLS = ["Encapsulation_efficiency", "Particle_diameter_(nm)"]

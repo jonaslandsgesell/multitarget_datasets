@@ -70,7 +70,22 @@ SPEC = json.loads(r'''{
  ],
  "drop_cols": [
   "id",
-  "code"
+  "code",
+  "Soil Classification",
+  "Soil texture",
+  "Si",
+  "CaCO3",
+  "NO3",
+  "K",
+  "Fe",
+  "Zn",
+  "B",
+  "ΦΕΒ",
+  "1ppm_applied",
+  "2ppm_applied",
+  "4ppm_applied",
+  "6ppm_applied",
+  "10ppm_applied"
  ],
  "sheet": 1,
  "sha256": {

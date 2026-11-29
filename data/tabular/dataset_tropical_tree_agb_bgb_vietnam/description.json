@@ -54,8 +54,16 @@
   "license": "CC BY 4.0",
   "source_papers": [
     {
+      "title": "Multi-output deep learning models for enhanced reliability of simultaneous tree above- and below-ground biomass predictions in tropical forests of Vietnam",
+      "authors": "Bao Huy, Nguyen Quy Truong, Krishna P. Poudel, Hailemariam Temesgen, Nguyen Quy Khiem",
+      "year": 2024,
+      "arxiv_id": null,
+      "doi": "10.1016/j.compag.2024.109080",
+      "url": "https://www.sciencedirect.com/science/article/pii/S016816992400471X"
+    },
+    {
       "title": "Multi-output deep learning models enhance the reliability of simultaneous above- and belowground biomass predictions in tropical forests (dataset)",
-      "authors": "Mendeley Data bwczrk67xh contributors",
+      "authors": "Bao Huy",
       "year": 2023,
       "arxiv_id": null,
       "doi": "10.17632/bwczrk67xh.1",
@@ -63,8 +71,8 @@
     }
   ],
   "target_provenance": {
-    "quote": "The dataset was developed based on a destructive sample of 175 trees ... and was used to develop and cross-validate multi-output Deep Learning (DL) models as an alternative to the conventional Weighted Nonlinear Seemingly Unrelated Regression (WNSUR) method for simultaneous predictions of aboveground (AGB), belowground (BGB) and total tree biomass (TB)",
-    "location": "https://data.mendeley.com/datasets/bwczrk67xh/1 (description)"
+    "quote": "The dataset was developed based on a destructive sample of 175 trees ... and was used to develop and cross-validate multi-output Deep Learning (DL) models as an alternative to the conventional Weighted Nonlinear Seemingly Unrelated Regression (WNSUR) method for simultaneous predictions of aboveground (AGB), belowground (BGB) and total tree biomass (TB) | paper: it is also necessary to provide a transparent and accurate prediction of changes in AGB and BGB over time (Pelletier et al., 2012).",
+    "location": "https://data.mendeley.com/datasets/bwczrk67xh/1 (description) | https://www.sciencedirect.com/science/article/pii/S016816992400471X (paper quote supplied by the manual review; closed access, not checked automatically)"
   },
   "notes": "n=175 destructively sampled trees from 27 plots. TB is exactly AGB + BGB and is dropped to avoid a rank-deficient target; AGB and BGB are kept.",
   "miner": "m9_data_descriptors",
@@ -75,8 +83,8 @@
   },
   "provenance_tier": "A",
   "verification": {
-    "timestamp": "2026-11-26T23:04:06+00:00",
-    "verifier": "tools/verify_dataset.py",
+    "timestamp": "2026-11-29T09:05:50+00:00",
+    "verifier": "scripts/verify_dataset.py",
     "passed": true,
     "errors": [],
     "warnings": [],
@@ -107,7 +115,7 @@
     }
   },
   "audit_status": "ok_A",
-  "audit_note": "Mendeley bwczrk67xh: data used to develop multi-output DL models for simultaneous prediction of AGB, BGB and TB; TB dropped as AGB+BGB.",
+  "audit_note": "Mendeley bwczrk67xh (data creator): data used to develop multi-output DL models for simultaneous prediction of AGB, BGB and TB; TB dropped as AGB+BGB. This statement carries tier A; the article of the same group (Huy et al. 2024) predicts AGB and BGB simultaneously (title), its quoted sentence is motivation only.",
   "license_verified": {
     "status": "VERIFIED",
     "license": "CC BY 4.0",

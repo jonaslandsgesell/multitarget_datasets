@@ -70,9 +70,9 @@ URLS = [
     "https://raw.githubusercontent.com/Vekteur/multi-output-conformal-regression/6d40a669492ef1c7860568315796a99a895d9548/data/feldman/house.csv"
 ]
 NAMES = ["0_house.csv"]  # local file names of the downloads
-TARGET_COLS = ["lat", "price"]
+TARGET_COLS = ["lat", "price"]  # Feldman et al.: Y = (promoted feature lat, original response price)
 FEATURE_COLS = None  # None: every column that is neither a target nor in DROP_COLS
-DROP_COLS = []
+DROP_COLS = ["id", "date"]  # Feldman et al. drop id, date (and the targets): 17 features
 REDISTRIBUTION = "full"
 DL_DIR = HERE.parents[2] / "downloads" / SLUG
 SIZE_CAP = 100000

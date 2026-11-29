@@ -270,7 +270,7 @@
     "location": "https://github.com/molecularinformatics/Computational-ADME/blob/b00df003de117ce9e5b381afd886095c5f2af2d5/README.md (section Data)",
     "verbatim": true
   },
-  "notes": "[T2] prepare: RDKit 2D descriptors (217) from SMILES, then drop SMILES; keep rows with all three targets (2,428; HLM+RLM only: 3,049). Residual Spearman HLM-RLM 0.57, HLM-MDR1 -0.21 (our check). Human vs rat microsomal clearance is the textbook cross-species dependence. PPB pairs have <200 rows.",
+  "notes": "prepare: RDKit 2D descriptors (217) from SMILES, then drop SMILES; keep rows with all three targets (2,428; HLM+RLM only: 3,049). Residual Spearman HLM-RLM 0.57, HLM-MDR1 -0.21 (our check). Human vs rat microsomal clearance is the textbook cross-species dependence. PPB pairs have <200 rows.",
   "found_via": {
     "route": "imported from MT_ScoringBench_Datasets (datasets.json entry 'github/biogen_adme', commit a3fbbcb); targets declared by the paper there",
     "paper": "Fang et al. (2023), J. Chem. Inf. Model. 63, doi:10.1021/acs.jcim.3c00160",

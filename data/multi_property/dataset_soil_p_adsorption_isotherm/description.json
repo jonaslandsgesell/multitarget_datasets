@@ -5,7 +5,7 @@
   "task_family": "multi_property",
   "n_observations": 147,
   "n_rows": 147,
-  "d_x": 24,
+  "d_x": 9,
   "d_y": 5,
   "target_cols": [
     "1ppm_adsorbed",
@@ -15,34 +15,34 @@
     "10ppm_adsorbed"
   ],
   "feature_cols": [
-    "Soil Classification",
-    "Soil texture",
     "C",
-    "Si",
     "S",
     "pH",
     "EC",
-    "CaCO3",
     "Organic matter",
-    "NO3",
     "P",
-    "K",
     "Mg",
-    "Fe",
-    "Zn",
     "Mn",
-    "Cu",
-    "B",
-    "\u03a6\u0395\u0392",
-    "1ppm_applied",
-    "2ppm_applied",
-    "4ppm_applied",
-    "6ppm_applied",
-    "10ppm_applied"
+    "Cu"
   ],
   "drop_cols": [
     "id",
-    "code"
+    "code",
+    "Soil Classification (not an input of the study's model)",
+    "Soil texture (not an input of the study's model)",
+    "Si (not an input of the study's model)",
+    "CaCO3 (not an input of the study's model)",
+    "NO3 (not an input of the study's model)",
+    "K (not an input of the study's model)",
+    "Fe (not an input of the study's model)",
+    "Zn (not an input of the study's model)",
+    "B (not an input of the study's model)",
+    "\u03a6\u0395\u0392 (not an input of the study's model)",
+    "1ppm_applied (not an input of the study's model)",
+    "2ppm_applied (not an input of the study's model)",
+    "4ppm_applied (not an input of the study's model)",
+    "6ppm_applied (not an input of the study's model)",
+    "10ppm_applied (not an input of the study's model)"
   ],
   "size_capped": false,
   "subsample_n_rows": null,
@@ -59,28 +59,45 @@
     "parse_steps": [
       "Download soil_phosphorus_adsorption_data.xlsx (Zenodo 15854383), sheet 'Result 1'.",
       "Stdlib xlsx reader; first non-empty row = header.",
-      "Drop sample identifiers id, code. Targets = P adsorbed at 1, 2, 4, 6, 10 ppm; X = soil physicochemical properties + applied P amounts (design quantities)."
+      "Drop sample identifiers id, code. Targets = P adsorbed at 1, 2, 4, 6, 10 ppm; X = the 9 inputs of phosphorus_analysis.ipynb (S, C, pH, EC, Organic matter, P, Mg, Mn, Cu)."
     ]
   },
   "license": "CC-BY-4.0",
   "source_papers": [
     {
-      "title": "Machine Learning vs Langmuir - A Multioutput XGBoost Regressor Better Captures Soil Phosphorus Adsorption Dynamics",
-      "authors": "(dataset authors, Zenodo 15854383)",
+      "title": "Machine Learning vs. Langmuir: A Multioutput XGBoost Regressor Better Captures Soil Phosphorus Adsorption Dynamics",
+      "authors": "M. Iatrou, A. Papadopoulos",
+      "year": 2025,
+      "arxiv_id": null,
+      "doi": "10.3390/crops5040055",
+      "url": "https://doi.org/10.3390/crops5040055"
+    },
+    {
+      "title": "Dataset for: Machine Learning vs Langmuir - A Multioutput XGBoost Regressor Better Captures Soil Phosphorus Adsorption Dynamics",
+      "authors": "M. Iatrou, A. Papadopoulos",
       "year": 2025,
       "arxiv_id": null,
       "doi": "10.5281/zenodo.15854383",
       "url": "https://zenodo.org/records/15854383"
+    },
+    {
+      "title": "soil_phosphorus_adsorption_data (code repository of the study, phosphorus_analysis.ipynb)",
+      "authors": "Mil-afk (GitHub)",
+      "year": 2025,
+      "arxiv_id": null,
+      "doi": null,
+      "url": "https://github.com/Mil-afk/soil_phosphorus_adsorption_data/blob/main/phosphorus_analysis.ipynb"
     }
   ],
   "target_provenance": {
-    "quote": "The machine learning model, specifically a multi-output XGBoost regressor, was trained to predict phosphorus adsorption across multiple equilibrium concentrations simultaneously ... An xlsx file with 147 soil samples and corresponding measured and predicted adsorption values at Ce = 1, 2, 4, 6, and 10 mg/L",
-    "location": "https://zenodo.org/records/15854383 (description); file soil_phosphorus_adsorption_data.xlsx columns *_adsorbed"
+    "quote": "The machine learning model, specifically a multi-output XGBoost regressor, was trained to predict phosphorus adsorption across multiple equilibrium concentrations simultaneously ... An xlsx file with 147 soil samples and corresponding measured and predicted adsorption values at Ce = 1, 2, 4, 6, and 10 mg/L | y = df_final_input[['1ppm_adsorbed', '2ppm_adsorbed', '4ppm_adsorbed', '6ppm_adsorbed', '10ppm_adsorbed']]",
+    "location": "https://zenodo.org/records/15854383 (description); file soil_phosphorus_adsorption_data.xlsx columns *_adsorbed | https://github.com/Mil-afk/soil_phosphorus_adsorption_data/blob/bd95bdceb20451cab36bce9fc0e78b2b7b8b75a3/phosphorus_analysis.ipynb (code cell 'y = ...'; the notebook reads this xlsx from Zenodo 15854383)",
+    "verbatim": true
   },
-  "notes": "The five *_applied columns are fixed multiples of one per-sample factor (experimental design quantities, perfectly collinear with each other) and are kept as inputs; they are not outcomes. The 10493-row MEGADATA file is a different (predicted/Langmuir comparison) table and is not used.",
+  "notes": "Features are the 9 inputs of the study's notebook ('selected features from feature engineering notebook'); S and C are sand and clay (repository README). The other columns of the file, among them the five *_applied design columns (multiples of each other), are not used. The 10493-row MEGADATA file is a different (predicted/Langmuir comparison) table and is not used. Remaining difference to the notebook: it converts the targets before fitting (x 10 to kg/ha, then x 0.4364e6 / (\u03a6\u0395\u0392 x 15e4), i.e. a division by the sample's own \u03a6\u0395\u0392); here they are the columns of the file, untransformed. ExtraTrees, 5-fold, R2 per target: 0.38 / 0.32 / 0.19 / 0.27 / 0.28 (all 24 columns: 0.37 / 0.31 / 0.23 / 0.26 / 0.28).",
   "verification": {
-    "timestamp": "2026-11-26T22:32:54+00:00",
-    "verifier": "tools/verify_dataset.py",
+    "timestamp": "2026-11-29T15:22:11+00:00",
+    "verifier": "scripts/verify_dataset.py",
     "passed": true,
     "errors": [],
     "warnings": [],
@@ -89,7 +106,7 @@
       "max_abs_target_corr": 0.95952,
       "y_fingerprint": "d6393053974dbd06",
       "n_rows": 147,
-      "d_x": 24,
+      "d_x": 9,
       "d_y": 5,
       "per_target": {
         "target_0": {
@@ -120,8 +137,8 @@
         "target_3": "float64",
         "target_4": "float64"
       },
-      "shape_fingerprint": "147x24+5",
-      "content_hash_X": "b304dc71934c3aef",
+      "shape_fingerprint": "147x9+5",
+      "content_hash_X": "791d3f8447973856",
       "content_hash_Y": "4d346c4b23ae5787"
     }
   },
@@ -132,8 +149,8 @@
   },
   "miner": "m1_mtr_core",
   "provenance_tier": "A",
-  "audit_status": "ok",
-  "audit_note": "Borderline: Zenodo text says file has 'measured and predicted adsorption values' but sheet holds only the *_adsorbed columns (treated as measured); applied columns are design multiples; n=147.",
+  "audit_status": "ok_A",
+  "audit_note": "The study's notebook reads exactly this file and sets y to exactly the five *_adsorbed columns (joint multi-output model). Borderline: Zenodo text says file has 'measured and predicted adsorption values' but sheet holds only the *_adsorbed columns (treated as measured); n=147. Features reduced to the notebook's 9 inputs on 2026-11-29.",
   "license_verified": {
     "status": "VERIFIED",
     "license": "Creative Commons Attribution 4.0 International (cc-by-4.0)",

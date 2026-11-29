@@ -70,9 +70,9 @@ URLS = [
     "https://ndownloader.figshare.com/files/34480856"
 ]
 NAMES = ["0_34480856.xlsx"]  # local file names of the downloads
-TARGET_COLS = ["Beak.Length_Culmen", "Beak.Width", "Beak.Depth", "Tarsus.Length", "Wing.Length", "Mass"]
+TARGET_COLS = ["Hand-Wing.Index", "Tarsus.Length", "Beak.Length_Culmen"]  # Tobias et al. (2022), Figure 6
 FEATURE_COLS = None  # None: every column that is neither a target nor in DROP_COLS
-DROP_COLS = ["Tail.Length"]
+DROP_COLS = []
 REDISTRIBUTION = "full"
 DL_DIR = HERE.parents[2] / "downloads" / SLUG
 SIZE_CAP = 100000
@@ -181,14 +181,16 @@ def read(paths):
 
 
 # ---------------------------------------------------------------- preparation (MT_ScoringBench_Datasets tools/prepare/avonet.py)
-# figshare/avonet: seven morphological traits per bird species from ecology and range.
+# figshare/avonet: the three key traits of Tobias et al. (2022), Figure 6 (hand-wing index,
+# tarsus length, beak length) per bird species from ecology and range.
 #
-# Identifiers, sample counts, data-source columns and the derived wing traits
-# (Kipps.Distance, Secondary1, Hand-Wing.Index: functions of Wing.Length) are
-# removed; Beak.Length_Nares is a second measurement of beak length.
+# Identifiers, sample counts, data-source columns and all other morphological traits are
+# removed: Wing.Length, Kipps.Distance and Secondary1 determine Hand-Wing.Index, and
+# Beak.Length_Nares, Beak.Width, Beak.Depth, Tail.Length and Mass are further outcomes,
+# not inputs.
 import pandas as pd
 
-TARGETS = ["Beak.Length_Culmen", "Beak.Width", "Beak.Depth", "Tarsus.Length", "Wing.Length", "Tail.Length", "Mass"]
+TARGETS = ["Hand-Wing.Index", "Tarsus.Length", "Beak.Length_Culmen"]
 NUMERIC = ["Habitat.Density", "Migration", "Min.Latitude", "Max.Latitude", "Centroid.Latitude",
            "Centroid.Longitude", "Range.Size"]
 CATEGORICAL = ["Habitat", "Trophic.Level", "Trophic.Niche", "Primary.Lifestyle"]

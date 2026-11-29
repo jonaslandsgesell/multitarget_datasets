@@ -51,6 +51,14 @@
       "arxiv_id": "1211.6581",
       "doi": "10.1007/s10994-016-5546-z",
       "url": "https://link.springer.com/article/10.1007/s10994-016-5546-z"
+    },
+    {
+      "title": "OpenML Benchmarking Suites",
+      "authors": "B. Bischl, G. Casalicchio, M. Feurer, P. Gijsbers, F. Hutter, M. Lang, R. G. Mantovani, J. N. van Rijn, J. Vanschoren",
+      "year": 2017,
+      "arxiv_id": "1708.03731",
+      "doi": null,
+      "url": "https://arxiv.org/abs/1708.03731"
     }
   ],
   "target_provenance": {

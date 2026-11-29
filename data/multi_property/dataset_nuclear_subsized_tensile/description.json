@@ -88,17 +88,34 @@
   "license": "CC BY 4.0",
   "source_papers": [
     {
-      "title": "Dataset of tensile properties for sub-sized specimens of nuclear structural materials",
-      "authors": "Materials Cloud Archive record vywsz-wxn79",
+      "title": "Dataset of Tensile Properties for Sub-sized Specimens of Nuclear Structural Materials",
+      "authors": "L. Li, J.W. Merickel, Y. Tang, R. Song, J.E. Rittenhouse, A. Vakanski, F. Xu",
+      "year": 2025,
+      "arxiv_id": "2409.08306",
+      "doi": "10.1038/s41597-024-04329-2",
+      "url": "https://www.nature.com/articles/s41597-024-04329-2"
+    },
+    {
+      "title": "Dataset of tensile properties for sub-sized specimens of nuclear structural materials (data)",
+      "authors": "L. Li, J.W. Merickel, Y. Tang, R. Song, J.E. Rittenhouse, A. Vakanski, F. Xu",
+      "year": 2024,
+      "arxiv_id": null,
+      "doi": "10.24435/materialscloud:ws-8j",
+      "url": "https://archive.materialscloud.org/records/vywsz-wxn79"
+    },
+    {
+      "title": "Dataset of Tensile Properties for Sub-sized Specimens (authors' GitHub repository)",
+      "authors": "L. Li, J.W. Merickel, Y. Tang, R. Song, J.E. Rittenhouse, A. Vakanski, F. Xu",
       "year": 2025,
       "arxiv_id": null,
       "doi": null,
-      "url": "https://archive.materialscloud.org/records/vywsz-wxn79"
+      "url": "https://github.com/avakanski/Subsized-Specimens-Tensile-Properties"
     }
   ],
   "target_provenance": {
-    "quote": "The focus is on studying the influence of specimen dimensions and geometry on mechanical properties such as yield strength, ultimate tensile strength, uniform elongation, and total elongation. ... 1,070 tensile testing records with 54 parameters, including material type and composition, manufacturing information, irradiation conditions, specimen size and dimensions, and tensile properties.",
-    "location": "https://archive.materialscloud.org/records/vywsz-wxn79 (description); sheet group header 'Tensile Properties'"
+    "quote": "The dataset is conveniently structured for implementing conventional ML models and deep learning-based models for predicting the tensile properties of sub-sized specimens, including yield strength, ultimate tensile strength, uniform elongation, and total elongation.",
+    "location": "https://github.com/avakanski/Subsized-Specimens-Tensile-Properties/blob/d19b15127c8ae1be49308c29eac718b609ad895c/README.md (Usage Notes)",
+    "verbatim": true
   },
   "notes": "Uniform and total elongation are related but separately measured. Aspect-ratio columns are ratios of dimension columns (shipped by authors). Row filter: >=2 of 4 targets present.",
   "miner": "m2_materials_chem",
@@ -146,7 +163,7 @@
   },
   "provenance_tier": "A",
   "audit_status": "ok_A",
-  "audit_note": "Materials Cloud record studies 'the influence of specimen dimensions and geometry on mechanical properties such as yield strength, ultimate tensile strength, uniform elongation, and total elongation' (exactly the four targets).",
+  "audit_note": "The data creators' Usage Notes (GitHub README, linked as 'is supplement to' by the Materials Cloud record) name exactly the four targets as what models should predict. Materials Cloud record studies 'the influence of specimen dimensions and geometry on mechanical properties such as yield strength, ultimate tensile strength, uniform elongation, and total elongation' (exactly the four targets).",
   "found_via": {
     "route": "paper-first search by m2_materials_chem (ledger source_paper: Materials Cloud vywsz-wxn79); data at https://archive.materialscloud.org/records/vywsz-wxn79",
     "paper": "Dataset of tensile properties for sub-sized specimens of nuclear structural materials (https://archive.materialscloud.org/records/vywsz-wxn79)",

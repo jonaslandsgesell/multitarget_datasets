@@ -39,7 +39,7 @@
       "Drop rows where all targets are NaN; cast targets to float; rename to target_0..target_{d-1} in target_cols order."
     ]
   },
-  "license": "NYC TLC trip record data, public (NYC Open Data terms); repository code MIT",
+  "license": "MIT (repository LICENSE of the file's repository); no licence stated for the NYC TLC trip data",
   "source_papers": [
     {
       "title": "Probabilistic Conformal Prediction Using Conditional Random Samples",
@@ -59,10 +59,11 @@
     }
   ],
   "target_provenance": {
-    "quote": "Following Wang et al., 2023, we apply the multi-output conformal methods to the taxi dataset, where the goal is to predict the drop-off location of a New York taxi passenger based on the passenger's information.",
-    "location": "https://arxiv.org/html/2501.10533 Appendix D.1; loader nb_targets 'taxi': 2 in moc/datamodules/real_datamodule.py"
+    "quote": "[Wang et al. 2023, Sec. 3.3 'Multi-dimensional targets':] Taxi Data are the taxi trip records of New York City which include the pickup, drop-off locations of each trip and the corresponding time. [...] and use the pickup time and location as covariates X to predict drop-off locations Y. The locations are represented by latitudes and longitudes. [Dheur et al. 2025, Appendix F.1:] We consider a total of 13 datasets that have been used in previous studies. [...] 1 dataset from Wang et al., 2023b [Table 3: Characteristics of each dataset considered in this study. Columns: Source | Dataset | Nb instances | Nb features p | Nb targets d] Wang | taxi | 50000 | 4 | 2",
+    "location": "https://arxiv.org/abs/2206.06584 (Sec. 3.3); https://arxiv.org/abs/2501.10533 (Appendix F.1, Table 3); data file and loader: https://github.com/Vekteur/multi-output-conformal-regression/tree/6d40a669492ef1c7860568315796a99a895d9548 (data/wang/taxi.csv; get_data_wang: the last 2 columns of taxi are the targets)",
+    "verbatim": true
   },
-  "notes": "Derived by Wang et al. (2023) from NYC TLC yellow_tripdata_2016-01; response = 2-D drop-off location. ~61k rows.",
+  "notes": "Benchmark file of Dheur et al. (2025): taxi.csv, 61,286 trips, targets = drop-off location (2-D), features = pickup location and sin/cos of pickup day of week and time of day. Dheur et al. report 50,000 rows and p = 4 (Table 3): they cap the rows at 50,000 and their preprocessing removes numeric features with fewer than 10 distinct values, here the two day-of-week columns (4 distinct values each). NOT a sample of the whole month: the raw file in their repository (yellow_tripdata_2016-01.csv) holds only the first 64,999 rows of the TLC file, 58,471 of them from 1-2 January 2016 and 6,508 from 29 January. Wang et al. (2023) define the task and the preprocessing but draw 10,000 trips from January 2016, so this is not their sample. It cannot be rebuilt from the TLC files, which no longer contain coordinates. Column names are swapped upstream (*_lat holds longitude, *_lon holds latitude).",
   "miner": "m5_prob_mogp",
   "verification": {
     "timestamp": "2026-11-26T22:34:27+00:00",
@@ -98,7 +99,7 @@
   },
   "provenance_tier": "B",
   "audit_status": "ok_B",
-  "audit_note": "Wang et al. 2023 (Probabilistic Conformal Prediction, AISTATS 2023; arXiv HTML checked) use 'pickup time and location as covariates X to predict drop-off locations Y' (lat/lon) as a multi-target real dataset; reused by Dheur et al. 2025.",
+  "audit_note": "Manual review 2026-11-29: tier B: Dheur et al. (2025) use this file with these two targets as one of their 13 benchmark datasets (Appendix F.1, Table 3; get_data_wang), following the task of Wang et al. (2023). Caveat: first rows of the month file (New Year), not a random sample of January 2016.",
   "found_via": {
     "route": "paper-first search by m5_prob_mogp (ledger source_paper: Dheur et al. 2025 arXiv:2501.10533; see description.json); data at https://github.com/Vekteur/multi-output-conformal-regression",
     "paper": "Probabilistic Conformal Prediction Using Conditional Random Samples (2206.06584)",

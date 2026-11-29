@@ -268,7 +268,7 @@
       "Drop rows where all targets are NaN; cast targets to float; rename to target_0..target_{d-1} in target_cols order."
     ]
   },
-  "license": "GPL (>= 2) (CRAN package chemometrics)",
+  "license": "GPL (>= 3) (CRAN package chemometrics)",
   "source_papers": [
     {
       "title": "Introduction to Multivariate Statistical Analysis in Chemometrics (R package chemometrics)",

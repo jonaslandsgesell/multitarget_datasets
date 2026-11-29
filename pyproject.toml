@@ -18,7 +18,7 @@ mtd-kci-screen = "multitarget_datasets.kci_screen:main"
 
 [project.optional-dependencies]
 screen = ["causal-learn", "scikit-learn", "threadpoolctl"]
-loaders = ["scipy", "openpyxl", "rdkit", "matminer"]  # needed by a few load.py (see description.json "requires")
+loaders = ["scipy", "openpyxl", "rdkit", "matminer", "h5py"]  # needed by a few load.py (see description.json "requires")
 
 [tool.setuptools]
 packages = ["multitarget_datasets"]
