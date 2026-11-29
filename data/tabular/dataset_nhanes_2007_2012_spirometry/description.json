@@ -1,0 +1,136 @@
+{
+  "dataset_id": "dataset_nhanes_2007_2012_spirometry",
+  "source_id": "mendeley:dwjykg3xww.1",
+  "name": "NHANES 2007-2012 spirometry: FEV1 and FVC from sex, age, height and weight (refined dataset of Zavorsky 2024)",
+  "task_family": "tabular",
+  "n_observations": 16596,
+  "n_rows": 16596,
+  "d_x": 4,
+  "d_y": 2,
+  "target_cols": [
+    "Baseline_FEV1_L",
+    "Baseline_FVC_L"
+  ],
+  "feature_cols": [
+    "male",
+    "Age",
+    "Height",
+    "Weight"
+  ],
+  "drop_cols": [
+    "SEQN",
+    "Baseline_PEF_Ls",
+    "Baseline_FEV1_FVC_Ratio",
+    "Baseline_FEF2575_Ls",
+    "Baseline_Extrapolated_Volume",
+    "Baseline_Forced_Expiratory_Time",
+    "Race",
+    "BMI"
+  ],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "redistribution": "full",
+  "download_recipe": {
+    "urls": [
+      "https://data.mendeley.com/public-files/datasets/dwjykg3xww/files/2ac262d6-7d46-426d-a6f0-b5c6b61d796a/file_downloaded"
+    ],
+    "archive_member": null,
+    "file_format": "csv (UTF-8 with BOM)",
+    "parse_steps": [
+      "pd.read_csv(NHANES_2007_2012_Only_Acceptable_Spirometry_Values.csv, encoding='utf-8-sig'): 16,596 participants, 73 columns",
+      "targets = Baseline_FEV1_L, Baseline_FVC_L (litres)",
+      "features = male (Sex == 'Male'), Age (years, as stored in the file in quarter-year steps), Height (cm), Weight (kg)",
+      "not used: Baseline_PEF_Ls (measured, but not an outcome in the source), Baseline_FEV1_FVC_Ratio (= FEV1 / FVC), the other measures of the same manoeuvre (FEF25-75, extrapolated volume, forced expiratory time), Race and BMI (not in the FEV1/FVC equations; BMI = weight / height^2), SEQN (id), transformed copies of age and height, and all z-scores, limits and classifications derived from the targets",
+      "cast targets to float; rename to target_0..target_1 in target_cols order"
+    ],
+    "sha256": {
+      "0_NHANES_2007_2012_Only_Acceptable_Spirometry_Values.csv": "27683dd1f6c8b5b382a18d74a52a9f2ffbea0279419ceafd1b85e669a04e4a59"
+    }
+  },
+  "license": "CC BY 4.0 (refined dataset, Mendeley Data dwjykg3xww.1); underlying NHANES data: NCHS Data User Agreement applies",
+  "source_papers": [
+    {
+      "title": "A refined spirometry dataset for comparing segmented (piecewise) linear models to that of GAMLSS",
+      "authors": "G. S. Zavorsky",
+      "year": 2024,
+      "arxiv_id": null,
+      "doi": "10.1016/j.dib.2024.111062",
+      "url": "https://doi.org/10.1016/j.dib.2024.111062"
+    },
+    {
+      "title": "Debunking the GAMLSS myth: Simplicity reigns in pulmonary function diagnostics",
+      "authors": "G. S. Zavorsky",
+      "year": 2024,
+      "arxiv_id": null,
+      "doi": "10.1016/j.rmed.2024.107836",
+      "url": "https://doi.org/10.1016/j.rmed.2024.107836"
+    },
+    {
+      "title": "Refined NHANES 2007-2012 spirometry dataset for the comparison of segmented (piecewise) linear models to that of GAMLSS (Mendeley Data)",
+      "authors": "G. S. Zavorsky",
+      "year": 2024,
+      "arxiv_id": null,
+      "doi": "10.17632/dwjykg3xww.1",
+      "url": "https://data.mendeley.com/datasets/dwjykg3xww/1"
+    }
+  ],
+  "target_provenance": {
+    "quote": "[Zavorsky 2024, Data in Brief, Sec. 4:] Reference equations for FEV 1 , FVC, and the FEV 1 /FVC ratio were developed using three modeling techniques: GAMLSS and segmented linear regression (SLR) for FEV 1 and FVC, and multiple linear regression and GAMLSS for the FEV 1 /FVC ratio. [...] All analyses were performed in the R programming environment, with age, height, and weight identified as key predictors.",
+    "location": "https://doi.org/10.1016/j.dib.2024.111062 (Sec. 4 'Experimental Design, Materials and Methods'; open access, PMC11684394); R code in the supplement mmc1.docx (equations separately for males and females); https://data.mendeley.com/datasets/dwjykg3xww/1 (description)",
+    "verbatim": true
+  },
+  "notes": "Exactly the refined table of Zavorsky (2024): 16,596 NHANES 2007-2012 participants aged 6-80 with grade A or B spirometry. Checked against the NHANES files by SEQN: FEV1, FVC, height and weight are identical for all 16,596; the 362 participants of the earlier own build (16,958) that are missing here have no A/B effort quality (351) or no weight (11). Targets are his FEV1 and FVC; his third outcome FEV1/FVC is an exact function of them. PEF was dropped: it is a column of the file, but no source models it on this survey. Features follow his FEV1 and FVC equations (age, height, weight, separately by sex); all ethnic groups are pooled, as in the paper. The paper fits FEV1 and FVC separately, not jointly. FEV1 <= FVC in every row.",
+  "found_via": {
+    "route": "imported from MT_ScoringBench_Datasets (datasets.json entry 'nhanes/spirometry', commit a3fbbcb); targets declared by the paper there",
+    "paper": "Zavorsky (2024), Data in Brief, doi:10.1016/j.dib.2024.111062; data doi:10.17632/dwjykg3xww.1 (named in the imported entry)",
+    "query": null
+  },
+  "provenance_tier": "A",
+  "audit_status": "ok_A",
+  "audit_note": "Manual review 2026-11-29 (was tier C via Hankinson et al. 1999, NHANES III): the creator of this refined dataset declares FEV1 and FVC as the modelled outcomes (Data in Brief, Sec. 4). Borderline: one equation per outcome and sex, no joint model.",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "CC BY 4.0 (refined dataset, Mendeley Data dwjykg3xww.1); underlying NHANES data: NCHS Data User Agreement applies",
+    "url": "https://data.mendeley.com/datasets/dwjykg3xww/1",
+    "retrieved": "2026-11-29"
+  },
+  "imported_from": {
+    "repository": "MT_ScoringBench_Datasets",
+    "commit": "a3fbbcb",
+    "dataset_id": "nhanes/spirometry"
+  },
+  "domain": "Biology & medicine",
+  "verification": {
+    "timestamp": "2026-11-29T08:21:09+00:00",
+    "verifier": "scripts/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 2,
+      "max_abs_target_corr": 0.94652,
+      "y_fingerprint": "332df0384b71fcca",
+      "n_rows": 16596,
+      "d_x": 4,
+      "d_y": 2,
+      "per_target": {
+        "target_0": {
+          "nunique": 3983,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 4790,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64"
+      },
+      "shape_fingerprint": "16596x4+2",
+      "content_hash_X": "e724789789c6d84e",
+      "content_hash_Y": "524226176f8f11e7"
+    }
+  }
+}

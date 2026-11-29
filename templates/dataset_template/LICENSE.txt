@@ -1,0 +1,20 @@
+Dataset: <title> [<slug>]
+Source licence page: <URL of the page that states the licence>
+Retrieved: <YYYY-MM-DD>
+Licence as stated by source: <e.g. CC BY 4.0>
+Verification: VERIFIED - licence statement taken directly from the source (see below)
+
+==============================================================================
+SOURCE'S OWN LICENCE STATEMENT (verbatim, as retrieved)
+==============================================================================
+<copy the licence sentence(s) of the source here, word for word - for a repository its LICENSE file,
+for an API its licence field (e.g. OpenML 'licence', Zenodo metadata.license, figshare license)>
+
+<optional: notes, e.g. attribution the source asks for, data use agreements>
+
+<only for "redistribution": "recipe_only" - explain why no data files are shipped:>
+==============================================================================
+WHY THIS FOLDER HAS NO DATA FILES (recipe-only dataset)
+==============================================================================
+The statement above does not grant the right to redistribute (a modified copy of) the data. This repository therefore
+ships only the recipe: load.py downloads the data from the original source and builds X.parquet / Y.parquet locally.

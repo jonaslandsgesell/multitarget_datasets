@@ -57,12 +57,12 @@
       "year": 2016,
       "arxiv_id": "1601.04549",
       "doi": "10.1109/ICRA.2016.7487177",
-      "url": "https://zenodo.org/records/344894"
+      "url": "https://arxiv.org/abs/1601.04549"
     }
   ],
   "target_provenance": {
-    "quote": "considering as input the positions, velocities and accelerations of the 3 shoulder joints and of the elbow joint, and as outputs the 3 force and 3 torque components measured by the six-axis F/T sensor in-built in the upper arm. ... Output (Y) Columns 1-3: Measured forces (N) ... Columns 4-6: Measured torques (N*m)",
-    "location": "https://zenodo.org/records/344894 (description) and readme.txt"
+    "quote": "[arXiv:1601.04549, Sec. IV-C:] In order to provide empirical foundations to the above insights, a validation experiment has been set up using the right arm of the iCub humanoid robot, considering as input the positions, velocities and accelerations of the 3 shoulder joints and of the elbow joint, and as outputs the 3 force and 3 torque components measured by the six-axis F/T sensor in-built in the upper arm. [Zenodo readme.txt:] Output (Y) Columns 1-3: Measured forces (N) ... Columns 4-6: Measured torques (N*m)",
+    "location": "https://arxiv.org/abs/1601.04549 (Sec. IV-C Validation); https://zenodo.org/records/344894 (description, which reproduces the same sentence, and readme.txt)"
   },
   "notes": "Real iCub robot right arm, 20 Hz trajectory data (rows are time-ordered samples). Not SARCOS.",
   "miner": "m3_engineering_sim",

@@ -50,8 +50,8 @@
   "subsample_seed": null,
   "download_recipe": {
     "urls": [
-      "https://raw.githubusercontent.com/the-matter-lab/olympus/main/src/olympus/datasets/dataset_redoxmers/data.csv",
-      "https://raw.githubusercontent.com/the-matter-lab/olympus/main/src/olympus/datasets/dataset_redoxmers/descriptors.csv"
+      "https://raw.githubusercontent.com/the-matter-lab/olympus/440b6b58ebfcaa2391cff7e94b570fb4fda98d68/src/olympus/datasets/dataset_redoxmers/data.csv",
+      "https://raw.githubusercontent.com/the-matter-lab/olympus/440b6b58ebfcaa2391cff7e94b570fb4fda98d68/src/olympus/datasets/dataset_redoxmers/descriptors.csv"
     ],
     "local_files": [
       "data.csv",
@@ -86,7 +86,7 @@
   ],
   "target_provenance": {
     "quote": "Dataset of redoxmer candidates for the non-aqueous redox flow batteries. ... Features: r1_label categorical (2 options), r3_label (8), r4_label (8), r5_label (11). Targets: abs_lam_diff continuous (min), ered continuous (min), gsol continuous (min)",
-    "location": "https://github.com/the-matter-lab/olympus/blob/main/src/olympus/datasets/dataset_redoxmers/description.txt and config.json 'measurements'"
+    "location": "https://github.com/the-matter-lab/olympus/blob/440b6b58ebfcaa2391cff7e94b570fb4fda98d68/src/olympus/datasets/dataset_redoxmers/description.txt and config.json 'measurements'"
   },
   "notes": "Full combinatorial library (2x8x8x11=1408); targets are DFT-computed. Features are the descriptor table shipped with the dataset.",
   "miner": "m2_materials_chem",

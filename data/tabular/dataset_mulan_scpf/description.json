@@ -12,6 +12,18 @@
     "num_votes",
     "num_comments"
   ],
+  "discrete_targets": [
+    {
+      "target": "num_votes",
+      "n_unique": 11,
+      "grid_step": 1.0
+    },
+    {
+      "target": "num_comments",
+      "n_unique": 9,
+      "grid_step": 1.0
+    }
+  ],
   "feature_cols": [
     "daysUntilLastIssue",
     "source_city_initiated",
@@ -74,6 +86,14 @@
       "arxiv_id": null,
       "doi": null,
       "url": "https://www.kaggle.com/c/see-click-predict-fix"
+    },
+    {
+      "title": "OpenML Benchmarking Suites",
+      "authors": "B. Bischl, G. Casalicchio, M. Feurer, P. Gijsbers, F. Hutter, M. Lang, R. G. Mantovani, J. N. van Rijn, J. Vanschoren",
+      "year": 2017,
+      "arxiv_id": "1708.03731",
+      "doi": null,
+      "url": "https://arxiv.org/abs/1708.03731"
     }
   ],
   "target_provenance": {

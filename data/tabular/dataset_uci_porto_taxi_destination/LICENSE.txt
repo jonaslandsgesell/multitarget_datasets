@@ -1,0 +1,11 @@
+Dataset: Porto taxi trips 2013-2014: destination (last GPS point) from pickup point, time and call type [uci_porto_taxi_destination]
+Source licence page: https://archive.ics.uci.edu/dataset/339
+Retrieved: 2026-11-27
+Licence as stated by source: CC BY 4.0
+Verification: VERIFIED - licence statement taken directly from the source (see below)
+Imported from MT_ScoringBench_Datasets (entry 'uci/porto_taxi', commit a3fbbcb).
+
+==============================================================================
+SOURCE'S OWN LICENCE STATEMENT (verbatim, as retrieved)
+==============================================================================
+This dataset is licensed under a Creative Commons Attribution 4.

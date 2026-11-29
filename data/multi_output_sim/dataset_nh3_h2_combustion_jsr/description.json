@@ -1,24 +1,24 @@
 {
   "dataset_id": "dataset_nh3_h2_combustion_jsr",
   "source_id": "mendeley:7bc949xj7g.1",
-  "name": "NH3/H2 jet-stirred-reactor Cantera simulations (NOx, N2O, ammonia slip) under kinetic-mechanism uncertainty",
+  "name": "NH3/H2 jet-stirred-reactor Cantera simulations (ammonia slip, NO, NO2, N2O) under kinetic-mechanism uncertainty",
   "task_family": "multi_output_sim",
   "n_observations": 45000,
   "n_rows": 45000,
-  "d_x": 6,
-  "d_y": 3,
+  "d_x": 5,
+  "d_y": 4,
   "target_cols": [
-    "NOx_ppm",
-    "N2O_ppm",
-    "NH3_ppm"
+    "NH3_ppm",
+    "NO_ppm",
+    "NO2_ppm",
+    "N2O_ppm"
   ],
   "feature_cols": [
     "mechanism_id",
     "X_H2_fuel",
     "phi",
     "T0_K",
-    "P_bar",
-    "tau_s"
+    "P_bar"
   ],
   "drop_cols": [
     "run_id",
@@ -27,8 +27,8 @@
     "H2_extrapolation_role",
     "pressure_extrapolation_role",
     "status",
-    "NO_ppm",
-    "NO2_ppm",
+    "tau_s",
+    "NOx_ppm",
     "error",
     "runtime_s"
   ],
@@ -44,10 +44,18 @@
     },
     "archive_member": "NH3_H2_Combustion_Mendeley_Data_v1/data/02_production/Phase3_JSR_Results_45000.csv",
     "file_format": "zip -> csv",
-    "parse_steps": "Read zip member data/02_production/Phase3_JSR_Results_45000.csv in memory; keep status=='converged'; X = mechanism_id (M1-M3, categorical), X_H2_fuel, phi, T0_K, P_bar, tau_s; Y = NOx_ppm, N2O_ppm, NH3_ppm (ammonia slip). NO_ppm and NO2_ppm dropped because NOx = NO + NO2 (linear dependency). Split/role labels, ids, runtime dropped."
+    "parse_steps": "Read zip member data/02_production/Phase3_JSR_Results_45000.csv in memory; keep status=='converged'. X = mechanism_id (M1-M3, categorical; the paper's three mechanism indicators), X_H2_fuel, phi, T0_K, P_bar (the paper's four operating variables). Y = NH3_ppm (ammonia slip), NO_ppm, NO2_ppm, N2O_ppm (the JSR outputs of the authors' PGMTNN). Dropped NOx_ppm: NOx = NO + NO2 exactly in every row (max abs difference 0.0), i.e. a linear function of two targets; keeping NO and NO2 instead of NOx keeps the more detailed information. Dropped tau_s: constant 1.0 s in all rows (no information). Not included: IDT and SL, the paper's other two outputs, come from separate IDT (45,000 rows) and flame (9,059 rows) simulation campaigns with their own sampled conditions (0 condition tuples shared with JSR); in the authors' Phase3_ML_Ready_Long.csv no row has all 7 outputs (the PGMTNN handles this with task indicators). Split/role labels, ids, status, error, runtime dropped."
   },
   "license": "CC BY 4.0",
   "source_papers": [
+    {
+      "title": "Physics-Guided and Uncertainty-Aware Surrogate Modelling of NH3/H2 Combustion: Multi-Output Prediction of Reactivity, NOx, N2O and Ammonia Slip under Kinetic and Operating Uncertainty",
+      "authors": "M. Hassaan, A. R. Khan, M. F. Shahzad, R. M. Zulqarnain",
+      "year": 2026,
+      "arxiv_id": null,
+      "doi": "10.2139/ssrn.7446119",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7446119"
+    },
     {
       "title": "Physics-Guided and Uncertainty-Aware Surrogate Modelling of NH3/H2 Combustion: Multi-Output Prediction of Reactivity, NOx, N2O and Ammonia Slip under Kinetic and Operating Uncertainty (data package, Mendeley Data)",
       "authors": "M. Hassaan, A.R. Khan, M.F. Shahzad, R.M. Zulqarnain",
@@ -58,24 +66,24 @@
     }
   ],
   "target_provenance": {
-    "quote": "Physics-Guided and Uncertainty-Aware Surrogate Modelling of NH3/H2 Combustion: Multi-Output Prediction of Reactivity, NOx, N2O and Ammonia Slip ... The computational production dataset comprises 99,057 complete machine-learning-ready simulation rows ... 45,000 jet-stirred-reactor simulations",
-    "location": "https://data.mendeley.com/datasets/7bc949xj7g/1 (title/description) and README.md in the zip"
+    "quote": "[SSRN 10.2139/ssrn.7446119:] The PGMTNN used a 10-dimensional input consisting of four standardized operating variables, three mechanism indicators and three task indicators. A shared 160\u201396\u201364 SiLU trunk mapped to seven outputs: IDT, NH\u2083, NO, NO\u2082, N\u2082O, NOx and SL. [Mendeley 7bc949xj7g:] Physics-Guided and Uncertainty-Aware Surrogate Modelling of NH3/H2 Combustion: Multi-Output Prediction of Reactivity, NOx, N2O and Ammonia Slip ... The computational production dataset comprises 99,057 complete machine-learning-ready simulation rows ... 45,000 jet-stirred-reactor simulations",
+    "location": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7446119 (full text, PGMTNN description); https://data.mendeley.com/datasets/7bc949xj7g/1 (title/description) and README.md in the zip"
   },
-  "notes": "15,000 JSR conditions x 3 kinetic mechanisms (rows of one condition share inputs except mechanism_id; group by condition when splitting). Only the JSR block is used (IDT and flame blocks have different outputs).",
+  "notes": "15,000 JSR conditions x 3 kinetic mechanisms (rows of one condition share inputs except mechanism_id; group by condition_id when splitting, as the authors' README requires). Only the JSR block is used: the IDT and flame blocks are separate simulations with other conditions and other outputs. The SSRN quote is from the paper's full text (SSRN blocks automated access).",
   "miner": "m6_process_energy_repo",
   "verification": {
-    "timestamp": "2026-11-26T22:36:25+00:00",
-    "verifier": "tools/verify_dataset.py",
+    "timestamp": "2026-11-27T18:38:00+00:00",
+    "verifier": "scripts/verify_dataset.py",
     "passed": true,
     "errors": [],
     "warnings": [],
     "checks": {
-      "y_rank": 3,
-      "max_abs_target_corr": 0.27009,
-      "y_fingerprint": "aa28b51335b20993",
+      "y_rank": 4,
+      "max_abs_target_corr": 0.9179,
+      "y_fingerprint": "9784f16c2908d3f8",
       "n_rows": 45000,
-      "d_x": 6,
-      "d_y": 3,
+      "d_x": 5,
+      "d_y": 4,
       "per_target": {
         "target_0": {
           "nunique": 45000,
@@ -88,21 +96,26 @@
         "target_2": {
           "nunique": 45000,
           "finite_share": 1.0
+        },
+        "target_3": {
+          "nunique": 45000,
+          "finite_share": 1.0
         }
       },
       "y_dtypes": {
         "target_0": "float64",
         "target_1": "float64",
-        "target_2": "float64"
+        "target_2": "float64",
+        "target_3": "float64"
       },
-      "shape_fingerprint": "45000x6+3",
-      "content_hash_X": "288484fbd51278e6",
-      "content_hash_Y": "70e04569c97b3fb1"
+      "shape_fingerprint": "45000x5+4",
+      "content_hash_X": "15e308d159ffaf36",
+      "content_hash_Y": "a6570090e2aa682f"
     }
   },
   "provenance_tier": "A",
   "audit_status": "ok_A",
-  "audit_note": "Mendeley 7bc949xj7g title 'Multi-Output Prediction of Reactivity, NOx, N2O and Ammonia Slip'; JSR block outputs NOx, N2O, NH3 (NO/NO2 dropped as NOx components).",
+  "audit_note": "SSRN 10.2139/ssrn.7446119: PGMTNN outputs IDT, NH3, NO, NO2, N2O, NOx, SL; the JSR block (Mendeley 7bc949xj7g) carries NH3, NO, NO2, N2O, NOx; NOx dropped as NO + NO2, IDT and SL are separate simulation campaigns.",
   "found_via": {
     "route": "paper-first search by m6_process_energy_repo (ledger source_paper: Mendeley 7bc949xj7g); data at https://data.mendeley.com/datasets/7bc949xj7g/1",
     "paper": "Physics-Guided and Uncertainty-Aware Surrogate Modelling of NH3/H2 Combustion: Multi-Output Prediction of Reactivity, NOx, N2O and Ammonia Slip under Kinetic and Operating Uncertainty (data package, Mendeley Data) (10.17632/7bc949xj7g.1)",

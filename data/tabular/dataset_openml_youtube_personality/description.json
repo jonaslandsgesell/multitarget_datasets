@@ -1,0 +1,158 @@
+{
+  "dataset_id": "dataset_openml_youtube_personality",
+  "source_id": "openml:41559",
+  "name": "YouTube vloggers: Big-Five personality impression scores from audiovisual behaviour",
+  "task_family": "tabular",
+  "n_observations": 404,
+  "n_rows": 404,
+  "d_x": 25,
+  "d_y": 5,
+  "target_cols": [
+    "Extr",
+    "Agr",
+    "Cons",
+    "Emot",
+    "Open"
+  ],
+  "feature_cols": [
+    "mean.pitch",
+    "sd.pitch",
+    "mean.conf.pitch",
+    "sd.conf.pitch",
+    "mean.spec.entropy",
+    "sd.spec.entropy",
+    "mean.val.apeak",
+    "sd.val.apeak",
+    "mean.loc.apeak",
+    "sd.loc.apeak",
+    "mean.num.apeak",
+    "sd.num.apeak",
+    "mean.energy",
+    "sd.energy",
+    "mean.d.energy",
+    "sd.d.energy",
+    "avg.voiced.seg",
+    "avg.len.seg",
+    "time.speaking",
+    "voice.rate",
+    "num.turns",
+    "hogv.entropy",
+    "hogv.median",
+    "hogv.cogR",
+    "hogv.cogC"
+  ],
+  "drop_cols": [
+    "gender"
+  ],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "redistribution": "full",
+  "download_recipe": {
+    "urls": [
+      "https://data.openml.org/datasets/0004/41559/dataset_41559.pq"
+    ],
+    "archive_member": null,
+    "file_format": "parquet (OpenML server copy)",
+    "parse_steps": [
+      "download https://data.openml.org/datasets/0004/41559/dataset_41559.pq (OpenML dataset 41559, version 3)",
+      "read the parquet file",
+      "targets = Extr, Agr, Cons, Emot, Open; features = all other columns except drop_cols ['gender']",
+      "Drop rows where all targets are NaN; cast targets to float; rename to target_0..target_{d-1} in target_cols order; more than 100000 rows: random subsample of 100000 rows (numpy default_rng(0), sorted)."
+    ],
+    "sha256": {
+      "dataset_41559.pq": "b97e7dca3ca51a47bd60048aa282a872db0e202d46a0519265b64a3cc5aebb25"
+    }
+  },
+  "license": "Public (OpenML 'licence' field)",
+  "source_papers": [
+    {
+      "title": "The YouTube Lens: Crowdsourced Personality Impressions and Audiovisual Analysis of Vlogs",
+      "authors": "Joan-Isaac Biel, Daniel Gatica-Perez",
+      "year": 2013,
+      "arxiv_id": null,
+      "doi": null,
+      "url": "https://ieeexplore.ieee.org/document/6331531"
+    },
+    {
+      "title": "OpenML Benchmarking Suites",
+      "authors": "B. Bischl, G. Casalicchio, M. Feurer, P. Gijsbers, F. Hutter, M. Lang, R. G. Mantovani, J. N. van Rijn, J. Vanschoren",
+      "year": 2017,
+      "arxiv_id": "1708.03731",
+      "doi": null,
+      "url": "https://arxiv.org/abs/1708.03731"
+    }
+  ],
+  "target_provenance": {
+    "quote": "default_target_attribute: gender,Extr,Agr,Cons,Emot,Open | description: \"The YouTube personality dataset consists of a collection of behavorial features, speech transcriptions, and personality impression scores for a set of 404 YouTube vloggers that explicitly show themselves in front of the a webcam talking about a variety of topics including personal issues, politics, movies, books, etc. There is no content-related restriction and the language used in the videos is n\"",
+    "location": "https://www.openml.org/d/41559 (API https://www.openml.org/api/v1/json/data/41559: default_target_attribute, description)",
+    "verbatim": true
+  },
+  "notes": "OpenML version 3; drop_cols are non-numeric declared targets",
+  "found_via": {
+    "route": "imported from MT_ScoringBench_Datasets (datasets.json entry 'openml/youtube', commit a3fbbcb); targets declared by the uploader there",
+    "paper": "https://ieeexplore.ieee.org/document/6331531",
+    "query": null
+  },
+  "provenance_tier": "A",
+  "audit_status": "imported_not_audited",
+  "audit_note": "Tier A assigned at import from the MT_ScoringBench entry (targets_declared_by=uploader) and its notes; not re-audited by the independent provenance audit (provenance/audit.jsonl).",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "Public (OpenML 'licence' field)",
+    "url": "https://www.openml.org/d/41559",
+    "retrieved": "2026-11-27"
+  },
+  "imported_from": {
+    "repository": "MT_ScoringBench_Datasets",
+    "commit": "a3fbbcb",
+    "dataset_id": "openml/youtube"
+  },
+  "verification": {
+    "timestamp": "2026-11-27T11:55:17+00:00",
+    "verifier": "scripts/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 5,
+      "max_abs_target_corr": 0.69026,
+      "y_fingerprint": "b91aacb65f9ece8e",
+      "n_rows": 404,
+      "d_x": 25,
+      "d_y": 5,
+      "per_target": {
+        "target_0": {
+          "nunique": 60,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 59,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 55,
+          "finite_share": 1.0
+        },
+        "target_3": {
+          "nunique": 57,
+          "finite_share": 1.0
+        },
+        "target_4": {
+          "nunique": 51,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64",
+        "target_3": "float64",
+        "target_4": "float64"
+      },
+      "shape_fingerprint": "404x25+5",
+      "content_hash_X": "eff7532bdbf7c55c",
+      "content_hash_Y": "e29c93932a93be3e"
+    }
+  }
+}

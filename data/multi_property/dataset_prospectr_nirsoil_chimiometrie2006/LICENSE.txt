@@ -4,8 +4,8 @@ Retrieved: 2026-11-27
 Licence as stated by source: MIT + file LICENSE (copyright 2014-2026 Leonardo Ramirez Lopez)
 Verification: VERIFIED - licence statement taken directly from the source (see below)
 Previous description.json license field: GPL-3 (CRAN package prospectr)
-Mismatch with previous description.json: YES - description.json says GPL-3; CRAN says MIT + file LICENSE
-Note: MISMATCH: description.json license field "GPL-3 (CRAN package prospectr)" is wrong.
+Mismatch with previous description.json: YES - it said GPL-3; CRAN says MIT + file LICENSE (corrected)
+Note: the earlier description.json license field "GPL-3 (CRAN package prospectr)" was wrong; corrected on 2026-11-29.
 ==============================================================================
 LICENCE STATEMENT AS PUBLISHED BY THE SOURCE (verbatim)
 ==============================================================================

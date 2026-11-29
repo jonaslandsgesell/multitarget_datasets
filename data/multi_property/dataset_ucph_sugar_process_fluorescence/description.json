@@ -11,6 +11,18 @@
     "Color",
     "Ash*1000"
   ],
+  "discrete_targets": [
+    {
+      "target": "Color",
+      "n_unique": 23,
+      "grid_step": 1.0
+    },
+    {
+      "target": "Ash*1000",
+      "n_unique": 18,
+      "grid_step": 1.0
+    }
+  ],
   "feature_cols": [
     "fl_block0_em275",
     "fl_block0_em275.5",
@@ -4011,11 +4023,17 @@
     "fl_block6_em560"
   ],
   "drop_cols": [
-    "Date (y column 1)",
+    "Date (y column 1; kept in groups.parquet)",
     "time",
     "Proc",
     "Lab"
   ],
+  "groups": {
+    "file": "groups.parquet",
+    "column": "block",
+    "n_groups": 14,
+    "meaning": "week of the campaign (7-day blocks from 1995-10-02 to 1996-01-04, 10-21 consecutive shifts each); columns date and shift give the time order of the rows"
+  },
   "size_capped": false,
   "subsample_n_rows": null,
   "subsample_seed": null,
@@ -4031,12 +4049,12 @@
     "parse_steps": [
       "unzip Sugar Process Data.zip, then inner sugar_Process.zip, read data.mat (MATLAB v4)",
       "X = matrix X (268 x 3997) = unfolded fluorescence landscape: 7 excitation blocks x 571 emission wavelengths (275-560 nm); columns fl_block<k>_em<nm> with k the block index in file order (the ReadMe states block order runs 340 nm ... 230 nm, ExAx lists 230 ... 340 nm)",
-      "Y = y[:,1:3] with Yidx labels 'Color', 'Ash*1000'; y[:,0] (Date) not used",
+      "Y = y[:,1:3] with Yidx labels 'Color', 'Ash*1000'; y[:,0] (Date, code xyyz) -> groups.parquet (date, shift, block)",
       "process (Proc) and auxiliary lab (Lab) arrays not used",
       "Drop rows where all targets are NaN; cast targets to float; rename to target_0..target_{d-1} in target_cols order."
     ]
   },
-  "license": "Free for research use with citation (University of Copenhagen chemometrics data sets; no explicit license)",
+  "license": "No formal licence; \"available for public use\", provided \"as is\" (University of Copenhagen chemometrics datasets page)",
   "source_papers": [
     {
       "title": "Exploratory study of sugar production using fluorescence spectroscopy and multi-way analysis",
@@ -4044,14 +4062,23 @@
       "year": 1999,
       "arxiv_id": null,
       "doi": "10.1016/S0169-7439(98)00181-6",
+      "url": "https://three-mode.leidenuniv.nl/pdf/b/bro1999cils.pdf"
+    },
+    {
+      "title": "Sugar Process Data (University of Copenhagen chemometrics data sets)",
+      "authors": "R. Bro",
+      "year": 1999,
+      "arxiv_id": null,
+      "doi": null,
       "url": "https://ucphchemometrics.com/sugar-process-data/"
     }
   ],
   "target_provenance": {
-    "quote": "Also available were laboratory determinations of the quality of the produced sugar sampled at the same rate as the fluorometrically measured sugar samples. These quality measures are ash content and color. ... The matrix y holds the color and ash measurements. ... y 268 x 3 Two main quality measurements",
-    "location": "https://ucphchemometrics.com/sugar-process-data/ (Quality parameters) and the ReadMe in the zip"
+    "quote": "Multiple linear regression models were also made for predicting the quality parameters ash content and color from PARAFAC scores | data page: Also available were laboratory determinations of the quality of the produced sugar sampled at the same rate as the fluorometrically measured sugar samples. These quality measures are ash content and color. ... The matrix y holds the color and ash measurements. ... y 268 x 3 Two main quality measurements",
+    "location": "https://three-mode.leidenuniv.nl/pdf/b/bro1999cils.pdf (Bro 1999, Chemom. Intell. Lab. Syst. 46:133-147, p. 143) | https://ucphchemometrics.com/sugar-process-data/ (Quality parameters) and the ReadMe in the zip",
+    "verbatim": true
   },
-  "notes": "n=268 shift samples from a Scandinavian beet-sugar plant (1995 campaign). Color (23 distinct integer values, range 17-50) and Ash*1000 (18 distinct integer values, 8-33) are continuous lab measurements reported at integer resolution, not class codes.",
+  "notes": "n=268 shift samples from a Scandinavian beet-sugar plant (1995 campaign). Color (23 distinct integer values, range 17-50) and Ash*1000 (18 distinct integer values, 8-33) are continuous lab measurements reported at integer resolution, not class codes. The rows are consecutive 8-h shifts in time order (2 Oct 1995 to 4 Jan 1996), so a random split leaks: split by time block (groups.parquet, load_groups() in load.py). PLS with 10 components, R2 for Color / Ash: random 5-fold 0.79 / 0.80, GroupKFold over weeks 0.78 / 0.47, five contiguous blocks 0.73 / 0.50; the time index alone reaches 0.30 / 0.54 under a random split (ExtraTrees). Lag-1 autocorrelation 0.47 / 0.69. Extrapolation in time is much harder: first 150 shifts -> rest, 0.37 / 0.09 with 4 components and negative with 6 or 10. Bro fits ash and color from 4 PARAFAC scores without test set, and separately with lagged data on the first 50 or 150 samples; he discards three extreme outliers (265 of 268 samples, not named), here all 268 are kept.",
   "miner": "m9_data_descriptors",
   "found_via": {
     "route": "University of Copenhagen chemometrics data-sets catalogue (ucphchemometrics.com/datasets), food-science entries",
@@ -4060,8 +4087,8 @@
   },
   "provenance_tier": "A",
   "verification": {
-    "timestamp": "2026-11-26T23:05:02+00:00",
-    "verifier": "tools/verify_dataset.py",
+    "timestamp": "2026-11-29T15:31:09+00:00",
+    "verifier": "scripts/verify_dataset.py",
     "passed": true,
     "errors": [],
     "warnings": [],
@@ -4092,7 +4119,7 @@
     }
   },
   "audit_status": "ok_A",
-  "audit_note": "UCPH sugar process ReadMe: fluorescence spectra with laboratory quality measures colour and ash held in the y matrix. No explicit licence; distributed free for research use with citation (noted, not a rejection reason).",
+  "audit_note": "UCPH sugar process ReadMe: fluorescence spectra with laboratory quality measures colour and ash held in the y matrix. Bro (1999, the data's author) predicts ash content and color from the fluorescence data. No formal licence ('available for public use').",
   "license_verified": {
     "status": "VERIFIED",
     "license": "No formal licence; \"available for public use\", provided \"as is\" (ucphchemometrics.com datasets page)",

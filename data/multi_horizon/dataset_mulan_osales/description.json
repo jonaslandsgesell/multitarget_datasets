@@ -21,6 +21,58 @@
     "Outcome_M11",
     "Outcome_M12"
   ],
+  "discrete_targets": [
+    {
+      "target": "Outcome_M3",
+      "n_unique": 30,
+      "grid_step": null
+    },
+    {
+      "target": "Outcome_M4",
+      "n_unique": 24,
+      "grid_step": null
+    },
+    {
+      "target": "Outcome_M5",
+      "n_unique": 24,
+      "grid_step": null
+    },
+    {
+      "target": "Outcome_M6",
+      "n_unique": 13,
+      "grid_step": null
+    },
+    {
+      "target": "Outcome_M7",
+      "n_unique": 11,
+      "grid_step": null
+    },
+    {
+      "target": "Outcome_M8",
+      "n_unique": 12,
+      "grid_step": null
+    },
+    {
+      "target": "Outcome_M9",
+      "n_unique": 11,
+      "grid_step": null
+    },
+    {
+      "target": "Outcome_M10",
+      "n_unique": 10,
+      "grid_step": null
+    },
+    {
+      "target": "Outcome_M11",
+      "n_unique": 7,
+      "grid_step": null
+    },
+    {
+      "target": "Outcome_M12",
+      "n_unique": 7,
+      "grid_step": null
+    }
+  ],
   "feature_cols": [
     "Cat_1",
     "Date_1",
@@ -461,6 +513,14 @@
       "arxiv_id": null,
       "doi": null,
       "url": "https://www.kaggle.com/c/online-sales"
+    },
+    {
+      "title": "OpenML Benchmarking Suites",
+      "authors": "B. Bischl, G. Casalicchio, M. Feurer, P. Gijsbers, F. Hutter, M. Lang, R. G. Mantovani, J. N. van Rijn, J. Vanschoren",
+      "year": 2017,
+      "arxiv_id": "1708.03731",
+      "doi": null,
+      "url": "https://arxiv.org/abs/1708.03731"
     }
   ],
   "target_provenance": {

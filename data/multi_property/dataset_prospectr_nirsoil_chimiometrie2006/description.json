@@ -736,7 +736,7 @@
       "Drop rows where all targets are NaN; cast targets to float; rename to target_0..target_{d-1} in target_cols order."
     ]
   },
-  "license": "GPL-3 (CRAN package prospectr)",
+  "license": "MIT + file LICENSE (CRAN package prospectr)",
   "source_papers": [
     {
       "title": "prospectr: Miscellaneous functions for processing and sample selection of spectroscopic data (R package)",
@@ -757,13 +757,14 @@
   ],
   "target_provenance": {
     "quote": "Three parameters are associated with the spectral library: Nt (Total Nitrogen in g/Kg of dry soil), CEC (Cation Exchange Capacity in meq/100 g of dry soil) and Ciso (Carbon in g/100 g of dry soil).",
-    "location": "https://github.com/cran/prospectr/blob/master/man/NIRsoil.Rd (description)"
+    "location": "https://github.com/cran/prospectr/blob/master/man/NIRsoil.Rd (description; checked at commit 1ec6dc5f239a103e5700e236a47b141b732452e2)",
+    "verbatim": true
   },
   "notes": "825 soil samples (618 train + 207 test of the 2006 challenge, merged). Targets partially missing (rows with all three missing dropped).",
   "miner": "m5_prob_mogp",
   "verification": {
-    "timestamp": "2026-11-26T22:35:15+00:00",
-    "verifier": "tools/verify_dataset.py",
+    "timestamp": "2026-11-29T15:11:55+00:00",
+    "verifier": "scripts/verify_dataset.py",
     "passed": true,
     "errors": [],
     "warnings": [],

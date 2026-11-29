@@ -15,6 +15,13 @@
     "Abs. Win Rate.1",
     "Rel. Win Rate.1"
   ],
+  "discrete_targets": [
+    {
+      "target": "Abs. Win Rate.1",
+      "n_unique": 21,
+      "grid_step": null
+    }
+  ],
   "feature_cols": [
     "period",
     "Large B/P",

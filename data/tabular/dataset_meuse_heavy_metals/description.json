@@ -5,7 +5,7 @@
   "task_family": "tabular",
   "n_observations": 155,
   "n_rows": 155,
-  "d_x": 10,
+  "d_x": 3,
   "d_y": 4,
   "target_cols": [
     "cadmium",
@@ -16,8 +16,10 @@
   "feature_cols": [
     "x",
     "y",
+    "dist"
+  ],
+  "drop_cols": [
     "elev",
-    "dist",
     "om",
     "ffreq",
     "soil",
@@ -25,7 +27,6 @@
     "landuse",
     "dist.m"
   ],
-  "drop_cols": [],
   "size_capped": false,
   "subsample_n_rows": null,
   "subsample_seed": null,
@@ -40,20 +41,29 @@
     "file_format": "R .rda (XDR serialization, compressed)",
     "parse_steps": [
       "decompress and parse the R serialization with the pure-python read_rda() in load.py (no R needed, no code execution); object 'meuse' (data.frame 155 x 14)",
-      "targets = cadmium, copper, lead, zinc (mg/kg topsoil)",
-      "features = x, y, elev, dist, om, ffreq, soil, lime, landuse, dist.m (factors ffreq/soil/lime/landuse as strings)",
+      "targets = cadmium, copper, lead, zinc (mg/kg topsoil), stored untransformed",
+      "features = x, y (RDH coordinates, m) and dist (normalized distance to the river Meuse), as in gstat's cokriging demo and vignette",
+      "not used: elev, om, ffreq, soil, lime, landuse, dist.m (not in the gstat models; dist.m is dist in metres)",
       "Drop rows where all targets are NaN; cast targets to float; rename to target_0..target_{d-1} in target_cols order."
     ]
   },
-  "license": "GPL (>= 2) (R package sp data)",
+  "license": "GPL (>= 2) (R package sp data; gstat GPL (>= 2.0))",
   "source_papers": [
     {
-      "title": "Gaussian Process Regression Networks (Jura heavy-metal multi-output benchmark; Meuse is the companion heavy-metal cokriging data set)",
-      "authors": "Andrew Gordon Wilson, David A. Knowles, Zoubin Ghahramani",
-      "year": 2012,
-      "arxiv_id": "1110.4411",
+      "title": "gstat: Spatial and Spatio-Temporal Geostatistical Modelling, Prediction and Simulation (R package; demo/cokriging.R, vignettes/gstat.Rnw)",
+      "authors": "E. Pebesma, B. Graeler",
+      "year": 2025,
+      "arxiv_id": null,
       "doi": null,
-      "url": "https://arxiv.org/abs/1110.4411"
+      "url": "https://github.com/r-spatial/gstat/tree/06dbdbfa6b861bf8db73fd01cb2b6a9daaf8e5c5"
+    },
+    {
+      "title": "Multivariable geostatistics in S: the gstat package",
+      "authors": "E. J. Pebesma",
+      "year": 2004,
+      "arxiv_id": null,
+      "doi": "10.1016/j.cageo.2004.03.012",
+      "url": "https://doi.org/10.1016/j.cageo.2004.03.012"
     },
     {
       "title": "Soil pollution with heavy metals - an inquiry into spatial variation, cost of mapping and the risk evaluation of copper, cadmium, lead and zinc in the floodplains of the Meuse west of Stein, the Netherlands",
@@ -65,14 +75,15 @@
     }
   ],
   "target_provenance": {
-    "quote": "This data set gives locations and topsoil heavy metal concentrations, along with a number of soil and landscape variables at the observation locations ... [original study:] risk evaluation of copper, cadmium, lead and zinc in the floodplains of the Meuse",
-    "location": "https://github.com/edzer/sp/blob/main/man/meuse.Rd (description, references)"
+    "quote": "[gstat demo/cokriging.R, lines 9-15:] # cokriging of the four heavy metal variables # create gstat object, stepwise: gstat(id=\"zn\", formula=log(zinc)~1, data=meuse, nmax = 10) |> gstat(\"cu\", log(copper)~1, meuse, nmax = 10) |> gstat(\"cd\", log(cadmium)~1, meuse, nmax = 10) |> gstat(\"pb\", log(lead)~1, meuse, nmax = 10) |> gstat(model=vgm(1, \"Sph\", 900, 1), fill.all=T) -> meuse.g [gstat vignettes/gstat.Rnw, section 'Cross variography', lines 296-307:] Fitting a linear model of coregionalization. g = gstat(NULL, \"log(zn)\", log(zinc)~sqrt(dist), meuse) g = gstat(g, \"log(cd)\", log(cadmium)~sqrt(dist), meuse) g = gstat(g, \"log(pb)\", log(lead)~sqrt(dist), meuse) g = gstat(g, \"log(cu)\", log(copper)~sqrt(dist), meuse)",
+    "location": "https://github.com/r-spatial/gstat/blob/06dbdbfa6b861bf8db73fd01cb2b6a9daaf8e5c5/demo/cokriging.R (lines 9-15); https://github.com/r-spatial/gstat/blob/06dbdbfa6b861bf8db73fd01cb2b6a9daaf8e5c5/vignettes/gstat.Rnw (section 'Cross variography', lines 296-311)",
+    "verbatim": true
   },
-  "notes": "Classic multivariate geostatistics (cokriging) data set; the four heavy metals are the study's response variables, soil/landscape variables are covariates. Small n=155. Zero cadmium values were shifted to 0.2 upstream.",
+  "notes": "Meuse floodplain topsoil samples (n = 155). The four heavy metals are modelled jointly in the gstat package of the data's R maintainer (Pebesma): cokriging from the location only (demo) and a linear model of coregionalization with sqrt(dist) as trend (vignette). Features follow these models: x, y, dist; the other soil and landscape variables are not used. gstat models the logarithm of each metal; the targets here are the untransformed concentrations (mg/kg), as stored. Zero cadmium values were shifted to 0.2 upstream. The samples are spatially clustered and n is small: split in spatial blocks rather than at random.",
   "miner": "m5_prob_mogp",
   "verification": {
-    "timestamp": "2026-11-26T22:34:38+00:00",
-    "verifier": "tools/verify_dataset.py",
+    "timestamp": "2026-11-28T21:52:14+00:00",
+    "verifier": "scripts/verify_dataset.py",
     "passed": true,
     "errors": [],
     "warnings": [],
@@ -81,7 +92,7 @@
       "max_abs_target_corr": 0.95469,
       "y_fingerprint": "81f8dac4be6b6f6c",
       "n_rows": 155,
-      "d_x": 10,
+      "d_x": 3,
       "d_y": 4,
       "per_target": {
         "target_0": {
@@ -107,14 +118,14 @@
         "target_2": "float64",
         "target_3": "float64"
       },
-      "shape_fingerprint": "155x10+4",
-      "content_hash_X": "5d027d322dec3f3e",
+      "shape_fingerprint": "155x3+4",
+      "content_hash_X": "904bc6397fe976ab",
       "content_hash_Y": "8c11defa29c7645c"
     }
   },
   "provenance_tier": "A",
   "audit_status": "ok_A",
-  "audit_note": "sp::meuse documents topsoil heavy-metal concentrations 'along with a number of soil and landscape variables'; the original study (Rikken & Van Rijn 1993) is on heavy-metal pollution. Borderline: role implied by study design, no formal target label.",
+  "audit_note": "Manual review 2026-11-28: tier A: the R maintainer of the data (Pebesma, sp and gstat) models exactly these four metals jointly in gstat's cokriging demo and vignette. GPRN (Wilson et al.) removed as a source: it uses the Jura data.",
   "found_via": {
     "route": "paper-first search by m5_prob_mogp (ledger source_paper: GPRN / Jura MOGP lit -> R sp meuse); data at https://github.com/edzer/sp",
     "paper": "Gaussian Process Regression Networks (Jura heavy-metal multi-output benchmark; Meuse is the companion heavy-metal cokriging data set) (1110.4411)",

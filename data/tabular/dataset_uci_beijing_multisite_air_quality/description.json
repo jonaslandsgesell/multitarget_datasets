@@ -1,0 +1,196 @@
+{
+  "dataset_id": "dataset_uci_beijing_multisite_air_quality",
+  "source_id": "uci:501",
+  "name": "Beijing multi-site air quality: six pollutants (hourly, 12 stations, 2013-2017)",
+  "task_family": "tabular",
+  "n_observations": 383980,
+  "n_rows": 100000,
+  "d_x": 23,
+  "d_y": 6,
+  "target_cols": [
+    "PM2.5",
+    "PM10",
+    "SO2",
+    "NO2",
+    "CO",
+    "O3"
+  ],
+  "discrete_targets": [
+    {
+      "target": "CO",
+      "n_unique": 123,
+      "grid_step": 100.0
+    }
+  ],
+  "feature_cols": [
+    "year",
+    "month",
+    "day",
+    "hour",
+    "TEMP",
+    "PRES",
+    "DEWP",
+    "RAIN",
+    "WSPM",
+    "wd_sin",
+    "wd_cos",
+    "station_Aotizhongxin",
+    "station_Changping",
+    "station_Dingling",
+    "station_Dongsi",
+    "station_Guanyuan",
+    "station_Gucheng",
+    "station_Huairou",
+    "station_Nongzhanguan",
+    "station_Shunyi",
+    "station_Tiantan",
+    "station_Wanliu",
+    "station_Wanshouxigong"
+  ],
+  "drop_cols": [
+    "No"
+  ],
+  "size_capped": true,
+  "subsample_n_rows": 100000,
+  "subsample_seed": 0,
+  "redistribution": "full",
+  "download_recipe": {
+    "urls": [
+      "https://archive.ics.uci.edu/static/public/501/beijing+multi+site+air+quality+data.zip"
+    ],
+    "archive_member": "PRSA2017_Data_20130301-20170228.zip/PRSA_Data_20130301-20170228/PRSA_Data_Aotizhongxin_20130301-20170228.csv + PRSA2017_Data_20130301-20170228.zip/PRSA_Data_20130301-20170228/PRSA_Data_Changping_20130301-20170228.csv + PRSA2017_Data_20130301-20170228.zip/PRSA_Data_20130301-20170228/PRSA_Data_Dingling_20130301-20170228.csv + PRSA2017_Data_20130301-20170228.zip/PRSA_Data_20130301-20170228/PRSA_Data_Dongsi_20130301-20170228.csv + PRSA2017_Data_20130301-20170228.zip/PRSA_Data_20130301-20170228/PRSA_Data_Guanyuan_20130301-20170228.csv + PRSA2017_Data_20130301-20170228.zip/PRSA_Data_20130301-20170228/PRSA_Data_Gucheng_20130301-20170228.csv + PRSA2017_Data_20130301-20170228.zip/PRSA_Data_20130301-20170228/PRSA_Data_Huairou_20130301-20170228.csv + PRSA2017_Data_20130301-20170228.zip/PRSA_Data_20130301-20170228/PRSA_Data_Nongzhanguan_20130301-20170228.csv + PRSA2017_Data_20130301-20170228.zip/PRSA_Data_20130301-20170228/PRSA_Data_Shunyi_20130301-20170228.csv + PRSA2017_Data_20130301-20170228.zip/PRSA_Data_20130301-20170228/PRSA_Data_Tiantan_20130301-20170228.csv + PRSA2017_Data_20130301-20170228.zip/PRSA_Data_20130301-20170228/PRSA_Data_Wanliu_20130301-20170228.csv + PRSA2017_Data_20130301-20170228.zip/PRSA_Data_20130301-20170228/PRSA_Data_Wanshouxigong_20130301-20170228.csv",
+    "file_format": "zip of csv",
+    "parse_steps": [
+      "download https://archive.ics.uci.edu/static/public/501/beijing+multi+site+air+quality+data.zip",
+      "read zip member(s) ['PRSA2017_Data_20130301-20170228.zip/PRSA_Data_20130301-20170228/PRSA_Data_Aotizhongxin_20130301-20170228.csv', 'PRSA2017_Data_20130301-20170228.zip/PRSA_Data_20130301-20170228/PRSA_Data_Changping_20130301-20170228.csv', 'PRSA2017_Data_20130301-20170228.zip/PRSA_Data_20130301-20170228/PRSA_Data_Dingling_20130301-20170228.csv', 'PRSA2017_Data_20130301-20170228.zip/PRSA_Data_20130301-20170228/PRSA_Data_Dongsi_20130301-20170228.csv', 'PRSA2017_Data_20130301-20170228.zip/PRSA_Data_20130301-20170228/PRSA_Data_Guanyuan_20130301-20170228.csv', 'PRSA2017_Data_20130301-20170228.zip/PRSA_Data_20130301-20170228/PRSA_Data_Gucheng_20130301-20170228.csv', 'PRSA2017_Data_20130301-20170228.zip/PRSA_Data_20130301-20170228/PRSA_Data_Huairou_20130301-20170228.csv', 'PRSA2017_Data_20130301-20170228.zip/PRSA_Data_20130301-20170228/PRSA_Data_Nongzhanguan_20130301-20170228.csv', 'PRSA2017_Data_20130301-20170228.zip/PRSA_Data_20130301-20170228/PRSA_Data_Shunyi_20130301-20170228.csv', 'PRSA2017_Data_20130301-20170228.zip/PRSA_Data_20130301-20170228/PRSA_Data_Tiantan_20130301-20170228.csv', 'PRSA2017_Data_20130301-20170228.zip/PRSA_Data_20130301-20170228/PRSA_Data_Wanliu_20130301-20170228.csv', 'PRSA2017_Data_20130301-20170228.zip/PRSA_Data_20130301-20170228/PRSA_Data_Wanshouxigong_20130301-20170228.csv'] in memory",
+      "default pandas reader arguments",
+      "prepare (beijing_air_quality): uci/beijing_air_quality: wind direction as sin/cos, station as one-hot feature.",
+      "targets = PM2.5, PM10, SO2, NO2, CO, O3; features = all other columns except drop_cols ['No']",
+      "Drop every row with a missing target (420768 -> 383980 rows, as in CoCoNet); cast targets to float; rename to target_0..target_{d-1} in target_cols order; more than 100000 rows: random subsample of 100000 rows (numpy default_rng(0), sorted)."
+    ],
+    "sha256": {
+      "0_beijing+multi+site+air+quality+data.zip": "b04da438b2f331ac0ffd45aebdfec0d20d2367feb5f6948c4b1f7ce1191e33c4"
+    }
+  },
+  "license": "CC BY 4.0",
+  "source_papers": [
+    {
+      "title": "CoCoNet: Convex Conformal Network for Multi-Dimensional Uncertainty Regions",
+      "authors": "A. Moradi, T. Bruys, P. Van Hentenryck, R. Zandehshahvar",
+      "year": 2026,
+      "arxiv_id": "2610.24246",
+      "doi": null,
+      "url": "https://arxiv.org/abs/2610.24246"
+    },
+    {
+      "title": "Towards Smarter Cities: Multivariate Spatiotemporal Forecasting of Urban Air Pollution Using Hybrid Deep Graph Frameworks",
+      "authors": "H. Zahmatkesh, R. Ali Abbaspour, A. Abedini, S. Homayouni",
+      "year": 2026,
+      "arxiv_id": null,
+      "doi": "10.5194/isprs-annals-X-4-W8-2025-835-2026",
+      "url": "https://isprs-annals.copernicus.org/articles/X-4-W8-2025/835/2026/"
+    },
+    {
+      "title": "A synchronized estimation of hourly surface concentrations of six criteria air pollutants with GEMS data",
+      "authors": "Yang et al.",
+      "year": 2023,
+      "arxiv_id": null,
+      "doi": "10.1038/s41612-023-00407-1",
+      "url": "https://doi.org/10.1038/s41612-023-00407-1"
+    },
+    {
+      "title": "Cautionary tales on air-quality improvement in Beijing",
+      "authors": "S. Zhang, B. Guo, A. Dong, J. He, Z. Xu, S.X. Chen",
+      "year": 2017,
+      "arxiv_id": null,
+      "doi": "10.1098/rspa.2017.0457",
+      "url": "https://doi.org/10.1098/rspa.2017.0457"
+    },
+    {
+      "title": "Beijing Multi-Site Air Quality (UCI 501)",
+      "authors": "Song Chen",
+      "year": 2017,
+      "arxiv_id": null,
+      "doi": "10.24432/C5RK5G",
+      "url": "https://archive.ics.uci.edu/dataset/501"
+    }
+  ],
+  "target_provenance": {
+    "quote": "For the p = 6 task, each observation represents one station at one hour, and the responses are the concentrations of PM2.5, PM10, SO2, NO2, CO, and O3. Meteorological measurements, station identity, and calendar variables are used as predictors | target_columns: [\"PM2.5\", PM10, SO2, NO2, CO, O3] | UCI 501: six pollutants of one station-hour from its meteorology",
+    "location": "arXiv:2610.24246v3 Appendix D (Beijing Air Quality; Table 4: n = 383,980, p = 6) | https://github.com/AI4OPT/CoCoNet/blob/1080953dc98d41fd3b63747bf497b12de2d6b025/configs/datasets.yaml (beijing_aq_6d) | README of the same repository (dataset table)",
+    "verbatim": true
+  },
+  "notes": "Hourly data of 12 stations, 2013-03 to 2017-02; dropped No: row index; wind direction as sin/cos, station as one-hot feature. | Task and rows as in CoCoNet (beijing_aq_6d): all 383,980 station-hours with six observed targets, same inputs; the only difference is the wind direction (sin/cos here, 16 one-hot columns there, hence d_x 23 instead of 37). X keeps a few missing values (0.5 % of the rows, mostly wind direction); CoCoNet imputes them. CoCoNet subsamples 20,000 rows, here 100,000. | Split: a split grouped by week (derivable from year, month, day) is strongly recommended. A random split, which CoCoNet also uses, puts the same hour of other stations and the neighbouring hours into training (95 % of the stored rows share their hour with another row). ExtraTrees on the stored sample, mean R2 over the six targets: random 0.76, by day 0.60, by week 0.50; dropping 'day' is not enough (random 0.71). | Discrete values: CO is recorded on a grid of 100 (99.1 % of the values; 123 distinct values); SO2 and O3 have atoms at 2 (24.9 % and 10.7 % of the rows). | Further papers: Zahmatkesh et al. (2026) name the same six pollutants as target variables on 12 Beijing stations with 35,064 hourly records each (as in this file; \"Chen, 2017\" is cited in the text but missing from their reference list, and Section 2.1 gives the end as February 28, 2018), but forecast from past pollutant values without meteorology. Yang et al. (2023) estimate the six pollutants jointly on other data; Zhang et al. (2017), the introductory paper per UCI, analyse PM2.5.",
+  "found_via": {
+    "route": "imported from MT_ScoringBench_Datasets (datasets.json entry 'uci/beijing_air_quality', commit a3fbbcb); targets declared by the paper there",
+    "paper": "Zahmatkesh, Abbaspour, Abedini & Homayouni (2026), Towards smarter cities: multivariate spatiotemporal forecasting of urban air pollution using hybrid deep graph frameworks, ISPRS Annals X-4/W8-2025, 835-840, doi:10.5194/isprs-annals-X-4-W8-2025-835-2026; Yang et al. (2023), npj Climate and Atmospheric Science 6, doi:10.1038/s41612-023-00407-1; data: Zhang et al. (2017), Proc. R. Soc. A",
+    "query": null
+  },
+  "provenance_tier": "B",
+  "audit_status": "ok_B",
+  "audit_note": "CoCoNet (arXiv:2610.24246v3, preprint) uses UCI 501 with exactly these six targets and the same predictors; its n = 383,980 equals the number of complete rows here. Tier A not possible: UCI 501 declares no target role ('considers 6 main air pollutants and 6 relevant meteorological variables') and the introductory paper analyses PM2.5 (abstract; full text not read).",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "CC BY 4.0",
+    "url": "https://archive.ics.uci.edu/dataset/501",
+    "retrieved": "2026-11-27"
+  },
+  "imported_from": {
+    "repository": "MT_ScoringBench_Datasets",
+    "commit": "a3fbbcb",
+    "dataset_id": "uci/beijing_air_quality"
+  },
+  "domain": "Environment & earth science",
+  "verification": {
+    "timestamp": "2026-11-29T10:01:43+00:00",
+    "verifier": "scripts/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 6,
+      "max_abs_target_corr": 0.88307,
+      "y_fingerprint": "2be0f9463c07693e",
+      "n_rows": 100000,
+      "d_x": 23,
+      "d_y": 6,
+      "per_target": {
+        "target_0": {
+          "nunique": 671,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 775,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 393,
+          "finite_share": 1.0
+        },
+        "target_3": {
+          "nunique": 753,
+          "finite_share": 1.0
+        },
+        "target_4": {
+          "nunique": 123,
+          "finite_share": 1.0
+        },
+        "target_5": {
+          "nunique": 802,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64",
+        "target_3": "float64",
+        "target_4": "float64",
+        "target_5": "float64"
+      },
+      "shape_fingerprint": "100000x23+6",
+      "content_hash_X": "f19f9ffec29306f3",
+      "content_hash_Y": "e65f082dce42d8fc"
+    }
+  }
+}

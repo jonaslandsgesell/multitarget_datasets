@@ -175,7 +175,7 @@
     "parse_steps": [
       "read member from zip in memory; pd.read_csv(header=None, names=<147 UCI variable names in order>, na_values=['?'], encoding='latin1')",
       "targets = murdPerPop, rapesPerPop, robbbPerPop, assaultPerPop, burglPerPop, larcPerPop, autoTheftPerPop, arsonsPerPop (per 100k population, UCI role Target)",
-      "features = 124 community/law-enforcement attributes incl. State (string); '?' -> NaN",
+      "features = 125 community/law-enforcement attributes incl. State (string); '?' -> NaN",
       "Drop rows where all targets are NaN; cast targets to float; rename to target_0..target_{d-1} in target_cols order."
     ]
   },
@@ -183,7 +183,7 @@
   "source_papers": [
     {
       "title": "CoCoNet: Convex Conformal Network for Multi-Dimensional Uncertainty Regions",
-      "authors": "AI4OPT (CoCoNet authors)",
+      "authors": "A. Moradi, T. Bruys, P. Van Hentenryck, R. Zandehshahvar",
       "year": 2026,
       "arxiv_id": "2610.24246",
       "doi": null,
@@ -199,14 +199,15 @@
     }
   ],
   "target_provenance": {
-    "quote": "The crime attributes (N=18) that could be predicted are the 8 crimes considered 'Index Crimes' by the FBI)(Murders, Rape, Robbery, .... ), per capita (actually per 100,000 population) versions of each, and Per Capita Violent Crimes and Per Capita Nonviolent Crimes) [UCI variable roles: murders..nonViolPerPop = Target]",
-    "location": "https://archive.ics.uci.edu/dataset/211 (Additional information; Variables table roles)"
+    "quote": "\"The crime attributes (N=18) that could be predicted are the 8 crimes considered 'Index Crimes' by the FBI\"; UCI target_col lists all 18 (counts, per-capita rates, violentPerPop, nonViolPerPop). We use the 8 per-capita rates.",
+    "location": "https://archive.ics.uci.edu/api/dataset?id=211 (target_col, additional_info); joint use of 6 rates: CoCoNet, arXiv:2610.24246, Table 2 (results), Table 4 (n = 1,990, d_x = 124, p = 6), https://github.com/AI4OPT/CoCoNet/blob/1080953dc98d41fd3b63747bf497b12de2d6b025/configs/datasets.yaml (communities_crime)",
+    "verbatim": false
   },
-  "notes": "Of the 18 native target columns, the 8 per-capita index-crime rates are used; the 8 raw counts (same quantities x population) and the 2 aggregate rates (sums) are dropped as redundant. Many targets have NaN (rape, arson missing for some states). CoCoNet used the first 6 per-capita rates.",
+  "notes": "Of the 18 native target columns, the 8 per-capita index-crime rates are used; the 8 raw counts (same quantities x population) and the 2 aggregate rates (sums) are dropped as redundant. Missing targets: rapesPerPop 208 rows (all but one in MI, MN, IL), arsonsPerPop 91, the others 0-13; 1,902 rows have all 8 targets. CoCoNet uses the first 6 rates without State (124 features) on the 1,990 rows with all 6 observed, the same count as in this table. Many zeros: murdPerPop 46 %, arsonsPerPop 15 %, rapesPerPop 9 % of the observed values.",
   "miner": "m5_prob_mogp",
   "verification": {
-    "timestamp": "2026-11-26T22:34:46+00:00",
-    "verifier": "tools/verify_dataset.py",
+    "timestamp": "2026-11-29T10:01:44+00:00",
+    "verifier": "scripts/verify_dataset.py",
     "passed": true,
     "errors": [],
     "warnings": [],

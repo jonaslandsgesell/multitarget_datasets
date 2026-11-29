@@ -1,0 +1,15 @@
+Dataset: QM9: eight DFT properties of small organic molecules from RDKit 2D descriptors [moleculenet_qm9_rdkit]
+Source licence page: https://figshare.com/collections/_/978904
+Retrieved: 2026-11-27
+Licence as stated by source: CC0 1.0 (original QM9 deposit on figshare)
+Verification: VERIFIED - licence statement taken directly from the source (see below)
+Imported from MT_ScoringBench_Datasets (entry 'moleculenet/qm9', commit a3fbbcb).
+
+==============================================================================
+SOURCE'S OWN LICENCE STATEMENT (verbatim, as retrieved)
+==============================================================================
+figshare API, QM9 collection 978904 (Ramakrishnan et al. 2014):
+  article 1057646 "Data for 133885 GDB-9 molecules": license = "CC0" (https://creativecommons.org/publicdomain/zero/1.0/)
+  article 1057644 "Uncharacterized: List of 3054 molecules which failed the geometry consistency check": license = "CC0" (https://creativecommons.org/publicdomain/zero/1.0/)
+
+The table is the DeepChem/MoleculeNet CSV derived from this CC0 deposit (https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/qm9.csv).

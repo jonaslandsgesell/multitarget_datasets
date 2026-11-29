@@ -452,18 +452,23 @@ def parse(paths):
     cols = [f"fl_block{k}_em{w:g}" for k in range(7) for w in em]
     X = pd.DataFrame(m["X"], columns=cols)
     Y = pd.DataFrame(m["y"][:, 1:3], columns=["Color", "Ash*1000"])
-    return X, Y
+    # y[:, 0] = date code xyyz: x month (2 Oct, 3 Nov, 4 Dec, 5 Jan), yy day, z shift (1 morning, 2 afternoon, 3 night)
+    code = m["y"][:, 0].astype(int)
+    date = pd.to_datetime([f"{1996 if c // 1000 == 5 else 1995}-{ {2: 10, 3: 11, 4: 12, 5: 1}[c // 1000]}-{c // 10 % 100}" for c in code])
+    groups = pd.DataFrame({"date": date.strftime("%Y-%m-%d"), "shift": code % 10, "block": (date - date.min()).days // 7})
+    return X, Y, groups
 
 # ----------------------------------------------------------------------------------------
 
 
 def download_and_build():
     paths = download()
-    X, Y = parse(paths)
+    X, Y, groups = parse(paths)
     X = X.reset_index(drop=True)
     Y = Y.reset_index(drop=True).apply(pd.to_numeric, errors="coerce").astype(float)
     keep = Y.notna().any(axis=1).to_numpy()
     X, Y = X.loc[keep].reset_index(drop=True), Y.loc[keep].reset_index(drop=True)
+    groups = groups.loc[keep].reset_index(drop=True)  # 268 rows, no subsample
     target_cols = [str(c) for c in Y.columns]
     Y.columns = [f"target_{i}" for i in range(Y.shape[1])]
     X.columns = [str(c) for c in X.columns]
@@ -474,6 +479,7 @@ def download_and_build():
         X, Y = X.iloc[idx].reset_index(drop=True), Y.iloc[idx].reset_index(drop=True)
     X.to_parquet(HERE / "X.parquet", index=False)
     Y.to_parquet(HERE / "Y.parquet", index=False)
+    groups.to_parquet(HERE / "groups.parquet", index=False)  # row-aligned with X and Y
     info = {"n_observations": n_obs, "size_capped": capped, "target_cols": target_cols,
             "feature_cols": list(X.columns), "sha256": [sha256(p) for p in paths]}
     return X, Y, info
@@ -481,6 +487,11 @@ def download_and_build():
 
 def load():
     return pd.read_parquet(HERE / "X.parquet"), pd.read_parquet(HERE / "Y.parquet")
+
+
+def load_groups():
+    """Columns date, shift, block (week of the campaign); same row order as X and Y."""
+    return pd.read_parquet(HERE / "groups.parquet")
 
 
 if __name__ == "__main__":

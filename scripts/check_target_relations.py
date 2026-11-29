@@ -21,6 +21,8 @@ from pathlib import Path
 import numpy as np, pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from multitarget_datasets._core import read_xy, xy_dir  # noqa: E402
 R2_PAIR, R2_JOINT, MAXN = 0.995, 0.9999, 20000
 
 def nn_r2(a, b):
@@ -31,18 +33,12 @@ def nn_r2(a, b):
     o = np.argsort(a, kind="mergesort"); a, b = a[o], b[o]
     ua, inv = np.unique(a, return_inverse=True)
     cnt = np.bincount(inv); sm = np.bincount(inv, weights=b)
-    pred = np.empty(n)
-    k = len(ua)
-    for g in range(k):
-        idx = np.where(inv == g)[0]
-        for i in idx:
-            if cnt[g] > 1:                      # ties: the other rows with the same a
-                pred[i] = (sm[g] - b[i]) / (cnt[g] - 1)
-            else:                               # neighbours: previous/next distinct a
-                nb = []
-                if g > 0: nb.append(sm[g-1] / cnt[g-1])
-                if g < k-1: nb.append(sm[g+1] / cnt[g+1])
-                pred[i] = np.mean(nb)
+    # ties: mean of the other rows with the same a; single rows: mean of the group means of the previous/next distinct a
+    mean_g = sm / cnt
+    prev, nxt = np.r_[np.nan, mean_g[:-1]], np.r_[mean_g[1:], np.nan]
+    nb = np.where(np.isnan(prev), nxt, np.where(np.isnan(nxt), prev, (prev + nxt) / 2))
+    cnt_i = cnt[inv]
+    pred = np.where(cnt_i > 1, (sm[inv] - b) / np.maximum(cnt_i - 1, 1), nb[inv])
     sst = ((b - b.mean())**2).sum()
     return float(1 - ((b - pred)**2).sum() / sst)
 
@@ -65,7 +61,7 @@ def joint_cv_r2(Z, y, folds=5, alpha=1e-8):
     return float(1 - sse / ((y - y.mean())**2).sum())
 
 def check(folder):
-    X = pd.read_parquet(folder / "X.parquet"); Y = pd.read_parquet(folder / "Y.parquet")
+    X, Y = read_xy(folder, build_missing=False)
     if len(Y) > MAXN:
         s = np.random.default_rng(0).choice(len(Y), MAXN, replace=False); X, Y = X.iloc[s], Y.iloc[s]
     Yv = Y.to_numpy(float); d = Yv.shape[1]
@@ -100,6 +96,8 @@ def main():
     if "--out" in sys.argv: out = Path(sys.argv[sys.argv.index("--out") + 1])
     rows = []
     for f in sorted((ROOT / "data").glob("*/dataset_*")):
+        if xy_dir(f) is None:
+            print(f.name, "skipped (recipe-only, not built locally)", flush=True); continue
         rows.append(check(f)); print(rows[-1]["dataset"], rows[-1]["decision"], flush=True)
     with out.open("w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)

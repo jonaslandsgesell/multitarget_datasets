@@ -1,4 +1,4 @@
-Dataset: Tomato fruit NIR spectra (903-1680 nm) -> SSC, sugars and acids (5 varietal types) [dataset_tomato_nir_taste_compounds]
+Dataset: Tomato fruit NIR spectra (903-2095 nm) -> SSC, sugars and acids (5 varietal types) [dataset_tomato_nir_taste_compounds]
 Source licence page: https://zenodo.org/records/10633732
 Retrieved: 2026-11-27
 Licence as stated by source: metadata.license = {"id": "cc-by-sa-4.0"} (CC BY-SA 4.0)
@@ -11,6 +11,8 @@ Zenodo record 10633732 ("Non-destructive determination of taste-related compound
 Zenodo API https://zenodo.org/api/records/10633732 field metadata.license:
   {"id": "cc-by-sa-4.0"}
 (Zenodo licence id "cc-by-sa-4.0" = Creative Commons Attribution-ShareAlike 4.0 International)
+
+ShareAlike: X.parquet, Y.parquet and split.parquet in this folder are adapted material of this dataset and are distributed under CC BY-SA 4.0 as well.
 
 ==============================================================================
 CANONICAL LEGAL TEXT (CC BY-SA 4.0), from https://creativecommons.org/licenses/by-sa/4.0/legalcode.txt (retrieved 2026-11-27)

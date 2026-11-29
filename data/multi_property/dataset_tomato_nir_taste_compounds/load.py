@@ -154,7 +154,7 @@ FN = "Data Journal of Food Engineering 2019_Non-destructive determination of tas
 URLS = [("https://zenodo.org/api/records/10633732/files/" + FN.replace(" ", "%20") + "/content", "tomato_nir.xlsx")]
 TARGET_COLS = ["SSC (\u00baBrix)", "MALIC (g kg-1)", "CITRIC (g kg-1)", "GLUTAMIC (g kg-1)", "FRUCTOSE (g kg-1)", "GLUCOSE (g kg-1)"]
 TYPES = {"Processing tomato N": "type_processing_N", "Processing tomato E": "type_processing_E", "Cherry&cocktail": "type_cherry_cocktail", "Mid-sized tomato": "type_mid_sized", "Tomato landraces": "type_landrace"}
-DROP_COLS = ["Sample", "CAL/VAL split flag (sheet suffix)", "General model sheets (duplicate union of the specific sheets)"]
+DROP_COLS = ["Sample", "CAL/VAL split flag (sheet suffix; kept in split.parquet)", "General model sheets (duplicate union of the specific sheets)"]
 def build(paths):
     sh = _xlsx_sheets(paths["tomato_nir.xlsx"])
     parts = []
@@ -166,12 +166,14 @@ def build(paths):
         d = d[pd.to_numeric(d["Sample"], errors="coerce").notna()]
         for t, col in TYPES.items():
             d[col] = int(t == base)
+        d["_split"] = "train" if name.endswith("_CAL") else "test"
         parts.append(d)
     D = pd.concat(parts, ignore_index=True)
+    split = D.pop("_split").rename("split").to_frame()  # calibration / validation sets of the authors
     wl = [c for c in D.columns if c not in TARGET_COLS and c != "Sample" and not c.startswith("type_")]
     X = D[list(TYPES.values()) + wl].astype(float)
     X.columns = list(TYPES.values()) + [f"{float(c):.3f}" for c in wl]
-    return X, D[TARGET_COLS]
+    return X, D[TARGET_COLS], split
 
 
 def download_and_build():
@@ -183,21 +185,22 @@ def download_and_build():
             _fetch(url, p)
         paths[fn] = p
         shas[url] = _sha256(p)
-    X, Yr = build(paths)
+    X, Yr, split = build(paths)
     Yr = Yr[TARGET_COLS].apply(pd.to_numeric, errors="coerce").astype(float)
     keep = Yr.notna().any(axis=1).to_numpy()
-    X, Yr = X.loc[keep], Yr.loc[keep]
+    X, Yr, split = X.loc[keep], Yr.loc[keep], split.loc[keep]
     n_obs = len(X)
     capped = n_obs > 100000
     if capped:
         idx = np.sort(np.random.default_rng(0).choice(n_obs, 100000, replace=False))
-        X, Yr = X.iloc[idx], Yr.iloc[idx]
+        X, Yr, split = X.iloc[idx], Yr.iloc[idx], split.iloc[idx]
     X = X.reset_index(drop=True)
     Y = Yr.reset_index(drop=True)
     Y.columns = [f"target_{i}" for i in range(Y.shape[1])]
     X.columns = [str(c) for c in X.columns]
     X.to_parquet(HERE / "X.parquet", index=False)
     Y.to_parquet(HERE / "Y.parquet", index=False)
+    split.reset_index(drop=True).to_parquet(HERE / "split.parquet", index=False)  # row-aligned with X and Y
     info = {"n_observations": n_obs, "size_capped": capped, "sha256": shas,
             "feature_cols": list(X.columns), "target_cols": TARGET_COLS, "drop_cols": DROP_COLS}
     return X, Y, info
@@ -205,6 +208,11 @@ def download_and_build():
 
 def load():
     return pd.read_parquet(HERE / "X.parquet"), pd.read_parquet(HERE / "Y.parquet")
+
+
+def load_split():
+    """Column split (train = calibration set, test = validation set of the authors); same row order as X and Y."""
+    return pd.read_parquet(HERE / "split.parquet")
 
 
 if __name__ == "__main__":

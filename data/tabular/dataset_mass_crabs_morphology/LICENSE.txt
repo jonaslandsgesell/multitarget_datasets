@@ -1,0 +1,17 @@
+Dataset: Leptograpsus crabs: carapace width, frontal lobe and rear width from carapace length, body depth, colour and sex [mass_crabs_morphology]
+Source licence page: https://cran.r-project.org/package=MASS
+Retrieved: 2026-11-27
+Licence as stated by source: GPL-2 | GPL-3 (R package MASS)
+Verification: VERIFIED - licence statement taken directly from the source (see below)
+Imported from MT_ScoringBench_Datasets (entry 'rdatasets/mass_crabs', commit a3fbbcb).
+
+==============================================================================
+SOURCE'S OWN LICENCE STATEMENT (verbatim, as retrieved)
+==============================================================================
+CRAN DESCRIPTION of the R package MASS (https://cran.r-project.org/web/packages/MASS/DESCRIPTION), verbatim:
+  Package: MASS
+  Version: 7.3-66
+  License: GPL-2 | GPL-3
+  Packaged: 2026-07-15 10:10:22 UTC; ripley
+
+Copied as CSV by Rdatasets (github.com/vincentarelbundock/Rdatasets, csv/MASS/crabs.csv). Data: Campbell & Mahon (1974).

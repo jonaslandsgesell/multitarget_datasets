@@ -178,13 +178,14 @@ META = {
     "parse_steps": "Read sheet 'Complete FEM data' (header row 0); the other sheets are the authors' train/validation splits of the same rows and are ignored. X = 5 input columns; Y = FEM Pressure (MPa), FEM Radius (mm), FEM deform (micron).",
     "license": "CC BY 4.0",
     "source_papers": [
-        {"title": "A neural network solution for comprehensive contact analysis in hard-on-hard hip implants (dataset, Mendeley Data)", "authors": "dataset authors (Mendeley Data r39hww5t6h)", "year": None, "arxiv_id": None, "doi": "10.17632/r39hww5t6h.1", "url": "https://data.mendeley.com/datasets/r39hww5t6h/1"},
+        {"title": "Effectiveness of analytical methods in predicting non-linear contact conditions in hard-on-hard hip implants", "authors": "K. Nitish Prasad, P. Ramkumar", "year": 2025, "arxiv_id": None, "doi": "10.1007/s10999-025-09759-3", "url": "https://link.springer.com/article/10.1007/s10999-025-09759-3"},
+        {"title": "A neural network solution for comprehensive contact analysis in hard-on-hard hip implants (dataset, Mendeley Data)", "authors": "K. Nitish Prasad, M. Abhilash, P. Ramkumar", "year": 2026, "arxiv_id": None, "doi": "10.17632/r39hww5t6h.1", "url": "https://data.mendeley.com/datasets/r39hww5t6h/1"},
     ],
     "target_provenance": {
-        "quote": "Each row in the data set defines a sample and consists of 5 input parameters and 3 output parameters. This dataset was used to train and validate the ANN model.",
-        "location": "https://data.mendeley.com/datasets/r39hww5t6h/1 (dataset description)",
+        "quote": "Each row in the data set defines a sample and consists of 5 input parameters and 3 output parameters. This dataset was used to train and validate the ANN model. [doi:10.1007/s10999-025-09759-3:] The primary output from the contact models, such as contact pressure, contact profile and maximum deformation",
+        "location": "https://data.mendeley.com/datasets/r39hww5t6h/1 (dataset description; the record lists https://link.springer.com/article/10.1007/s10999-025-09759-3 as related article, rel 'source_of'); https://link.springer.com/article/10.1007/s10999-025-09759-3 (full text)",
     },
-    "notes": "Finite-element contact analysis (Hertz-like) of cup-head tribo-pair. FEM Radius is reported on a mesh-resolution grid, so it is coarsely quantized.",
+    "notes": "Finite-element contact analysis (Hertz-like) of cup-head tribo-pair. FEM Radius is reported on a mesh-resolution grid, so it is coarsely quantized. The paper (Int. J. Mech. Mater. Des. 21(4), 737-763, 2025) is closed access; its quote was taken from the full text. Paper outputs -> columns: contact pressure -> FEM Pressure, contact profile -> FEM Radius, maximum deformation -> FEM deform.",
 }
 
 # ---------------- generic build ----------------

@@ -3,7 +3,7 @@ Source licence page: https://www.cdc.gov/nchs/data_access/restrictions.htm
 Retrieved: 2026-11-27
 Licence as stated by source: Repository: MIT License. Underlying CDC/NCHS data: use governed by the NCHS Data User Agreement (statistical reporting and analysis only; no re-identification; no linking).
 Verification: VERIFIED - licence statement taken directly from the source (see below)
-Note: MISMATCH with previous description.json ("US government, public domain"): the source page does not use the words public domain; it imposes data use restrictions (NCHS Data User Agreement). The MIT licence covers only the repository code/files as published by the repo owner, not NCHS data rights.
+Note: the earlier description.json ("US government, public domain") was wrong and corrected on 2026-11-29: the source page does not use the words public domain; it imposes data use restrictions (NCHS Data User Agreement). The MIT licence covers only the repository code/files as published by the repo owner, not NCHS data rights.
 
 ------------------------------------------------------------------------------
 VERBATIM TEXT FROM SOURCE

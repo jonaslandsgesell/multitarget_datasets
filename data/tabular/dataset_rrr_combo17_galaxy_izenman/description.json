@@ -69,7 +69,7 @@
       "Drop rows where all targets are NaN; cast targets to float; rename to target_0..target_{d-1} in target_cols order."
     ]
   },
-  "license": "GPL-2 (CRAN package rrr); COMBO-17 catalogue public (Wolf et al. 2004)",
+  "license": "GPL-3 (CRAN package rrr); COMBO-17 catalogue public (Wolf et al. 2004)",
   "source_papers": [
     {
       "title": "Uncertainty Quantification in Bayesian Reduced-Rank Sparse Regressions",
@@ -98,7 +98,8 @@
   ],
   "target_provenance": {
     "quote": "We restrict the analysis to 3,438 objects, all classified as 'Galaxies' by Wolf et al. (2004), and with no missing values for any of the 65 variables. The measurement errors and five redundant variables were omitted, resulting in a total of 29 variables divided into p = 23 covariates and q = 6 responses, as done in Izenman (2008). Regarding the covariates, 10 variables correspond to the absolute magnitudes of the galaxy in 10 bands, while the remaining variables are the observed brightness in 13 bands across the range 420-915 nm. Meanwhile, the responses are the total R-band magnitude, the aperture difference of the R-band, the central surface brightness in the R-band, two redshift estimates, and the reduced chi-squared value of the best-fitting template galaxy spectrum.",
-    "location": "https://arxiv.org/html/2306.01521 Sec. 5.2 'COMBO-17 galaxy photometric data'; rrr vignette (galaxy_y <- select(galaxy, Rmag:chi2red)) https://github.com/cran/rrr/blob/master/vignettes/rrr.Rmd"
+    "location": "https://arxiv.org/html/2306.01521 Sec. 5.2 'COMBO-17 galaxy photometric data'; rrr vignette (galaxy_y <- select(galaxy, Rmag:chi2red)) https://github.com/cran/rrr/blob/master/vignettes/rrr.Rmd",
+    "verbatim": true
   },
   "notes": "Observational astronomy catalogue (measured data). 2nd dataset from package rrr (1st: tobacco). Mcz and MCzml are two redshift estimates (declared separately by the source).",
   "miner": "m10_multivariate_stats",

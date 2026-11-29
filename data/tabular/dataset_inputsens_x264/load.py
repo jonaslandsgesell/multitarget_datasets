@@ -66,7 +66,7 @@ URLS = {
     "IS.zip": "https://zenodo.org/api/records/6363953/files/IS.zip/content"
 }
 
-TARGET_COLS = ["size", "etime", "cpu"]
+TARGET_COLS = ["size", "etime", "cpu", "fps"]  # Lesoil et al. (2023) Table 1: cpu, fps, kbs, size, time; kbs = size/duration (determined) is not used
 
 
 def _sha256(p):

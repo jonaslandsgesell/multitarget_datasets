@@ -1,0 +1,11 @@
+Dataset: Portuguese secondary school students: grades G1, G2, G3 (maths and Portuguese) [uci_student_performance]
+Source licence page: https://archive.ics.uci.edu/dataset/320
+Retrieved: 2026-11-27
+Licence as stated by source: CC BY 4.0
+Verification: VERIFIED - licence statement taken directly from the source (see below)
+Imported from MT_ScoringBench_Datasets (entry 'uci/student_performance', commit a3fbbcb).
+
+==============================================================================
+SOURCE'S OWN LICENCE STATEMENT (verbatim, as retrieved)
+==============================================================================
+This dataset is licensed under a Creative Commons Attribution 4.

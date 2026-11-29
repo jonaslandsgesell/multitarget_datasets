@@ -1,0 +1,131 @@
+{
+  "dataset_id": "dataset_openml_mlr_glmnet_rng",
+  "source_id": "openml:42455",
+  "name": "mlr glmnet random configurations: misclassification error and log-loss on OpenML tasks",
+  "task_family": "tabular",
+  "n_observations": 104820,
+  "n_rows": 100000,
+  "d_x": 4,
+  "d_y": 2,
+  "target_cols": [
+    "perf.mmce",
+    "perf.logloss"
+  ],
+  "feature_cols": [
+    "task_id",
+    "num.impute.selected.cpo",
+    "alpha",
+    "s"
+  ],
+  "drop_cols": [
+    "dataset",
+    "learner",
+    "traintime",
+    "predicttime"
+  ],
+  "size_capped": true,
+  "subsample_n_rows": 100000,
+  "subsample_seed": 0,
+  "redistribution": "full",
+  "download_recipe": {
+    "urls": [
+      "https://data.openml.org/datasets/0004/42455/dataset_42455.pq"
+    ],
+    "archive_member": null,
+    "file_format": "parquet (OpenML server copy)",
+    "parse_steps": [
+      "download https://data.openml.org/datasets/0004/42455/dataset_42455.pq (OpenML dataset 42455, version 1)",
+      "read the parquet file",
+      "targets = perf.mmce, perf.logloss; features = task_id, num.impute.selected.cpo and the hyperparameters; dropped: dataset (name of the OpenML task, 1:1 with task_id, 114 values each), learner (constant 'classif.glmnet'), traintime and predicttime (measured in the same run as the targets: further outcomes, not inputs)",
+      "task_id stored as pandas category with string levels (114 levels)",
+      "Drop rows where all targets are NaN; cast targets to float; rename to target_0..target_{d-1} in target_cols order; more than 100000 rows: random subsample of 100000 rows (numpy default_rng(0), sorted)."
+    ],
+    "sha256": {
+      "dataset_42455.pq": "f0e104df9bd6925a11df53aec500def9e32e14cefb12b57beb2efe18c2c938c7"
+    }
+  },
+  "license": "CC_BY-SA (OpenML 'licence' field)",
+  "source_papers": [
+    {
+      "title": "Collecting Empirical Data About Hyperparameters for Data Driven AutoML (7th ICML Workshop on Automated Machine Learning)",
+      "authors": "M. Binder, F. Pfisterer, B. Bischl",
+      "year": 2020,
+      "arxiv_id": null,
+      "doi": null,
+      "url": "https://web.archive.org/web/20230425130853/https://www.automl.org/wp-content/uploads/2020/07/AutoML_2020_paper_63.pdf"
+    },
+    {
+      "title": "mlr_glmnet_rng (OpenML 42455)",
+      "authors": "M. Binder, F. Pfisterer, B. Bischl",
+      "year": 2020,
+      "arxiv_id": null,
+      "doi": null,
+      "url": "https://www.openml.org/d/42455"
+    },
+    {
+      "title": "OpenML Benchmarking Suites",
+      "authors": "B. Bischl, G. Casalicchio, M. Feurer, P. Gijsbers, F. Hutter, M. Lang, R. G. Mantovani, J. N. van Rijn, J. Vanschoren",
+      "year": 2017,
+      "arxiv_id": "1708.03731",
+      "doi": null,
+      "url": "https://arxiv.org/abs/1708.03731"
+    }
+  ],
+  "target_provenance": {
+    "quote": "default_target_attribute: perf.mmce,perf.logloss | description: \"Experiment data obtained by running random configurations of glmnet through mlr on 114 different classification tasks from openml.\" [Binder et al. 2020, Sec. 1:] Model-based optimization makes use of surrogate models, which are regression models fitted to evaluated objective values of the problem. [...] With the large amount of performance data that we have collected it is possible to fit high fidelity surrogate models that can be used to analyse the behavior of classical machine learning algorithms with respect to their hyperparameters.",
+    "location": "https://www.openml.org/d/42455 (API https://www.openml.org/api/v1/json/data/42455: default_target_attribute, description); Binder et al. (2020), Sec. 1 and Table 1 (https://web.archive.org/web/20230425130853/https://www.automl.org/wp-content/uploads/2020/07/AutoML_2020_paper_63.pdf)",
+    "verbatim": true
+  },
+  "notes": "OpenML version 1. Random hyperparameter configurations of classif.glmnet on 114 OpenML classification tasks, collected by Binder, Pfisterer & Bischl (2020) to fit surrogate models; inputs are the task, the imputation method and the hyperparameters. The OpenML file has 104,820 rows, exactly N in Table 1 of the paper (the OpenML ID 42578 printed there does not resolve on OpenML; the correct one is 42455, as used here). task_id is the OpenML task (114 levels), stored as category (string levels). traintime and predicttime are dropped: the paper treats them as a second kind of measured result ('The runtime and memory measurement also allows to build models predicting resource requirements'). POINT MASSES: 54.3% of the rows share their exact (task_id, perf.mmce, perf.logloss) with another row (742 atoms, 53.5% surplus rows, largest 1,472 rows); the largest atom of a task holds 52% of its rows (median over tasks), and more than 10% in 98 of 114 tasks. They come from strongly penalised configurations (share of such rows in the full file: 2% for s < 2^-6, 99% for s > 2^6), where the result no longer changes with the hyperparameters. mmce alone is tied within a task for 84% of the rows. Density-based scores (NLL) are not usable without treatment.",
+  "found_via": {
+    "route": "imported from MT_ScoringBench_Datasets (datasets.json entry 'openml/mlr_glmnet_rng', commit a3fbbcb); targets declared by the uploader there",
+    "paper": "OpenML dataset 42455 (targets: the uploader's default_target_attribute)",
+    "query": null
+  },
+  "provenance_tier": "A",
+  "audit_status": "ok_A",
+  "audit_note": "Manual review 2026-11-29: tier A: OpenML 42455, uploaded by its creators, marks exactly perf.mmce and perf.logloss as targets; Binder et al. (2020) describe the collection. dataset, learner, traintime and predicttime dropped.",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "CC_BY-SA (OpenML 'licence' field)",
+    "url": "https://www.openml.org/d/42455",
+    "retrieved": "2026-11-27"
+  },
+  "imported_from": {
+    "repository": "MT_ScoringBench_Datasets",
+    "commit": "a3fbbcb",
+    "dataset_id": "openml/mlr_glmnet_rng"
+  },
+  "verification": {
+    "timestamp": "2026-11-29T08:42:18+00:00",
+    "verifier": "scripts/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 2,
+      "max_abs_target_corr": 0.90484,
+      "y_fingerprint": "734078e20ded7309",
+      "n_rows": 100000,
+      "d_x": 4,
+      "d_y": 2,
+      "per_target": {
+        "target_0": {
+          "nunique": 20483,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 45831,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64"
+      },
+      "shape_fingerprint": "100000x4+2",
+      "content_hash_X": "630e5a6ada8dea02",
+      "content_hash_Y": "05cf8f4819274b7d"
+    }
+  }
+}

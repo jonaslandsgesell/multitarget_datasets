@@ -1,0 +1,16 @@
+Dataset: FlyCraft fixed-wing UAV attitude control: three control actions from the simulator state (IRPO demonstrations) [openml_flycraft_demonstrations]
+Source licence page: https://www.openml.org/d/46017
+Retrieved: 2026-11-27
+Licence as stated by source: CC0 (OpenML 'licence' field)
+Verification: VERIFIED - licence statement taken directly from the source (see below)
+Imported from MT_ScoringBench_Datasets (entry 'openml/flycraft-demonstrations', commit a3fbbcb).
+
+==============================================================================
+SOURCE'S OWN LICENCE STATEMENT (verbatim, as retrieved)
+==============================================================================
+OpenML dataset 46017 (https://www.openml.org/d/46017; API https://www.openml.org/api/v1/json/data/46017), field values verbatim:
+  name: flycraft-demonstrations
+  version: 8
+  licence: "CC0"
+  citation: fly-craft: An Efficient Goal-Conditioned Environment for Fixed-Wing UAV Attitude Control
+  default_target_attribute: action_p,action_nz,action_pla

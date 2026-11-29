@@ -1,0 +1,22 @@
+Dataset: ANSUR II female anthropometry of US Army personnel: foot length and tibial height from stature (del Barrio et al. 2024) [dheur_ansur2_foot_tibia]
+Source licence page: https://www.openlab.psu.edu/ansur2/
+Retrieved: 2026-11-28
+Licence as stated by source: no licence stated; US Army data released for public use (report NATICK/TR-15/007: "Approved for public release; distribution is unlimited")
+Verification: VERIFIED - statements taken directly from the source (see below)
+Notes: the data were previously downloaded from github.com/Vekteur/multi-output-conformal-regression, whose MIT licence covers that
+repository's code, not the data. They now come from the OPEN Design Lab (Penn State). The page links only to Penn State's general
+website terms; it states no licence or conditions for the data.
+
+==============================================================================
+SOURCE STATEMENTS (verbatim)
+==============================================================================
+OPEN Design Lab, https://www.openlab.psu.edu/ansur2/ (retrieved 2026-11-28):
+"The Anthropometric Survey of US Army Personnel (ANSUR 2 or ANSUR II) data were published internally in 2012. They were made
+available publicly in 2017. [...] ANSUR II Data These are the publicly available data files as originally published. The rows are
+individuals in the sample. The columns are the anthropometric measures. The units are millimeters, except for mass, which is
+hectograms (even though the variable name says "weightkg")."
+
+Survey report linked on that page, https://tools.openlab.psu.edu/publicData/ANSURII-TR15-007.pdf (Gordon et al. 2015, Report No.
+NATICK/TR-15/007), cover page and SF 298 box 12 "DISTRIBUTION / AVAILABILITY STATEMENT":
+"Approved for public release; distribution is unlimited"
+"U.S. Army Natick Soldier Research, Development and Engineering Center"

@@ -32,7 +32,7 @@
   "subsample_seed": null,
   "download_recipe": {
     "urls": [
-      "https://raw.githubusercontent.com/the-matter-lab/olympus/main/src/olympus/datasets/dataset_lnp3/raw/LNP_Automation_Dataset_three_objectives.xlsx"
+      "https://raw.githubusercontent.com/the-matter-lab/olympus/440b6b58ebfcaa2391cff7e94b570fb4fda98d68/src/olympus/datasets/dataset_lnp3/raw/LNP_Automation_Dataset_three_objectives.xlsx"
     ],
     "local_files": [
       "LNP_Automation_Dataset_three_objectives.xlsx"
@@ -65,7 +65,7 @@
   ],
   "target_provenance": {
     "quote": "description.txt: 'This dataset reports the particle size and drug loading capacity for formualtions of lipid nanoparticles for the drug CBD ... Targets: drug_loading continuous (max), encap_efficiency continuous (max), particle_diameter continuous (min)'; raw xlsx header groups columns as 'Inputs' vs 'Results' (Drug_loading, Encapsulation_efficiency, Particle_diameter_(nm)).",
-    "location": "https://github.com/the-matter-lab/olympus/tree/main/src/olympus/datasets/dataset_lnp3 (description.txt, config.json 'measurements', raw/LNP_Automation_Dataset_three_objectives.xlsx)"
+    "location": "https://github.com/the-matter-lab/olympus/tree/440b6b58ebfcaa2391cff7e94b570fb4fda98d68/src/olympus/datasets/dataset_lnp3 (description.txt, config.json 'measurements', raw/LNP_Automation_Dataset_three_objectives.xlsx)"
   },
   "notes": "Automated (robotic) LNP formulation experiments, 128 formulations in a factorial design. Olympus data.csv (768 rows) is not used; the raw measured table is used. Drug loading and encapsulation efficiency are related but not deterministic given inputs. The declared third target Drug_loading was removed because DL = EE*Drug_input/(EE*Drug_input+Solid_lipid_input+Liquid_lipid_input) holds to 0.16% CV, so it adds no independent dimension.",
   "miner": "m2_materials_chem",

@@ -1,7 +1,7 @@
-"""Shared verifier for a ./data/dataset_<slug>/ folder.
+"""Shared verifier for a data/<family>/dataset_<slug>/ folder.
 
-Usage (always from the project root, isolated mode):
-    python3 -I tools/verify_dataset.py data/dataset_<slug> [--write]
+Usage (from the repository root, isolated mode):
+    python -I scripts/verify_dataset.py data/<family>/dataset_<slug> [--write]
 
 A folder is ACCEPTED only if this script exits 0. With --write the
 verification block in description.json is (re)written from the actual data.
@@ -13,9 +13,13 @@ Checks (all computed on X.parquet / Y.parquet, never taken from the paper):
   - at least 3 distinct values per target (>= 10 recommended, else warning)
   - Y has full column rank; no pair of targets with |corr| > 0.999
   - no target identical / near-identical (|corr| > 0.9999) to a feature column (promotion / leakage)
-  - not a content duplicate
-    of another accepted folder (Y fingerprint)
-  - target_provenance has a quote + location; download_recipe has urls; source_papers non-empty
+  - not a content duplicate of another accepted folder (Y fingerprint)
+  - target_provenance has a quote + location; download_recipe has urls; source_papers non-empty;
+    LICENSE.txt present; provenance_tier in A/B/C; redistribution in full/recipe_only
+
+Recipe-only datasets (redistribution = "recipe_only": the licence does not allow shipping the data) must not have
+parquets in the folder; they are checked on the local build in MTD_CACHE_DIR, which is made from the source
+via load.py if it is missing.
 """
 from __future__ import annotations
 
@@ -30,12 +34,16 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))  # the package, also when it is not installed
+from multitarget_datasets._core import is_recipe_only, read_xy  # noqa: E402
 REQUIRED = [
     "dataset_id", "source_id", "name", "n_observations", "n_rows", "d_x", "d_y",
     "target_cols", "feature_cols", "drop_cols", "size_capped", "download_recipe",
     "license", "source_papers", "target_provenance", "task_family",
 ]
 TASK_FAMILIES = {"tabular", "multi_property", "multi_output_sim", "multi_horizon"}
+TIERS = {"A", "B", "C"}
+REDISTRIBUTION = {"full", "recipe_only"}
 
 
 def _norm(s: str) -> str:
@@ -66,14 +74,20 @@ def verify(folder: Path):
         errors.append(f"task_family must be one of {sorted(TASK_FAMILIES)}")
     if desc.get("dataset_id") != folder.name:
         errors.append("dataset_id must equal folder name")
-    for f in ("X.parquet", "Y.parquet", "load.py"):
+    if desc.get("provenance_tier") not in TIERS:
+        errors.append(f"provenance_tier must be one of {sorted(TIERS)}")
+    if desc.get("redistribution", "full") not in REDISTRIBUTION:
+        errors.append(f"redistribution must be one of {sorted(REDISTRIBUTION)}")
+    recipe = is_recipe_only(desc)
+    for f in ("load.py", "LICENSE.txt") + (() if recipe else ("X.parquet", "Y.parquet")):
         if not (folder / f).exists():
             errors.append(f"missing {f}")
+    if recipe and any((folder / f).exists() for f in ("X.parquet", "Y.parquet")):
+        errors.append("recipe_only dataset must not ship X.parquet / Y.parquet")
     if errors:
         return False, desc, errors, warnings
 
-    X = pd.read_parquet(folder / "X.parquet")
-    Y = pd.read_parquet(folder / "Y.parquet")
+    X, Y = read_xy(folder)
     n, d_y = Y.shape
     d_x = X.shape[1]
     checks: dict = {}
@@ -190,7 +204,7 @@ def _pack(ok, desc, errors, warnings, checks):
     desc = dict(desc)
     desc["verification"] = {
         "timestamp": _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds"),
-        "verifier": "tools/verify_dataset.py",
+        "verifier": "scripts/verify_dataset.py",
         "passed": ok, "errors": errors, "warnings": warnings, "checks": checks,
     }
     return ok, desc, errors, warnings

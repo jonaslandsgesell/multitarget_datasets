@@ -47,14 +47,14 @@
       "year": 2023,
       "arxiv_id": "2210.03484",
       "doi": "10.1103/PhysRevResearch.5.013063",
-      "url": "https://zenodo.org/records/7565882"
+      "url": "https://arxiv.org/abs/2210.03484"
     }
   ],
   "target_provenance": {
-    "quote": "In the dataset we have train_x and train_obj numpy arrays with dimensions (n,5) and (n,3), respectively. ... The five columns in train_x are [plasma density, upramp length, laser focus, downramp length, fidelity]. ... The three columns in the train_obj are the [total charge, distance of median to target energy, bandwidth of electron beams]. ... The folder 'combined' contains the data of all simulations together and is most suitable for (5D x 3D) surrogate model generation.",
-    "location": "https://zenodo.org/records/7565882 (description)"
+    "quote": "In the dataset we have train_x and train_obj numpy arrays with dimensions (n,5) and (n,3), respectively. ... The five columns in train_x are [plasma density, upramp length, laser focus, downramp length, fidelity]. ... The three columns in the train_obj are the [total charge, distance of median to target energy, bandwidth of electron beams]. ... The folder 'combined' contains the data of all simulations together and is most suitable for (5D x 3D) surrogate model generation. [arXiv:2210.03484, Sec. V:] In our case we choose the mean energy difference ∆Ē = |Ē − E0|, the standard deviation σE and total charge in the beam Q as individual objectives spanning the output space.",
+    "location": "https://zenodo.org/records/7565882 (description); https://arxiv.org/abs/2210.03484 (Sec. V Multi-objective optimization)"
   },
-  "notes": "FBPIC particle-in-cell simulations chosen by a Bayesian optimizer (not a space-filling design); 'fidelity' is a resolution input.",
+  "notes": "FBPIC particle-in-cell simulations chosen by a Bayesian optimizer (not a space-filling design); 'fidelity' is a resolution input. The paper (Sec. V) names mean energy and standard deviation for the energy objectives, the Zenodo description names median and bandwidth; the column names follow the Zenodo description of the stored data.",
   "miner": "m3_engineering_sim",
   "verification": {
     "timestamp": "2026-11-26T22:34:16+00:00",

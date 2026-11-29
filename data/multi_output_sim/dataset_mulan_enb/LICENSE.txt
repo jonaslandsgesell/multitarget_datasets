@@ -1,0 +1,18 @@
+Dataset: Energy efficiency of simulated buildings: heating and cooling load (Mulan enb, OpenML copy) [mulan_enb]
+Source licence page: https://www.openml.org/d/41553
+Retrieved: 2026-11-27
+Licence as stated by source: Public (OpenML 'licence' field)
+Verification: VERIFIED - licence statement taken directly from the source (see below)
+Imported from MT_ScoringBench_Datasets (entry 'openml/enb', commit a3fbbcb).
+
+==============================================================================
+SOURCE'S OWN LICENCE STATEMENT (verbatim, as retrieved)
+==============================================================================
+OpenML dataset 41553 (https://www.openml.org/d/41553; API https://www.openml.org/api/v1/json/data/41553), field values verbatim:
+  name: enb
+  version: 3
+  licence: "Public"
+  citation: https://link.springer.com/article/10.1007%2Fs10994-016-5546-z
+  default_target_attribute: Y1,Y2
+
+OpenML's 'Public' is a generic access flag, not a named licence with terms. NO NAMED LICENCE STATED AT SOURCE beyond OpenML's 'Public'.

@@ -1,0 +1,134 @@
+{
+  "dataset_id": "dataset_mulan_jura",
+  "source_id": "openml:41554",
+  "name": "Jura topsoil heavy metals: Cd, Co, Cu (Mulan jura, OpenML copy)",
+  "task_family": "tabular",
+  "n_observations": 359,
+  "n_rows": 359,
+  "d_x": 15,
+  "d_y": 3,
+  "target_cols": [
+    "Cd",
+    "Co",
+    "Cu"
+  ],
+  "feature_cols": [
+    "Xloc",
+    "Yloc",
+    "Landuse_1",
+    "Landuse_2",
+    "Landuse_3",
+    "Landuse_4",
+    "Rock_1",
+    "Rock_2",
+    "Rock_3",
+    "Rock_4",
+    "Rock_5",
+    "Cr",
+    "Ni",
+    "Pb",
+    "Zn"
+  ],
+  "drop_cols": [],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "redistribution": "full",
+  "download_recipe": {
+    "urls": [
+      "https://data.openml.org/datasets/0004/41554/dataset_41554.pq"
+    ],
+    "archive_member": null,
+    "file_format": "parquet (OpenML server copy)",
+    "parse_steps": [
+      "download https://data.openml.org/datasets/0004/41554/dataset_41554.pq (OpenML dataset 41554, version 3)",
+      "read the parquet file",
+      "targets = Cd, Co, Cu; features = all other columns",
+      "Drop rows where all targets are NaN; cast targets to float; rename to target_0..target_{d-1} in target_cols order; more than 100000 rows: random subsample of 100000 rows (numpy default_rng(0), sorted)."
+    ],
+    "sha256": {
+      "dataset_41554.pq": "a6cd149b022cb84efa65002c4c390bf896ea1d65f762f7b86dc9c1bcb140982a"
+    }
+  },
+  "license": "Public (OpenML 'licence' field)",
+  "source_papers": [
+    {
+      "title": "Multi-target regression via input space expansion: treating targets as inputs",
+      "authors": "E. Spyromitros-Xioufis, G. Tsoumakas, W. Groves, I. Vlahavas",
+      "year": 2016,
+      "arxiv_id": "1211.6581",
+      "doi": "10.1007/s10994-016-5546-z",
+      "url": "https://link.springer.com/article/10.1007/s10994-016-5546-z"
+    },
+    {
+      "title": "OpenML Benchmarking Suites",
+      "authors": "B. Bischl, G. Casalicchio, M. Feurer, P. Gijsbers, F. Hutter, M. Lang, R. G. Mantovani, J. N. van Rijn, J. Vanschoren",
+      "year": 2017,
+      "arxiv_id": "1708.03731",
+      "doi": null,
+      "url": "https://arxiv.org/abs/1708.03731"
+    }
+  ],
+  "target_provenance": {
+    "quote": "default_target_attribute: Cd,Co,Cu | description: \"Multivariate regression data set from: https://link.springer.com/article/10.1007%2Fs10994-016-5546-z : The Jura (Goovaerts 1997) dataset consists of measurements of concentrations of seven heavy metals (cadmium, cobalt, chromium, copper, nickel, lead, and zinc), recorded at 359 locations in the topsoil of a region of the Swiss Jura. The type of land use (Forest, Pasture, Meadow, Tillage) and rock \"",
+    "location": "https://www.openml.org/d/41554 (API https://www.openml.org/api/v1/json/data/41554: default_target_attribute, description)",
+    "verbatim": true
+  },
+  "notes": "OpenML version 3",
+  "found_via": {
+    "route": "imported from MT_ScoringBench_Datasets (datasets.json entry 'openml/jura', commit a3fbbcb); targets declared by the uploader there",
+    "paper": "https://link.springer.com/article/10.1007%2Fs10994-016-5546-z",
+    "query": null
+  },
+  "provenance_tier": "A",
+  "audit_status": "imported_not_audited",
+  "audit_note": "Tier A assigned at import from the MT_ScoringBench entry (targets_declared_by=uploader) and its notes; not re-audited by the independent provenance audit (provenance/audit.jsonl).",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "Public (OpenML 'licence' field)",
+    "url": "https://www.openml.org/d/41554",
+    "retrieved": "2026-11-27"
+  },
+  "imported_from": {
+    "repository": "MT_ScoringBench_Datasets",
+    "commit": "a3fbbcb",
+    "dataset_id": "openml/jura"
+  },
+  "verification": {
+    "timestamp": "2026-11-27T11:55:09+00:00",
+    "verifier": "scripts/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 3,
+      "max_abs_target_corr": 0.25885,
+      "y_fingerprint": "ca850cbbf03bc549",
+      "n_rows": 359,
+      "d_x": 15,
+      "d_y": 3,
+      "per_target": {
+        "target_0": {
+          "nunique": 276,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 219,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 302,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64"
+      },
+      "shape_fingerprint": "359x15+3",
+      "content_hash_X": "da767803418d63c0",
+      "content_hash_Y": "efdb885b2efa4aae"
+    }
+  }
+}

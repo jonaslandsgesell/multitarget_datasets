@@ -1,0 +1,132 @@
+{
+  "dataset_id": "dataset_uci_porto_taxi_destination",
+  "source_id": "uci:339",
+  "name": "Porto taxi trips 2013-2014: destination (last GPS point) from pickup point, time and call type",
+  "task_family": "tabular",
+  "n_observations": 586817,
+  "n_rows": 100000,
+  "d_x": 8,
+  "d_y": 2,
+  "target_cols": [
+    "dropoff_lat",
+    "dropoff_lon"
+  ],
+  "feature_cols": [
+    "pickup_lat",
+    "pickup_lon",
+    "month",
+    "weekday",
+    "hour",
+    "call_A",
+    "call_B",
+    "call_C"
+  ],
+  "drop_cols": [],
+  "size_capped": true,
+  "subsample_n_rows": 100000,
+  "subsample_seed": 0,
+  "redistribution": "full",
+  "download_recipe": {
+    "urls": [
+      "https://archive.ics.uci.edu/static/public/339/taxi+service+trajectory+prediction+challenge+ecml+pkdd+2015.zip"
+    ],
+    "archive_member": "train.csv.zip/train.csv",
+    "file_format": "zip of csv",
+    "parse_steps": [
+      "download https://archive.ics.uci.edu/static/public/339/taxi+service+trajectory+prediction+challenge+ecml+pkdd+2015.zip",
+      "read zip member(s) ['train.csv.zip/train.csv'] in memory",
+      "pandas reader keyword arguments: {'usecols': ['CALL_TYPE', 'TIMESTAMP', 'MISSING_DATA', 'POLYLINE']}",
+      "prepare (porto_taxi): uci/porto_taxi: trip destination (last GPS point) from pickup point, time and call type. POLYLINE holds one GPS point every 15 s; its first point is the pickup, its last the destination (the target of the ECML/PKDD 2015 challenge). Trips with missing GPS data, fewer than two points or points outside the Porto region are removed. 600k trips are sampled before parsing (tools/download.py keeps 500k).",
+      "targets = dropoff_lat, dropoff_lon; features = all other columns",
+      "Drop rows where all targets are NaN; cast targets to float; rename to target_0..target_{d-1} in target_cols order; more than 100000 rows: random subsample of 100000 rows (numpy default_rng(0), sorted)."
+    ],
+    "sha256": {
+      "0_taxi+service+trajectory+prediction+challenge+ecml+pkdd+2015.zip": "a33e2a5e145607ae2bad0db5d21b7548c88b7e0f9db1ce15839f24c4c61f8c76"
+    }
+  },
+  "license": "CC BY 4.0",
+  "source_papers": [
+    {
+      "title": "Artificial Neural Networks Applied to Taxi Destination Prediction",
+      "authors": "A. de Br\u00e9bisson, \u00c9. Simon, A. Auvolat, P. Vincent, Y. Bengio",
+      "year": 2015,
+      "arxiv_id": "1508.00021",
+      "doi": null,
+      "url": "https://arxiv.org/abs/1508.00021"
+    },
+    {
+      "title": "(Blue) Taxi Destination and Trip Time Prediction from Partial Trajectories",
+      "authors": "H. T. Lam, E. Diaz-Aviles, A. Pascale, Y. Gkoufas, B. Chen",
+      "year": 2015,
+      "arxiv_id": "1509.05257",
+      "doi": null,
+      "url": "https://arxiv.org/abs/1509.05257"
+    },
+    {
+      "title": "Taxi Service Trajectory - Prediction Challenge, ECML PKDD 2015 (UCI 339)",
+      "authors": "L. Moreira-Matias, M. Ferreira, J. Mendes-Moreira, L. L., J. J.",
+      "year": 2015,
+      "arxiv_id": null,
+      "doi": "10.24432/C55W25",
+      "url": "https://archive.ics.uci.edu/dataset/339"
+    }
+  ],
+  "target_provenance": {
+    "quote": "UCI POLYLINE: \"The last list item corresponds to the trip's destination while the first one represents its start.\" ECML/PKDD 2015 challenge: \"predicting the destinations (latitude and longitude) of taxi trips based on initial partial trajectories\" (de Br\u00e9bisson et al. 2015). We predict the destination from the pickup point, time and call type only.",
+    "location": "https://archive.ics.uci.edu/dataset/339 (POLYLINE); arXiv:1508.00021 (Introduction); challenge page geolink.pt offline",
+    "verbatim": false
+  },
+  "notes": "Porto taxis, 2013-07-01 to 2014-06-30; destination = last GPS point of the trajectory, the target of the ECML/PKDD 2015 challenge; features: pickup point, time, call type. Same targets as the challenge, but a different, harder and more multimodal task: the challenge gives the initial partial trajectory plus taxi ID, client or taxi stand ID and time; here only the pickup point, time and call type are inputs. month, weekday and hour are taken from the Unix timestamp in UTC (Porto is UTC+1 in summer). n_observations counts the filtered sample of 600,000 trips, not all 1,710,671 trips.",
+  "found_via": {
+    "route": "imported from MT_ScoringBench_Datasets (datasets.json entry 'uci/porto_taxi', commit a3fbbcb); targets declared by the paper there",
+    "paper": "ECML/PKDD 2015 Discovery Challenge (the import entry cited Moreira-Matias et al. 2013, 'Predicting taxi-passenger demand using streaming data', which is about demand, not destinations; replaced)",
+    "query": null
+  },
+  "provenance_tier": "A",
+  "audit_status": "ok_A",
+  "audit_note": "UCI 339 (by the challenge organisers) defines the last POLYLINE point as the trip's destination, and the challenge target is its latitude and longitude (de Br\u00e9bisson et al. 2015, Introduction; Lam et al. 2015, abstract). Borderline: same targets, but our inputs are fewer than in the challenge; original challenge page offline.",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "CC BY 4.0",
+    "url": "https://archive.ics.uci.edu/dataset/339",
+    "retrieved": "2026-11-27"
+  },
+  "imported_from": {
+    "repository": "MT_ScoringBench_Datasets",
+    "commit": "a3fbbcb",
+    "dataset_id": "uci/porto_taxi"
+  },
+  "domain": "Transport & human activity",
+  "verification": {
+    "timestamp": "2026-11-29T10:21:46+00:00",
+    "verifier": "scripts/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 2,
+      "max_abs_target_corr": 0.20906,
+      "y_fingerprint": "8584f6550ca0cd38",
+      "n_rows": 100000,
+      "d_x": 8,
+      "d_y": 2,
+      "per_target": {
+        "target_0": {
+          "nunique": 11879,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 16556,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64"
+      },
+      "shape_fingerprint": "100000x8+2",
+      "content_hash_X": "0c0f1754654bbd42",
+      "content_hash_Y": "61e014ce85e2c30b"
+    }
+  }
+}

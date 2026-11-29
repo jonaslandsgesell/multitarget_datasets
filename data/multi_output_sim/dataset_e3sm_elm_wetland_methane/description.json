@@ -64,11 +64,11 @@
   "source_papers": [
     {
       "title": "Machine Learning Driven Sensitivity Analysis of E3SM Land Model Parameters for Wetland Methane Emissions",
-      "authors": "S. Chinta et al. (Zenodo creator: Chinta, Sandeep)",
-      "year": 2024,
-      "arxiv_id": null,
-      "doi": null,
-      "url": "https://zenodo.org/records/12738074"
+      "authors": "Sandeep Chinta, Xiang Gao, Qing Zhu",
+      "year": 2023,
+      "arxiv_id": "2312.02786",
+      "doi": "10.48550/arXiv.2312.02786",
+      "url": "https://arxiv.org/abs/2312.02786"
     },
     {
       "title": "Dataset for 'Machine Learning Driven Sensitivity Analysis of E3SM Land Model Parameters for Wetland Methane Emissions'",
@@ -80,8 +80,8 @@
     }
   ],
   "target_provenance": {
-    "quote": "190-elm-samples.csv : Training input perturbed parameter samples for performing ELM simulations. 50-elm-test-samples.csv : Test input perturbed parameter samples for performing ELM simulations. train_CH-CHA.csv : Contains the five ELM simulation output flux values for 240 samples (190 train + 50 test). [gpr-fit-new.py:] This file contains training and test output ELM values for 5 different fluxes in 5 columns: Emission, Production, Diffusion, Ebullition, and Aerenchyma.",
-    "location": "https://zenodo.org/records/12738074 (record description and gpr-fit-new.py comments)"
+    "quote": "190-elm-samples.csv : Training input perturbed parameter samples for performing ELM simulations. 50-elm-test-samples.csv : Test input perturbed parameter samples for performing ELM simulations. train_CH-CHA.csv : Contains the five ELM simulation output flux values for 240 samples (190 train + 50 test). [gpr-fit-new.py:] This file contains training and test output ELM values for 5 different fluxes in 5 columns: Emission, Production, Diffusion, Ebullition, and Aerenchyma. [arXiv:2312.02786, Sec. 3.3:] Five model output variables are considered for sensitivity analysis: CH4 emission, CH4 production, diffusive surface CH4 flux, ebullition surface CH4 flux, and aerenchyma surface CH4 flux. The values of these fluxes are averaged for 2001-2020. [Sec. 4.1:] Emulators were developed for five CH4 fluxes at each site using the initial 190 simulations and then evaluated by comparing the emulator-predicted fluxes with the ELM-simulated counterparts from 50 independent test simulations at each site.",
+    "location": "https://zenodo.org/records/12738074 (record description and gpr-fit-new.py comments); https://arxiv.org/abs/2312.02786 (Sec. 3.3 Numerical Experiment Design, Sec. 4.1)"
   },
   "notes": "Authors' ELM simulations at the CH-CHA FLUXNET-CH4 site; physical parameter values (190-elm-samples / 50-elm-test-samples) rather than the unit LHS files. PR/EB correlated 0.95 in log space.",
   "miner": "m8_leads_followup",

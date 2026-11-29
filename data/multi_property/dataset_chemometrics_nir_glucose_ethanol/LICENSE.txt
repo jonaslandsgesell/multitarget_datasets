@@ -13,7 +13,7 @@ License: GPL (>= 3)
 Data-set help page man/NIR.Rd, source note (no licence statement):
 "B. Liebmann, A. Friedl, and K. Varmuza. Determination of glucose and ethanol in bioethanol production by near infrared spectroscopy and chemometrics. Anal. Chim. Acta, 642:171-178, 2009."
 
-MISMATCH (minor): previous description.json said "GPL (>= 2)"; the package states "GPL (>= 3)".
+Earlier description.json said "GPL (>= 2)"; the package states "GPL (>= 3)" (corrected on 2026-11-29).
 
 ==============================================================================
 CANONICAL LEGAL TEXT (GNU GPL v3, https://www.gnu.org/licenses/gpl-3.0.txt)

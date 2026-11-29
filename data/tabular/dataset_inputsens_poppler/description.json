@@ -54,17 +54,26 @@
   "license": "CC-BY-4.0",
   "source_papers": [
     {
-      "title": "Input Sensitivity on the Performance of Configurable Systems: An Empirical Study",
+      "title": "Input sensitivity on the performance of configurable systems: an empirical study",
       "authors": "L. Lesoil, M. Acher, A. Blouin, J.-M. Jezequel",
       "year": 2023,
-      "arxiv_id": "2106.02716",
+      "arxiv_id": "2112.07279",
       "doi": "10.1016/j.jss.2023.111671",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0164121223000663"
+    },
+    {
+      "title": "input_sensitivity (companion repository; data on Zenodo 6363953)",
+      "authors": "L. Lesoil et al.",
+      "year": 2023,
+      "arxiv_id": null,
+      "doi": "10.5281/zenodo.6363953",
       "url": "https://github.com/llesoil/input_sensitivity"
     }
   ],
   "target_provenance": {
-    "quote": "Steps 5 & 6 - Performance properties P. For each system, we systematically execute all the configurations of C on all the inputs of I. For the #M resulting executions, we measure as many performance properties as possible: ... for poppler, the time needed to extract the images of the pdf, and the size of the images ... It results in a set a tabular data, one for each input and each software system, consisting of a list of configurations with their performance property values.",
-    "location": "JSS_Input_Sensitivity.pdf (https://github.com/llesoil/input_sensitivity), Section 3.1 'Protocol', Table 1 column 'Performance(s) P'"
+    "quote": "[Lesoil et al. 2023, Table 1: Subject Systems. Columns: System | Domain | Commit | #LoCs | Configs #C | Inputs I | #I | #M | Performance(s) P] poppler | PDF rendering | 42dde68 | 197 019 | 16 | .pdf files | 1480 | 23 680 | size, time [Sec. 3.1, Steps 5 & 6:] for poppler, the time needed to extract the images of the pdf, and the size of the images",
+    "location": "https://www.sciencedirect.com/science/article/pii/S0164121223000663 (Table 1 'Subject Systems', row poppler, column 'Performance(s) P'; Sec. 3.1 Steps 5 & 6); checked in arXiv:2112.07279v2",
+    "verbatim": true
   },
   "notes": "Software-configuration performance measured by the authors (23680 = 16 configurations x 1480 PDF files). Several performance objectives per run (the classic multi-objective configuration-tuning setting). Configuration options are discrete/categorical by design; input properties are constant within an input. One of 3 systems taken from this source (gcc, poppler, x264).",
   "found_via": {
@@ -107,7 +116,7 @@
     }
   },
   "audit_status": "ok_A",
-  "audit_note": "Lesoil et al. Table 1: poppler properties are time to extract images and image size; separate per-system table in Zenodo 6363953 with a different target set (size, time) than gcc/x264. 2 of 3 from this study.",
+  "audit_note": "Manual review 2026-11-28: Lesoil et al. (2023) Table 1, row poppler, declares exactly these performance properties; tier A (data creators declare the outputs). 1 of 3 systems from this study.",
   "license_verified": {
     "status": "VERIFIED",
     "license": "CC-BY-4.0",

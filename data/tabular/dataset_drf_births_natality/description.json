@@ -11,6 +11,13 @@
     "pregnancy_duration",
     "birthweight"
   ],
+  "discrete_targets": [
+    {
+      "target": "pregnancy_duration",
+      "n_unique": 25,
+      "grid_step": 1.0
+    }
+  ],
   "feature_cols": [
     "age_mother",
     "education_mother",
@@ -56,7 +63,7 @@
       "Drop rows where all targets are NaN; cast targets to float; rename to target_0..target_{d-1} in target_cols order."
     ]
   },
-  "license": "CDC NCHS natality public-use data (US government, public domain); repository code MIT",
+  "license": "MIT (repository LICENSE); underlying CDC/NCHS natality data: NCHS Data User Agreement (statistical reporting and analysis only)",
   "source_papers": [
     {
       "title": "Distributional Random Forests: Heterogeneity Adjustment and Multivariate Distributional Regression",

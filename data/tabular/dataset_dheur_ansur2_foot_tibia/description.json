@@ -1,0 +1,124 @@
+{
+  "dataset_id": "dataset_dheur_ansur2_foot_tibia",
+  "source_id": "openlab.psu.edu:ANSUR_II_FEMALE_Public.csv",
+  "name": "ANSUR II female anthropometry of US Army personnel: foot length and tibial height from stature (del Barrio et al. 2024)",
+  "task_family": "tabular",
+  "n_observations": 1986,
+  "n_rows": 1986,
+  "d_x": 1,
+  "d_y": 2,
+  "target_cols": [
+    "footlength",
+    "tibialheight"
+  ],
+  "feature_cols": [
+    "stature"
+  ],
+  "drop_cols": [],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "redistribution": "full",
+  "download_recipe": {
+    "urls": [
+      "https://tools.openlab.psu.edu/publicData/ANSUR_II_FEMALE_Public.csv"
+    ],
+    "archive_member": null,
+    "file_format": "csv",
+    "parse_steps": [
+      "download https://tools.openlab.psu.edu/publicData/ANSUR_II_FEMALE_Public.csv (the public ANSUR II female file, 1,986 women, 108 columns)",
+      "pd.read_csv with default arguments",
+      "X = stature; Y = footlength, tibialheight (del Barrio et al. 2024, Sec. 4.2.2); the other 105 columns are not used",
+      "units: millimetres as stored (OPEN Design Lab: 'The units are millimeters, except for mass'); the paper writes centimetres",
+      "cast targets to float; rename to target_0..target_1 in target_cols order"
+    ],
+    "sha256": {
+      "0_ANSUR_II_FEMALE_Public.csv": "ed7e800aa97a4d42f8286b988be2fe1883a2e789588169db959864b707d1757a"
+    }
+  },
+  "license": "No licence stated at the source (OPEN Design Lab page); US Army survey data released for public use: survey report NATICK/TR-15/007 'Approved for public release; distribution is unlimited'",
+  "source_papers": [
+    {
+      "title": "2012 Anthropometric Survey of U.S. Army Personnel: Methods and Summary Statistics (ANSUR II; data public since 2017)",
+      "authors": "C. C. Gordon, C. L. Blackwell, B. Bradtmiller, et al. (US Army NSRDEC, Report NATICK/TR-15/007)",
+      "year": 2015,
+      "arxiv_id": null,
+      "doi": null,
+      "url": "https://www.openlab.psu.edu/ansur2/"
+    },
+    {
+      "title": "Nonparametric Multiple-Output Center-Outward Quantile Regression",
+      "authors": "E. del Barrio, A. Gonzalez-Sanz, M. Hallin",
+      "year": 2024,
+      "arxiv_id": "2204.11756",
+      "doi": "10.1080/01621459.2024.2366029",
+      "url": "https://arxiv.org/abs/2204.11756"
+    },
+    {
+      "title": "A Unified Comparative Study with Generalized Conformity Scores for Multi-Output Conformal Regression",
+      "authors": "Victor Dheur et al.",
+      "year": 2025,
+      "arxiv_id": "2501.10533",
+      "doi": null,
+      "url": "https://arxiv.org/abs/2501.10533"
+    }
+  ],
+  "target_provenance": {
+    "quote": "We want to analyze the influence of the covariate X = 'stature' (in centimeters) on the variable of interest Y = ('foot length,' 'tibial height') (both in centimeters).",
+    "location": "https://arxiv.org/abs/2204.11756 (Sec. 4.2.2 'The Female ANSUR 2 dataset', n = 1,986 women)",
+    "verbatim": true
+  },
+  "notes": "Female ANSUR II (n = 1,986 women of the US Army), exactly the sample of del Barrio et al. (2024), Sec. 4.2.2, with their split X = stature, Y = (foot length, tibial height). Units: millimetres as in the source file (stature 1409-1829); the paper writes centimetres. Downloaded from the OPEN Design Lab (primary source); identical, row for row, to the Dheur et al. benchmark copy used before.",
+  "found_via": {
+    "route": "imported from MT_ScoringBench_Datasets (datasets.json entry 'dheur/ansur2', commit a3fbbcb); targets declared by the paper there",
+    "paper": "del Barrio, Gonzalez-Sanz & Hallin (2024), JASA",
+    "query": null
+  },
+  "provenance_tier": "B",
+  "audit_status": "ok_B",
+  "audit_note": "Manual review 2026-11-28: tier B: del Barrio et al. (2024) use exactly this table (female ANSUR II, n = 1,986) with exactly this X/Y split (Sec. 4.2.2). Not A: the data creators (US Army) declare no outputs.",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "No licence stated at the source (OPEN Design Lab page); US Army survey data released for public use: survey report NATICK/TR-15/007 'Approved for public release; distribution is unlimited'",
+    "url": "https://www.openlab.psu.edu/ansur2/ ; https://tools.openlab.psu.edu/publicData/ANSURII-TR15-007.pdf",
+    "retrieved": "2026-11-28"
+  },
+  "imported_from": {
+    "repository": "MT_ScoringBench_Datasets",
+    "commit": "a3fbbcb",
+    "dataset_id": "dheur/ansur2"
+  },
+  "domain": "Biology & medicine",
+  "verification": {
+    "timestamp": "2026-11-28T16:28:00+00:00",
+    "verifier": "scripts/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 2,
+      "max_abs_target_corr": 0.73218,
+      "y_fingerprint": "314daf57e9a53a6c",
+      "n_rows": 1986,
+      "d_x": 1,
+      "d_y": 2,
+      "per_target": {
+        "target_0": {
+          "nunique": 74,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 141,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64"
+      },
+      "shape_fingerprint": "1986x1+2",
+      "content_hash_X": "623ef07d0d106f6d",
+      "content_hash_Y": "15c38c79ce8e4072"
+    }
+  }
+}

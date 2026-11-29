@@ -179,19 +179,20 @@ def parse(paths):
 
 META = {
     "source_id": "mendeley:63mxmz4swd.1",
-    "name": "Ultra-low energy residential building design ANN dataset (Nanchang + Guangzhou)",
+    "name": "Ultra-low energy residential building design ANN dataset (Nanchang + Guangzhou; EUI, PPD, LCC)",
     "task_family": "multi_output_sim",
     "file_format": "xlsx (sheets 'Nanchang', 'Guangzhou')",
-    "parse_steps": "For sheets 'Nanchang' and 'Guangzhou': header = row index 1 (No., X1..X8, Y1..Y3), row 2 holds units and is dropped (non-numeric 'No.'); add a 'city' column; concatenate. X = city, X1..X8; Y = Y1 (kWh/(m2.a)), Y2 (%), Y3 (yuan).",
+    "parse_steps": "For sheets 'Nanchang' and 'Guangzhou': header = row index 1 (No., X1..X8, Y1..Y3), row 2 holds units and is dropped (non-numeric 'No.'); add a 'city' column; concatenate. X = city, X1..X8; Y = Y1 (EUI, kWh/(m2.a)), Y2 (PPD, %), Y3 (LCC increment, yuan).",
     "license": "CC BY 4.0",
     "source_papers": [
-        {"title": "A multi-objective optimization strategy for ultra-low energy residential buildings based on a hybrid machine learning algorithm (ANN dataset, Mendeley Data)", "authors": "dataset authors (Mendeley Data 63mxmz4swd)", "year": None, "arxiv_id": None, "doi": "10.17632/63mxmz4swd.1", "url": "https://data.mendeley.com/datasets/63mxmz4swd/1"},
+        {"title": "A multi-objective optimization strategy for ultra-low energy residential buildings based on a hybrid machine learning algorithm", "authors": "Y. Yu, X. Chen, X. Guo, W. Chen, S. Wei", "year": 2026, "arxiv_id": None, "doi": "10.1016/j.energy.2026.140037", "url": "https://www.sciencedirect.com/science/article/pii/S0360544226001398"},
+        {"title": "Dataset for the ANN model (EGY) (Mendeley Data)", "authors": "Y. Yu", "year": 2025, "arxiv_id": None, "doi": "10.17632/63mxmz4swd.1", "url": "https://data.mendeley.com/datasets/63mxmz4swd/1"},
     ],
     "target_provenance": {
-        "quote": "This is the initial dataset used for training the ANN model in the study of 'A multi-objective optimization strategy for ultra-low energy residential buildings based on a hybrid machine learning algorithm'. [sheet header: No., X1..X8 (inputs, units mm, mm, /, ..., W/(m2K)), Y1 (kWh/(m2a)), Y2 (%), Y3 (yuan)]",
-        "location": "https://data.mendeley.com/datasets/63mxmz4swd/1 (description + xlsx header with X/Y labelling)",
+        "quote": "Therefore, this study used Energy Use Intensity (EUI), ITC, and LCC as optimization objectives.",
+        "location": "https://www.sciencedirect.com/science/article/pii/S0360544226001398 (Sec. 2.3; checked in the accepted manuscript https://discovery.ucl.ac.uk/10220429/)",
     },
-    "notes": "Simulation-based design samples for two climate cities combined (site subsets counted as one dataset, city kept as a feature). The workbook labels inputs X1..X8 and outputs Y1..Y3 (energy intensity, a percentage indicator, a cost in yuan); semantic names of X are given only by units.",
+    "notes": "Simulation-based (DesignBuilder) orthogonal-design samples for two climate cities combined (site subsets counted as one dataset, city kept as a feature). Outputs per the paper: Y1 = annual energy use intensity EUI (kWh/(m2.a)), Y2 = indoor thermal comfort as PPD (%), Y3 = increment in total life cycle cost vs the reference building (CNY, negative = saving). X1..X8 are the paper's eight design variables (external wall and roof insulation, window-to-wall ratio per orientation, window U-value, SHGC); the exact column-to-variable order is given only by units.",
 }
 
 # ---------------- generic build ----------------

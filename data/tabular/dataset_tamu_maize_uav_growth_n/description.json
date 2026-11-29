@@ -5,7 +5,7 @@
   "task_family": "tabular",
   "n_observations": 256,
   "n_rows": 256,
-  "d_x": 28,
+  "d_x": 13,
   "d_y": 5,
   "target_cols": [
     "Height (cm)",
@@ -15,21 +15,6 @@
     "N Uptake (kg/ha)"
   ],
   "feature_cols": [
-    "Year",
-    "Growth Stage_R2",
-    "Growth Stage_R5",
-    "Growth Stage_V14",
-    "Growth Stage_V6",
-    "Treatment_T1",
-    "Treatment_T10",
-    "Treatment_T2",
-    "Treatment_T3",
-    "Treatment_T4",
-    "Treatment_T5",
-    "Treatment_T6",
-    "Treatment_T7",
-    "Treatment_T8",
-    "Treatment_T9",
     "NIR",
     "Rededge",
     "Red",
@@ -45,6 +30,9 @@
     "EVI"
   ],
   "drop_cols": [
+    "Year",
+    "Growth Stage",
+    "Treatment",
     "Rep",
     "GY (Mg/ha) (end-of-season plot yield, repeated over stages)",
     "HI (%) (end-of-season, repeated over stages)"
@@ -63,27 +51,27 @@
     "file_format": "XLSX (parsed with stdlib zip/xml reader)",
     "parse_steps": [
       "read sheet All_data (header row 1)",
-      "X = Year, one-hot Growth Stage, one-hot Treatment, 5 UAV band reflectances + 8 vegetation indices",
+      "X = 5 UAV band reflectances (NIR, Rededge, Red, Green, Blue) and 8 vegetation indices (NDVI, NDRE, GNDVI, SR, SRre, CIre, CIg, EVI), the creators' predictors",
       "Y = Height (cm), LAI, Biomass (Mg/ha), SPAD, N Uptake (kg/ha)",
-      "dropped Rep, GY and HI (end-of-season values repeated across growth stages)"
+      "dropped Year, Growth Stage and Treatment (not inputs of the creators' models), Rep, GY and HI (end-of-season values repeated across growth stages)"
     ]
   },
   "license": "CC-BY-4.0",
   "source_papers": [
     {
       "title": "Dataset for predicting maize growth, nitrogen uptake, and yield using UAV remote sensing and machine learning",
-      "authors": "S.M.U. Salehin, K. Bhattarai, N. Rajan",
-      "year": 2025,
+      "authors": "S. M. U. Salehin, K. Bhattarai, N. Rajan",
+      "year": 2026,
       "arxiv_id": null,
       "doi": "10.5281/zenodo.19176737",
       "url": "https://zenodo.org/records/19176737"
     }
   ],
   "target_provenance": {
-    "quote": "'This dataset contains field-measured crop phenological variables and UAV-derived spectral reflectance bands and vegetation indices used for modeling crop growth, nitrogen status, and yield-related traits. Variables include: Phenological variables: LAI, SPAD, PH (plant height), AGB (aboveground biomass), N_Uptake; Spectral reflectance bands ...; Vegetation indices ...' RF.R: 'implements Random Forest (ranger) models to predict crop phenological variables (LAI, SPAD, AGB, N uptake, plant height) using UAV-derived spectral data.'",
-    "location": "https://zenodo.org/records/19176737 description"
+    "quote": "'This dataset contains field-measured crop phenological variables and UAV-derived spectral reflectance bands and vegetation indices used for modeling crop growth, nitrogen status, and yield-related traits. Variables include: Phenological variables: LAI, SPAD, PH (plant height), AGB (aboveground biomass), N_Uptake; Spectral reflectance bands ...; Vegetation indices ...' RF.R: 'implements Random Forest (ranger) models to predict crop phenological variables (LAI, SPAD, AGB, N uptake, plant height) using UAV-derived spectral data.' [RF.R, lines 30-36:] response_vars <- c(\"LAI\", \"SPAD\", \"N_Uptake\", \"AGB\", \"PH\") [...] predictor_df <- df %>% select(where(is.numeric)) %>% select(-any_of(response_vars))",
+    "location": "https://zenodo.org/records/19176737 (description; R_codes.zip: RF.R; Figures.zip: Correlation_matrix.png)"
   },
-  "notes": "Small (n=256) plot x growth-stage table; vegetation indices are deterministic functions of the band reflectances (kept as published features). N treatments T1-T10 with 4 reps.",
+  "notes": "Small (n = 256) plot x growth-stage table, 2021-2022. Features are the creators' inputs: 13 spectral variables. Their input sheet ('Correlation' of Reflectances.xlsx) is not on Zenodo, but Correlation_matrix.png lists exactly the 5 responses and these 13 variables, and its correlations agree with this table. Before 2026-11-29 Year, Growth Stage and Treatment (nitrogen rate) were features as well, which is a different task. The 8 vegetation indices are exact functions of the 5 bands (checked), CIre = SRre - 1. Rows of one plot at several stages are dependent (stage and plot are not in X). N uptake may be computed: the creators do not say how it was obtained and the file has no N concentration; N uptake / biomass gives plausible plant N contents (0.4-2.9 %, falling from about 2.2 % at V6 to 0.85 % at R5), consistent with biomass x N concentration. If so, part of the biomass - N uptake dependence (r = 0.915, the largest target correlation) is arithmetic; N uptake is not a function of biomass alone.",
   "found_via": {
     "route": "Zenodo API search",
     "paper": null,
@@ -92,8 +80,8 @@
   "miner": "m4_env_agri_bio",
   "provenance_tier": "A",
   "verification": {
-    "timestamp": "2026-11-26T23:37:59+00:00",
-    "verifier": "tools/verify_dataset.py",
+    "timestamp": "2026-11-29T09:01:21+00:00",
+    "verifier": "scripts/verify_dataset.py",
     "passed": true,
     "errors": [],
     "warnings": [],
@@ -102,7 +90,7 @@
       "max_abs_target_corr": 0.91512,
       "y_fingerprint": "478698e42bc1b626",
       "n_rows": 256,
-      "d_x": 28,
+      "d_x": 13,
       "d_y": 5,
       "per_target": {
         "target_0": {
@@ -133,13 +121,13 @@
         "target_3": "float64",
         "target_4": "float64"
       },
-      "shape_fingerprint": "256x28+5",
-      "content_hash_X": "8fc71217f092f6d2",
+      "shape_fingerprint": "256x13+5",
+      "content_hash_X": "2ecb6e72734eb59e",
       "content_hash_Y": "4d47b4e5cd7529dd"
     }
   },
   "audit_status": "ok_A",
-  "audit_note": "Zenodo 19176737: 'field-measured crop phenological variables ... LAI, SPAD, PH, AGB, N_Uptake' and script RF.R 'predict crop phenological variables (LAI, SPAD, AGB, N uptake, plant height) using UAV-derived spectral data'. n=256.",
+  "audit_note": "Manual review 2026-11-29: tier A: the creators' description and scripts (RF.R) name LAI, SPAD, N uptake, AGB and plant height as responses, predicted from UAV spectral data; features reduced to these 13 variables. Open: how N uptake was measured. n=256.",
   "license_verified": {
     "status": "VERIFIED",
     "license": "CC BY 4.0",

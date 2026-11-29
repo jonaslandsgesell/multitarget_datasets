@@ -1,0 +1,129 @@
+{
+  "dataset_id": "dataset_mass_crabs_morphology",
+  "source_id": "github:vincentarelbundock/Rdatasets/csv/MASS/crabs.csv",
+  "name": "Leptograpsus crabs: carapace width, frontal lobe and rear width from carapace length, body depth, colour and sex",
+  "task_family": "tabular",
+  "n_observations": 200,
+  "n_rows": 200,
+  "d_x": 2,
+  "d_y": 3,
+  "target_cols": [
+    "CW",
+    "FL",
+    "RW"
+  ],
+  "feature_cols": [
+    "CL",
+    "BD"
+  ],
+  "drop_cols": [
+    "rownames",
+    "index",
+    "sp",
+    "sex"
+  ],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "redistribution": "full",
+  "download_recipe": {
+    "urls": [
+      "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/MASS/crabs.csv"
+    ],
+    "archive_member": null,
+    "file_format": "csv",
+    "parse_steps": [
+      "download https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/MASS/crabs.csv",
+      "read the csv file",
+      "default pandas reader arguments",
+      "prepare (one_hot): Generic: text columns with at most MAX_CATEGORIES values become one-hot features. Other text columns (identifiers, names) are left as they are; ScoringBench's loader drops non-numeric features.",
+      "targets = CW, FL, RW; features = CL, BD (Dang et al. 2017, Sec. 6.2.3); dropped rownames, index (ids) and sp, sex (colour and sex define the four known classes that the paper's cluster-weighted model recovers; not predictors there)",
+      "Drop rows where all targets are NaN; cast targets to float; rename to target_0..target_{d-1} in target_cols order; more than 100000 rows: random subsample of 100000 rows (numpy default_rng(0), sorted)."
+    ],
+    "sha256": {
+      "0_crabs.csv": "d643a70456ee5bd8a10b434416f0941615ea5a0adf208263ca25a49407c24b60"
+    }
+  },
+  "license": "GPL-2 | GPL-3 (R package MASS)",
+  "source_papers": [
+    {
+      "title": "Multivariate Response and Parsimony for Gaussian Cluster-Weighted Models",
+      "authors": "U. J. Dang, A. Punzo, P. D. McNicholas, S. Ingrassia, R. P. Browne",
+      "year": 2017,
+      "arxiv_id": "1411.0560",
+      "doi": "10.1007/s00357-017-9221-2",
+      "url": "https://arxiv.org/abs/1411.0560"
+    },
+    {
+      "title": "A multivariate study of variation in two species of rock crab of genus Leptograpsus",
+      "authors": "N. A. Campbell, R. J. Mahon",
+      "year": 1974,
+      "arxiv_id": null,
+      "doi": null,
+      "url": null
+    }
+  ],
+  "target_provenance": {
+    "quote": "The variables CW, FL, and RW reflect width measurements and are taken to be the response variables, with CL and BD as the predictor variables.",
+    "location": "Section 6.2.3 (https://arxiv.org/abs/1411.0560; Dang et al. 2017, J. Classification, doi:10.1007/s00357-017-9221-2)",
+    "verbatim": true
+  },
+  "notes": "Leptograpsus crabs (Campbell & Mahon 1974, MASS package), 200 crabs, exactly the setup of Dang et al. (2017), Sec. 6.2.3: Y = (CW, FL, RW), X = (CL, BD). Species colour and sex are not features: in the paper they define the four known classes that the clustering should recover. The measurements are highly correlated (e.g. CL and CW nearly collinear), which is why CL is a feature rather than a target. Tiny (n = 200); use as a 'strong dependence' anchor, not as a ranking driver.",
+  "found_via": {
+    "route": "imported from MT_ScoringBench_Datasets (datasets.json entry 'rdatasets/mass_crabs', commit a3fbbcb); targets declared by the paper there",
+    "paper": "Dang, Punzo, McNicholas, Ingrassia & Browne (2017), Multivariate response and parsimony for Gaussian cluster-weighted models, Journal of Classification 34(1):4-34, doi:10.1007/s00357-017-9221-2; data: Campbell & Mahon (1974), Aust. J. Zool.; Venables & Ripley (2002), MASS",
+    "query": null
+  },
+  "provenance_tier": "B",
+  "audit_status": "ok_B",
+  "audit_note": "Manual review 2026-11-28: Dang et al. (2017), Sec. 6.2.3 use this table with exactly this split (Y = CW, FL, RW; X = CL, BD). Features reduced to CL, BD accordingly.",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "GPL-2 | GPL-3 (R package MASS)",
+    "url": "https://cran.r-project.org/package=MASS",
+    "retrieved": "2026-11-27"
+  },
+  "imported_from": {
+    "repository": "MT_ScoringBench_Datasets",
+    "commit": "a3fbbcb",
+    "dataset_id": "rdatasets/mass_crabs"
+  },
+  "domain": "Biology & medicine",
+  "verification": {
+    "timestamp": "2026-11-28T21:44:54+00:00",
+    "verifier": "scripts/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 3,
+      "max_abs_target_corr": 0.96496,
+      "y_fingerprint": "867efa31ff4eceba",
+      "n_rows": 200,
+      "d_x": 2,
+      "d_y": 3,
+      "per_target": {
+        "target_0": {
+          "nunique": 145,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 104,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 91,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64"
+      },
+      "shape_fingerprint": "200x2+3",
+      "content_hash_X": "b6bff267473465c4",
+      "content_hash_Y": "409161ea5bac3253"
+    }
+  }
+}

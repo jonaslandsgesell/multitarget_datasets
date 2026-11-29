@@ -1,0 +1,144 @@
+{
+  "dataset_id": "dataset_dheur_feldman_kc_house",
+  "source_id": "github:Vekteur/multi-output-conformal-regression/data/feldman/house.csv",
+  "name": "King County house sales: latitude and price as targets (Feldman et al. 2023 benchmark)",
+  "task_family": "tabular",
+  "n_observations": 21613,
+  "n_rows": 21613,
+  "d_x": 17,
+  "d_y": 2,
+  "target_cols": [
+    "lat",
+    "price"
+  ],
+  "feature_cols": [
+    "bedrooms",
+    "bathrooms",
+    "sqft_living",
+    "sqft_lot",
+    "floors",
+    "waterfront",
+    "view",
+    "condition",
+    "grade",
+    "sqft_above",
+    "sqft_basement",
+    "yr_built",
+    "yr_renovated",
+    "zipcode",
+    "long",
+    "sqft_living15",
+    "sqft_lot15"
+  ],
+  "drop_cols": [
+    "id",
+    "date"
+  ],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "redistribution": "full",
+  "download_recipe": {
+    "urls": [
+      "https://raw.githubusercontent.com/Vekteur/multi-output-conformal-regression/6d40a669492ef1c7860568315796a99a895d9548/data/feldman/house.csv"
+    ],
+    "archive_member": null,
+    "file_format": "csv",
+    "parse_steps": [
+      "download https://raw.githubusercontent.com/Vekteur/multi-output-conformal-regression/6d40a669492ef1c7860568315796a99a895d9548/data/feldman/house.csv",
+      "read the csv file",
+      "default pandas reader arguments",
+      "targets = lat, price (Feldman et al.: Y = (promoted feature lat, original response price))",
+      "dropped id and date, as Feldman et al. do (GetDataset: df.drop(['id', 'date', 'price'])); features = the other 17 columns",
+      "Drop rows where all targets are NaN; cast targets to float; rename to target_0..target_{d-1} in target_cols order; more than 100000 rows: random subsample of 100000 rows (numpy default_rng(0), sorted)."
+    ],
+    "sha256": {
+      "0_house.csv": "d0875baa0251b21d4bdc9d2ae940a4fe0bb6009824f23dd0e2a5b2bf04557b7e"
+    }
+  },
+  "license": "MIT (repository LICENSE); original data: see LICENSE.txt",
+  "source_papers": [
+    {
+      "title": "Calibrated multiple-output quantile regression with representation learning",
+      "authors": "Shai Feldman, Stephen Bates, Yaniv Romano",
+      "year": 2023,
+      "arxiv_id": "2110.00816",
+      "doi": null,
+      "url": "https://arxiv.org/abs/2110.00816"
+    },
+    {
+      "title": "A Unified Comparative Study with Generalized Conformity Scores for Multi-Output Conformal Regression",
+      "authors": "Victor Dheur et al.",
+      "year": 2025,
+      "arxiv_id": "2501.10533",
+      "doi": null,
+      "url": "https://arxiv.org/abs/2501.10533"
+    },
+    {
+      "title": "House Sales in King County, USA (Kaggle harlfoxem/housesalesprediction)",
+      "authors": "harlfoxem",
+      "year": 2016,
+      "arxiv_id": null,
+      "doi": null,
+      "url": "https://www.kaggle.com/datasets/harlfoxem/housesalesprediction"
+    }
+  ],
+  "target_provenance": {
+    "quote": "[Feldman, Bates & Romano, arXiv:2110.00816, Appendix B.2:] The real data sets originally contained a one-dimensional response, so we increase the target dimension by considering one of the features as a response variable instead. [Table 5: Information about the real data sets. Columns: Data Set Name | Number of Samples | p | d | Additional Response] house | 21613 | 17 | 2 | Latitude of a house",
+    "location": "https://arxiv.org/abs/2110.00816 (Appendix B.2, Table 5); code: https://github.com/Shai128/mqr/blob/c0fae37ce03385947347b15e4630725abe9b6890/datasets/datasets.py (GetDataset; response_col_dict and get_real_data, lines 636-672: Y = (X[:, response_col], y), the promoted column is removed from X)",
+    "verbatim": true
+  },
+  "notes": "King County house sales (21,613 rows), exactly as in Feldman et al.: Y = (lat, promoted from the features; price, the original response), X = the other 17 columns; id and date dropped as in their code. Matches Table 5 (21613, p = 17, d = 2). Before 2026-11-28 id and date (text) were features, following Dheur et al.'s loader.",
+  "found_via": {
+    "route": "imported from MT_ScoringBench_Datasets (datasets.json entry 'dheur/feldman_house', commit a3fbbcb); targets declared by the paper there",
+    "paper": "Feldman, Bates & Romano (2023), Calibrated multiple-output quantile regression with representation learning, JMLR 24; Dheur et al. (2025)",
+    "query": null
+  },
+  "provenance_tier": "B",
+  "audit_status": "ok_B",
+  "audit_note": "Manual review 2026-11-28: tier B: Feldman et al. (2023) use this table with exactly this two-dimensional response (Appendix B.2, Table 5; checked against their code).",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "MIT (repository LICENSE); original data: see LICENSE.txt",
+    "url": "https://github.com/Vekteur/multi-output-conformal-regression",
+    "retrieved": "2026-11-27"
+  },
+  "imported_from": {
+    "repository": "MT_ScoringBench_Datasets",
+    "commit": "a3fbbcb",
+    "dataset_id": "dheur/feldman_house"
+  },
+  "domain": "Economics & finance",
+  "verification": {
+    "timestamp": "2026-11-28T16:39:25+00:00",
+    "verifier": "scripts/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 2,
+      "max_abs_target_corr": 0.307,
+      "y_fingerprint": "14f743b14542fcd8",
+      "n_rows": 21613,
+      "d_x": 17,
+      "d_y": 2,
+      "per_target": {
+        "target_0": {
+          "nunique": 5034,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 4028,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64"
+      },
+      "shape_fingerprint": "21613x17+2",
+      "content_hash_X": "b8cf94cbdcb25867",
+      "content_hash_Y": "809bd3a63d4a50d5"
+    }
+  }
+}

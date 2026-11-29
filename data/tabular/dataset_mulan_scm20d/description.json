@@ -1,0 +1,258 @@
+{
+  "dataset_id": "dataset_mulan_scm20d",
+  "source_id": "openml:41486",
+  "name": "TAC supply chain management: 16 product prices, 20 days ahead (Mulan scm20d, OpenML copy)",
+  "task_family": "tabular",
+  "n_observations": 8966,
+  "n_rows": 8966,
+  "d_x": 61,
+  "d_y": 16,
+  "target_cols": [
+    "LBL",
+    "MTLp2A",
+    "MTLp3A",
+    "MTLp4A",
+    "MTLp5A",
+    "MTLp6A",
+    "MTLp7A",
+    "MTLp8A",
+    "MTLp9A",
+    "MTLp10A",
+    "MTLp11A",
+    "MTLp12A",
+    "MTLp13A",
+    "MTLp14A",
+    "MTLp15A",
+    "MTLp16A"
+  ],
+  "feature_cols": [
+    "timeunit",
+    "storageCost",
+    "interestRate",
+    "compidx0lt2",
+    "compidx4lt2",
+    "compidx6lt2",
+    "compidx8lt2",
+    "compidx10lt2",
+    "compidx12lt2",
+    "compidx14lt2",
+    "compidx0lt6",
+    "compidx4lt6",
+    "compidx6lt6",
+    "compidx8lt6",
+    "compidx10lt6",
+    "compidx12lt6",
+    "compidx14lt6",
+    "compidx0lt10",
+    "compidx4lt10",
+    "compidx6lt10",
+    "compidx8lt10",
+    "compidx10lt10",
+    "compidx12lt10",
+    "compidx14lt10",
+    "compidx0lt20",
+    "compidx4lt20",
+    "compidx6lt20",
+    "compidx8lt20",
+    "compidx10lt20",
+    "compidx12lt20",
+    "compidx14lt20",
+    "compidx0lt30",
+    "compidx4lt30",
+    "compidx6lt30",
+    "compidx8lt30",
+    "compidx10lt30",
+    "compidx12lt30",
+    "compidx14lt30",
+    "sku1",
+    "sku10",
+    "sku11",
+    "sku12",
+    "sku13",
+    "sku14",
+    "sku15",
+    "sku16",
+    "demandseg1",
+    "demandseg1l1",
+    "demandseg1l2",
+    "demandseg1l4",
+    "demandseg1l8",
+    "demandseg2",
+    "demandseg2l1",
+    "demandseg2l2",
+    "demandseg2l4",
+    "demandseg2l8",
+    "demandseg3",
+    "demandseg3l1",
+    "demandseg3l2",
+    "demandseg3l4",
+    "demandseg3l8"
+  ],
+  "drop_cols": [],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "redistribution": "full",
+  "download_recipe": {
+    "urls": [
+      "https://data.openml.org/datasets/0004/41486/dataset_41486.pq"
+    ],
+    "archive_member": null,
+    "file_format": "parquet (OpenML server copy)",
+    "parse_steps": [
+      "download https://data.openml.org/datasets/0004/41486/dataset_41486.pq (OpenML dataset 41486, version 2)",
+      "read the parquet file",
+      "targets = LBL, MTLp2A, MTLp3A, MTLp4A, MTLp5A, MTLp6A, MTLp7A, MTLp8A, MTLp9A, MTLp10A, MTLp11A, MTLp12A, MTLp13A, MTLp14A, MTLp15A, MTLp16A; features = all other columns",
+      "Drop rows where all targets are NaN; cast targets to float; rename to target_0..target_{d-1} in target_cols order; more than 100000 rows: random subsample of 100000 rows (numpy default_rng(0), sorted)."
+    ],
+    "sha256": {
+      "dataset_41486.pq": "7cccc69a7fe35929835ea4f9c49288663b408d83dee5ded4b451279a23814e65"
+    }
+  },
+  "license": "Public (OpenML 'licence' field)",
+  "source_papers": [
+    {
+      "title": "Multi-target regression via input space expansion: treating targets as inputs",
+      "authors": "E. Spyromitros-Xioufis, G. Tsoumakas, W. Groves, I. Vlahavas",
+      "year": 2016,
+      "arxiv_id": "1211.6581",
+      "doi": "10.1007/s10994-016-5546-z",
+      "url": "https://link.springer.com/article/10.1007/s10994-016-5546-z"
+    },
+    {
+      "title": "OpenML Benchmarking Suites",
+      "authors": "B. Bischl, G. Casalicchio, M. Feurer, P. Gijsbers, F. Hutter, M. Lang, R. G. Mantovani, J. N. van Rijn, J. Vanschoren",
+      "year": 2017,
+      "arxiv_id": "1708.03731",
+      "doi": null,
+      "url": "https://arxiv.org/abs/1708.03731"
+    }
+  ],
+  "target_provenance": {
+    "quote": "default_target_attribute: LBL,MTLp2A,MTLp3A,MTLp4A,MTLp5A,MTLp6A,MTLp7A,MTLp8A,MTLp9A,MTLp10A,MTLp11A,MTLp12A,MTLp13A,MTLp14A,MTLp15A,MTLp16A | description: \"Multivariate regression data set from: https://link.springer.com/article/10.1007%2Fs10994-016-5546-z : The Supply Chain Management datasets are derived from the Trading Agent Competition in Supply Chain Management (TAC SCM) tournament from 2010. The precise methods for data preprocessing and normalization are described in detail by Groves and Gini (2011). Some benchmark values for prediction accur\"",
+    "location": "https://www.openml.org/d/41486 (API https://www.openml.org/api/v1/json/data/41486: default_target_attribute, description)",
+    "verbatim": true
+  },
+  "notes": "OpenML version 2",
+  "found_via": {
+    "route": "imported from MT_ScoringBench_Datasets (datasets.json entry 'openml/scm20d', commit a3fbbcb); targets declared by the uploader there",
+    "paper": "https://link.springer.com/article/10.1007%2Fs10994-016-5546-z",
+    "query": null
+  },
+  "provenance_tier": "A",
+  "audit_status": "imported_not_audited",
+  "audit_note": "Tier A assigned at import from the MT_ScoringBench entry (targets_declared_by=uploader) and its notes; not re-audited by the independent provenance audit (provenance/audit.jsonl).",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "Public (OpenML 'licence' field)",
+    "url": "https://www.openml.org/d/41486",
+    "retrieved": "2026-11-27"
+  },
+  "imported_from": {
+    "repository": "MT_ScoringBench_Datasets",
+    "commit": "a3fbbcb",
+    "dataset_id": "openml/scm20d"
+  },
+  "verification": {
+    "timestamp": "2026-11-27T11:55:16+00:00",
+    "verifier": "scripts/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 16,
+      "max_abs_target_corr": 0.92395,
+      "y_fingerprint": "a23d1a995d69d858",
+      "n_rows": 8966,
+      "d_x": 61,
+      "d_y": 16,
+      "per_target": {
+        "target_0": {
+          "nunique": 1045,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 1097,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 1075,
+          "finite_share": 1.0
+        },
+        "target_3": {
+          "nunique": 1157,
+          "finite_share": 1.0
+        },
+        "target_4": {
+          "nunique": 1237,
+          "finite_share": 1.0
+        },
+        "target_5": {
+          "nunique": 1324,
+          "finite_share": 1.0
+        },
+        "target_6": {
+          "nunique": 1360,
+          "finite_share": 1.0
+        },
+        "target_7": {
+          "nunique": 1429,
+          "finite_share": 1.0
+        },
+        "target_8": {
+          "nunique": 1038,
+          "finite_share": 1.0
+        },
+        "target_9": {
+          "nunique": 1118,
+          "finite_share": 1.0
+        },
+        "target_10": {
+          "nunique": 1054,
+          "finite_share": 1.0
+        },
+        "target_11": {
+          "nunique": 1118,
+          "finite_share": 1.0
+        },
+        "target_12": {
+          "nunique": 1278,
+          "finite_share": 1.0
+        },
+        "target_13": {
+          "nunique": 1319,
+          "finite_share": 1.0
+        },
+        "target_14": {
+          "nunique": 1343,
+          "finite_share": 1.0
+        },
+        "target_15": {
+          "nunique": 1415,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64",
+        "target_3": "float64",
+        "target_4": "float64",
+        "target_5": "float64",
+        "target_6": "float64",
+        "target_7": "float64",
+        "target_8": "float64",
+        "target_9": "float64",
+        "target_10": "float64",
+        "target_11": "float64",
+        "target_12": "float64",
+        "target_13": "float64",
+        "target_14": "float64",
+        "target_15": "float64"
+      },
+      "shape_fingerprint": "8966x61+16",
+      "content_hash_X": "6bf156e3ee9f41a7",
+      "content_hash_Y": "2bcb82ac2dd212b1"
+    }
+  }
+}

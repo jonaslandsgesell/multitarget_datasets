@@ -1,0 +1,171 @@
+{
+  "dataset_id": "dataset_avonet_bird_morphology",
+  "source_id": "figshare:16586228",
+  "name": "AVONET: hand-wing index, tarsus length and beak length of all bird species (BirdLife taxonomy) from ecology and range",
+  "task_family": "tabular",
+  "n_observations": 11009,
+  "n_rows": 11009,
+  "d_x": 37,
+  "d_y": 3,
+  "target_cols": [
+    "Hand-Wing.Index",
+    "Tarsus.Length",
+    "Beak.Length_Culmen"
+  ],
+  "feature_cols": [
+    "Habitat.Density",
+    "Migration",
+    "Min.Latitude",
+    "Max.Latitude",
+    "Centroid.Latitude",
+    "Centroid.Longitude",
+    "Range.Size",
+    "Habitat_Coastal",
+    "Habitat_Desert",
+    "Habitat_Forest",
+    "Habitat_Grassland",
+    "Habitat_Human Modified",
+    "Habitat_Marine",
+    "Habitat_Riverine",
+    "Habitat_Rock",
+    "Habitat_Shrubland",
+    "Habitat_Wetland",
+    "Habitat_Woodland",
+    "Trophic.Level_Carnivore",
+    "Trophic.Level_Herbivore",
+    "Trophic.Level_Omnivore",
+    "Trophic.Level_Scavenger",
+    "Trophic.Niche_Aquatic predator",
+    "Trophic.Niche_Frugivore",
+    "Trophic.Niche_Granivore",
+    "Trophic.Niche_Herbivore aquatic",
+    "Trophic.Niche_Herbivore terrestrial",
+    "Trophic.Niche_Invertivore",
+    "Trophic.Niche_Nectarivore",
+    "Trophic.Niche_Omnivore",
+    "Trophic.Niche_Scavenger",
+    "Trophic.Niche_Vertivore",
+    "Primary.Lifestyle_Aerial",
+    "Primary.Lifestyle_Aquatic",
+    "Primary.Lifestyle_Generalist",
+    "Primary.Lifestyle_Insessorial",
+    "Primary.Lifestyle_Terrestrial"
+  ],
+  "drop_cols": [
+    "Wing.Length",
+    "Kipps.Distance",
+    "Secondary1",
+    "Beak.Length_Nares",
+    "Beak.Width",
+    "Beak.Depth",
+    "Tail.Length",
+    "Mass"
+  ],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "redistribution": "full",
+  "download_recipe": {
+    "urls": [
+      "https://ndownloader.figshare.com/files/34480856"
+    ],
+    "archive_member": null,
+    "file_format": "xlsx",
+    "parse_steps": [
+      "download https://ndownloader.figshare.com/files/34480856",
+      "read the xlsx file",
+      "pandas reader keyword arguments: {'sheet_name': 'AVONET1_BirdLife'}",
+      "prepare (avonet): the three key traits of Tobias et al. (2022), Figure 6: Hand-Wing.Index, Tarsus.Length, Beak.Length_Culmen. Rows with a missing target are dropped. Identifiers, sample counts and data-source columns are removed; all other morphological traits are not used: Wing.Length, Kipps.Distance and Secondary1 determine Hand-Wing.Index (leakage), Beak.Length_Nares, Beak.Width, Beak.Depth, Tail.Length and Mass are further outcomes, not inputs. Categorical Habitat, Trophic.Level, Trophic.Niche, Primary.Lifestyle one-hot encoded.",
+      "targets = Hand-Wing.Index, Tarsus.Length, Beak.Length_Culmen; features = Habitat.Density, Migration, latitudes, Centroid.Longitude, Range.Size and the one-hot columns",
+      "Drop rows where all targets are NaN; cast targets to float; rename to target_0..target_{d-1} in target_cols order; more than 100000 rows: random subsample of 100000 rows (numpy default_rng(0), sorted)."
+    ],
+    "sha256": {
+      "0_34480856.xlsx": "eb645e83dddb40f1654a3e8d721998dbca76eff540231b7b809267c1e96f8d3e"
+    }
+  },
+  "license": "CC BY 4.0",
+  "source_papers": [
+    {
+      "title": "AVONET: morphological, ecological and geographical data for all birds",
+      "authors": "J. A. Tobias, C. Sheard, A. L. Pigot, et al.",
+      "year": 2022,
+      "arxiv_id": null,
+      "doi": "10.1111/ele.13898",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/ele.13898"
+    },
+    {
+      "title": "Climate-driven morphological variation in passerine birds",
+      "authors": "Ahmad, Wanghe, Jialing, Blanco Gonzalez, Syms, Strelnikov, Bosso, Mao",
+      "year": 2025,
+      "arxiv_id": null,
+      "doi": "10.1111/geb.70164",
+      "url": null
+    }
+  ],
+  "target_provenance": {
+    "quote": "[Tobias et al. 2022, 'Macroecological patterns of trait variation':] We focus here on presenting an overview of the AVONET data rather than testing particular hypotheses. To illustrate potential uses of the data, we plotted macro-scale geographical and ecological patterns for three key traits\u2014HWI, tarsus length and beak length (Figure 6). [Figure 6 caption:] Species-level variation in avian functional traits in relation to geography and lifestyle.",
+    "location": "https://onlinelibrary.wiley.com/doi/10.1111/ele.13898 (section 'Macroecological patterns of trait variation', Figure 6; checked in the CC BY repository copy https://pure-oai.bham.ac.uk/ws/files/162041938/Tobias_et_al_2022_AVONET.pdf)",
+    "verbatim": true
+  },
+  "notes": "Targets follow Tobias et al. (2022), Figure 6, which plots exactly these three traits against geography (latitude, vegetation) and lifestyle/diet, all of which are features here. Difference: Figure 6 shows tarsus and beak length relative to body mass (residuals of log length on log mass); here they are the raw values, and Mass is not used. The paper is descriptive ('rather than testing particular hypotheses') and defines no predictive task. Phylogeny makes rows dependent: a group split by family is the honest evaluation.",
+  "found_via": {
+    "route": "imported from MT_ScoringBench_Datasets (datasets.json entry 'figshare/avonet', commit a3fbbcb); targets declared by the paper there",
+    "paper": "Ahmad, Wanghe, Jialing, Blanco Gonzalez, Syms, Strelnikov, Bosso & Mao (2025), Climate-driven morphological variation in passerine birds, Global Ecology and Biogeography 34(11), doi:10.1111/geb.70164; data: Tobias et al. (2022), AVONET, Ecology Letters 25:581",
+    "query": null
+  },
+  "provenance_tier": "B",
+  "audit_status": "ok_B",
+  "audit_note": "Tier B (2026-11-28, manual review): Tobias et al. (2022) plot exactly these three traits of this table (HWI, tarsus length, beak length) against geography and lifestyle in Figure 6; descriptive only, tarsus and beak length shown relative to mass. Ahmad et al. (2025) kept as secondary source only (passerines, AVONET not confirmed as their data source).",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "CC BY 4.0",
+    "url": "https://figshare.com/articles/dataset/16586228",
+    "retrieved": "2026-11-27"
+  },
+  "imported_from": {
+    "repository": "MT_ScoringBench_Datasets",
+    "commit": "a3fbbcb",
+    "dataset_id": "figshare/avonet"
+  },
+  "requires": [
+    "openpyxl"
+  ],
+  "domain": "Biology & medicine",
+  "verification": {
+    "timestamp": "2026-11-28T14:06:11+00:00",
+    "verifier": "scripts/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 3,
+      "max_abs_target_corr": 0.65112,
+      "y_fingerprint": "db7f533cd6989366",
+      "n_rows": 11009,
+      "d_x": 37,
+      "d_y": 3,
+      "per_target": {
+        "target_0": {
+          "nunique": 695,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 997,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 963,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64"
+      },
+      "shape_fingerprint": "11009x37+3",
+      "content_hash_X": "174f52293d46ad41",
+      "content_hash_Y": "cd4313be55ddf99c"
+    }
+  }
+}

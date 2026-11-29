@@ -1,7 +1,7 @@
 Dataset: agridat_lehner_soybean_white_mold
 Source licence page: https://cran.r-project.org/package=agridat (DESCRIPTION; https://github.com/cran/agridat)
 Retrieved: 2026-11-27
-Licence as stated by source: MIT + file LICENSE
+Licence as stated by source: GPL-3 for this data set (Rd: "Data included here via GPL3 license."); agridat package: MIT + file LICENSE
 Previous description.json license field: MIT + file LICENSE (agridat package); per-dataset permissions as stated in the Rd file
 Verification: VERIFIED - licence statement taken directly from the source (see below)
 ==============================================================================

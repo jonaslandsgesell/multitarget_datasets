@@ -32,7 +32,7 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 import pandas as pd
 
-from ._core import REPO, _folders
+from ._core import REPO, _folders, read_xy
 
 ALPHA = 0.05
 EFFECT_MIN = 0.20
@@ -256,7 +256,7 @@ def holm(pvalues):
 # ---------------------------------------------------------------- dataset-level driver
 def load_xy(folder, d):
     """First d targets, rows with all targets present, numeric features only (non-coercible columns dropped)."""
-    X = pd.read_parquet(folder / "X.parquet"); Y = pd.read_parquet(folder / "Y.parquet")
+    X, Y = read_xy(folder, build_missing=False)  # recipe-only datasets: only when built locally
     Y = Y.iloc[:, :d].apply(pd.to_numeric, errors="coerce").astype(float)
     keep = Y.notna().all(axis=1)
     if int(keep.sum()) < 10:

@@ -1,10 +1,10 @@
 {
   "dataset_id": "dataset_asds_naca0012_cl_cd",
   "source_id": "github:paulcon/as-data-sets:aerospace_cfd/NACA0012_Airfoil",
-  "name": "NACA0012 Airfoil SU2 Euler - Lift and Drag coefficients (1756 runs)",
+  "name": "NACA0012 Airfoil SU2 - Lift and Drag coefficients (1755 runs)",
   "task_family": "multi_output_sim",
-  "n_observations": 1756,
-  "n_rows": 1756,
+  "n_observations": 1755,
+  "n_rows": 1755,
   "d_x": 18,
   "d_y": 2,
   "target_cols": [
@@ -75,7 +75,7 @@
   "subsample_seed": null,
   "download_recipe": {
     "urls": [
-      "https://raw.githubusercontent.com/paulcon/as-data-sets/master/aerospace_cfd/NACA0012_Airfoil/NACA0012.txt"
+      "https://raw.githubusercontent.com/paulcon/as-data-sets/a463bb39f4b7602c697a0cb2d3465259a8ef8a50/aerospace_cfd/NACA0012_Airfoil/NACA0012.txt"
     ],
     "sha256": {
       "NACA0012.txt": "0ff50f841999273179b0d4130ca9d6bb52683095c72e80a36874639b734fbf88"
@@ -83,16 +83,17 @@
     "archive_member": null,
     "file_format": "csv",
     "parse_steps": [
-      "Download NACA0012.txt from paulcon/as-data-sets GitHub (CC BY 4.0).",
-      "Single header row: Run,x01,...,x18,Lift,Drag,dlift01,...,dlift18,ddrag01,...,ddrag18 (57 columns).",
+      "Download NACA0012.txt from paulcon/as-data-sets at commit a463bb39f4b7602c697a0cb2d3465259a8ef8a50 (data licence CC BY 4.0, LICENSE-DATA).",
+      "Single header row: Run,x01,...,x18,Lift,Drag,dlift01,...,dlift18,ddrag01,...,ddrag18 (57 columns, 1756 rows).",
       "Read as CSV with header=0.",
-      "X = 18 Hicks-Henne bump shape parameters: x01..x18.",
-      "Y = 2 aerodynamic coefficients: Lift (C_L) and Drag (C_D) from SU2 Euler solver.",
-      "Drop: Run (integer index), dlift01..dlift18 and ddrag01..ddrag18 (adjoint gradients, not regression targets).",
+      "Drop run 945: an exact duplicate of run 1 (nominal design, all inputs 0, identical outputs and gradients). The file joins two batches (runs 1-944 and 945-1756), each starting at the nominal design. Rule: drop every row whose inputs repeat an earlier row's inputs; this removes run 945 only (same rule as the repository notebook). 1755 rows remain.",
+      "X = 18 Hicks-Henne bump heights: x01..x18, each in [-0.01, 0.01]; 0 is the baseline NACA0012.",
+      "Y = 2 aerodynamic coefficients computed by SU2: Lift (C_L) and Drag (C_D). Flow conditions (Mach number, angle of attack, Euler or RANS) are not recorded.",
+      "Drop: Run (integer index), dlift01..dlift18 and ddrag01..ddrag18 (SU2 adjoint gradients, not regression targets).",
       "Cast X and Y to float64. Rename Y columns to target_0..target_1."
     ]
   },
-  "license": "CC BY 4.0. Data: paulcon/as-data-sets. SU2 simulations by Trent Lukaczyk (NREL). Cite: Lukaczyk et al. AIAA-2014-1171; Constantine (2015) SIAM book.",
+  "license": "CC BY 4.0 (LICENSE-DATA of paulcon/as-data-sets). SU2 runs by Trent Lukaczyk (Stanford University). Cite: Constantine (2015), Active Subspaces, SIAM, Section 5.3.1, doi:10.1137/1.9781611973860; background: Lukaczyk et al., AIAA 2014-1171, doi:10.2514/6.2014-1171.",
   "source_papers": [
     {
       "title": "Active subspaces for shape optimization",
@@ -112,28 +113,29 @@
     }
   ],
   "target_provenance": {
-    "quote": "NACA0012.txt header: Run,x01,...,x18,Lift,Drag,dlift01,...,ddrag18 - columns Lift (lift coefficient C_L) and Drag (drag coefficient C_D) are the declared outputs from SU2 Euler RANS computations",
-    "location": "https://raw.githubusercontent.com/paulcon/as-data-sets/master/aerospace_cfd/NACA0012_Airfoil/DATA.md - Output Variables section and NACA0012.txt header"
+    "quote": "Quantities of interest. The lift and drag coefficients C_L and C_D. Each output has its own active subspace.",
+    "location": "https://github.com/paulcon/as-data-sets/blob/a463bb39f4b7602c697a0cb2d3465259a8ef8a50/aerospace_cfd/NACA0012_Airfoil/DATA.md (section Model); primary source: Constantine (2015), Section 5.3.1 (not checked verbatim)",
+    "verbatim": true
   },
-  "notes": "1,756 SU2 Euler solver runs for NACA0012 airfoil shape deformed by 18 Hicks-Henne bump functions. Data from Section 5.3.1 of Constantine (2015) SIAM book, produced by Trent Lukaczyk. Gradients (dlift/ddrag) are adjoint-computed sensitivities and not regression targets. The baseline NACA0012 (run 1, all x=0) is included as a valid data point.",
+  "notes": "1756 rows of SU2 runs (1755 unique; run 945 repeats run 1) for the NACA0012 airfoil deformed by 18 Hicks-Henne bump functions. Data from Section 5.3.1 of Constantine (2015), SU2 runs by Trent Lukaczyk (Stanford University). Not recorded: flow conditions (Mach number, angle of attack, Euler or RANS), SU2 version, mesh, sampling design; the book only says transonic, compressible. Gradients (dlift/ddrag) are adjoint sensitivities and not regression targets. The source analyses each output separately (one active subspace per output). Deterministic simulator: y given x has no aleatoric noise.",
   "found_via": {
     "route": "paulcon/as-data-sets GitHub repository - aerospace_cfd/ subdirectory DATA.md",
-    "paper": "Lukaczyk et al. AIAA-2014-1171 and Constantine (2015) SIAM book",
+    "paper": "Constantine (2015) SIAM book, Section 5.3.1; Lukaczyk et al. AIAA-2014-1171",
     "query": "ASDS as-data-sets multi-output simulation airfoil aerodynamics"
   },
   "miner": "m1_mtr_core",
   "provenance_tier": "A",
   "verification": {
-    "timestamp": "2026-11-27T00:32:10+00:00",
-    "verifier": "tools/verify_dataset.py",
+    "timestamp": "2026-11-29T10:40:47+00:00",
+    "verifier": "scripts/verify_dataset.py",
     "passed": true,
     "errors": [],
     "warnings": [],
     "checks": {
       "y_rank": 2,
-      "max_abs_target_corr": 0.31309,
-      "y_fingerprint": "3061d939961da58f",
-      "n_rows": 1756,
+      "max_abs_target_corr": 0.31316,
+      "y_fingerprint": "530726c633e5b233",
+      "n_rows": 1755,
       "d_x": 18,
       "d_y": 2,
       "per_target": {
@@ -150,13 +152,13 @@
         "target_0": "float64",
         "target_1": "float64"
       },
-      "shape_fingerprint": "1756x18+2",
-      "content_hash_X": "347e41e3900ca778",
-      "content_hash_Y": "9bc906e9af76a6e2"
+      "shape_fingerprint": "1755x18+2",
+      "content_hash_X": "5a629020a7311f7d",
+      "content_hash_Y": "194f96d609442fab"
     }
   },
   "audit_status": "ok",
-  "audit_note": "Borderline: authors' stored SU2 runs (Lukaczyk, in Constantine book ch.5) with declared QoIs C_L, C_D; file contains one duplicated nominal run (kept); curator committed file is by data author.",
+  "audit_note": "Borderline: authors' stored SU2 runs (Lukaczyk, in Constantine book ch.5) with declared QoIs C_L, C_D; one duplicated nominal run (run 945 = run 1) is dropped; curator committed file is by data author.",
   "license_verified": {
     "status": "VERIFIED",
     "license": "CC BY 4.0 (data), MIT (code) - paulcon/as-data-sets",

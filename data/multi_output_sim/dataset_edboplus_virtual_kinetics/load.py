@@ -110,7 +110,7 @@ def _make_Y(df):
 
 def _build(paths):
     df = pd.read_csv(paths["data.csv"])
-    X = df[["Temperature", "Volume", "D", "SM1", "SM2", "W", "Mixing", "Time"]].astype(float)
+    X = df[["Temperature", "Volume", "D", "SM2", "W", "Mixing", "Time"]].astype(float)
     return X, _make_Y(df)
 
 
