@@ -21,6 +21,8 @@ mtd.show_datasets()                  # name, family, licence, redistribution, ti
 mtd.show_datasets(family="tabular", print_table=False)
 X, Y = mtd.load("uci_tetouan_power")  # pandas DataFrames; Y columns target_0..target_{d_y-1}
 mtd.info("uci_tetouan_power")         # description.json: download recipe, source papers, target provenance, licence
+mtd.load_split("uci_gas_turbine_co_nox")   # creators' fixed split, row-aligned with load(); None if there is none
+mtd.load_groups("knee_contact_force")      # group ids for a grouped split (here: subject); None if there is none
 ```
 Command line: `mtd-show [--family tabular] [--no-stats]`.
 
@@ -46,8 +48,27 @@ Every folder `data/<family>/dataset_<slug>/` holds:
 | `LICENSE.txt` | the source's licence statement, verbatim, with URL and retrieval date |
 | `load.py` | `download_and_build()` rebuilds the parquets from the public source; `load()` reads them |
 | `X.parquet`, `Y.parquet` | features (original names) and targets `target_0..` (original names in `target_cols`); Git LFS |
-| `split.parquet` | only where the data creators prescribe a split (`uci_gas_turbine_co_nox`, `tomato_nir_taste_compounds`): row-aligned column `split` (train / validation / test), described in the field `split` of `description.json`; Git LFS |
-| `groups.parquet` | only where rows cluster by something that is not a feature (`ucph_sugar_process_fluorescence`: time block): row-aligned group column for a grouped split, described in the field `groups` of `description.json`; Git LFS |
+| `split.parquet` | only where the data creators prescribe a split (8 datasets: `uci_gas_turbine_co_nox`, `tomato_nir_taste_compounds`, `statlib_tecator_meat_nir`, `prospectr_nirsoil_chimiometrie2006`, `e3sm_elm_wetland_methane`, `uci_ujiindoorloc`, `nh3_h2_combustion_jsr`; CV folds: `uci_communities_crime_unnorm`): row-aligned column `split` (train / validation / test) or `fold`, described in the field `split` of `description.json` (protocol + quote of the source); Git LFS |
+| `groups.parquet` | where rows cluster by a group taken from the source (16 datasets): row-aligned group-id column for a grouped split (e.g. GroupKFold), described in the field `groups` of `description.json` (column, n_groups, meaning, `basis`). `basis = source`: the source or a paper on this data splits by this group, with `quote` + `location` (8: `nh3_h2_combustion_jsr` condition, `gene_mastu_pedestal_linear` equilibrium, `nao_drifter_velocity` drifter, `maison_llf_recovery` participant, `milk_nir_transmittance_composition` cow, `austrian_nir_soil_spectral_library` site, `eucalyptus_f2_hybrid_gs` family, `ksu_wheat_enduse_quality_gs` breeding line). `basis = structure`: the group is real (a source column) but no source splits by it, `source_protocol` says what the source does instead (8: `knee_contact_force` subject, `aisi12l14_turning_roughness_descriptors` specimen, `nuclear_subsized_tensile` and `aluminum_alloy_textmined_tensile` article, `avonet_bird_morphology` and `kothari_leaf_litter_chemistry` taxon, `uci_beijing_multisite_air_quality` and `ucph_sugar_process_fluorescence` week); Git LFS |
+
+**Layout of the parquets.** All parquets of a dataset are **row-aligned**: row *i* of `X.parquet`, `Y.parquet`,
+`split.parquet` and `groups.parquet` is the same observation (same row filter, same subsample; written together by
+`download_and_build()`, plain `RangeIndex`, no index or id column to join on). Join them by position, e.g.
+`pd.concat([X, Y, groups], axis=1)`.
+- `X.parquet`: one column per feature, original source names (`feature_cols` in `description.json`); numeric, or
+  `category` / string for categorical features (one datetime column: `DateTime` in `uci_tetouan_power`); missing
+  values as NaN.
+- `Y.parquet`: columns `target_0 .. target_{d_y-1}`, float64, in the order of `target_cols` (the original names); a
+  target can be NaN where the source did not measure it (rows with all targets missing are dropped).
+- `split.parquet`: the column named in `description.json` -> `split.column` (`split` with values `train` /
+  `validation` / `test`, or `fold` with the creators' CV fold number), plus optional source columns that define it
+  (e.g. `year`, `file`, `set`).
+- `groups.parquet`: the column named in `description.json` -> `groups.column` holds one id per group (int or string;
+  never NaN); rows with the same id must stay on the same side of a split. Further columns are optional coarser or finer groupings or time
+  stamps from the source (e.g. `set` = week in `milk_nir_transmittance_composition`, `male` / `female` parents in
+  `eucalyptus_f2_hybrid_gs`), explained in `groups.meaning`. A group column may also be a feature (then it is in X as well).
+- `mtd.load(name)`, `mtd.load_split(name)` and `mtd.load_groups(name)` return these tables in this aligned order
+  (`None` if the dataset has no split / groups).
 
 **Provenance tiers.** **A**: the data creators/uploaders declare these columns as the outputs. **B**: a paper
 published or used this exact table with these targets. **C** (weaker): a paper models the same targets jointly on

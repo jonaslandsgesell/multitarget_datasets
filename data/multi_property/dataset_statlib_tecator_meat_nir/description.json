@@ -138,6 +138,13 @@
     "principal_component_21",
     "principal_component_22"
   ],
+  "split": {
+    "file": "split.parquet",
+    "column": "split",
+    "protocol": "source data sets in file order (column set): C rows 1-129 -> train, M rows 130-172 -> validation, T rows 173-215 -> test; C+M (172) to tune, T (43) to test",
+    "quote": "There are 240 samples which are divided into 5 data sets for the purpose of model validation and extrapolation studies. ... C Traning 129 / M Monitoring 43 / T Testing 43 ... The data sets appear in the order of the table above. ... C and M combined are used to tune (estimate, train) the model. (Some approaches set aside some training data to control overfitting. These data should be a subset of C+M. In (1) the subset M was used for this purpose.) T is used to test the model once it has been tuned.",
+    "location": "header of https://openml.org/data/v1/download/52617/tecator.arff, sections '2. Description of the data file' and '3. More details on how to use the data' (https://www.openml.org/d/505)"
+  },
   "size_capped": false,
   "subsample_n_rows": null,
   "subsample_seed": null,
@@ -200,7 +207,7 @@
     "location": "arXiv:1304.4300, Section 4.2 (p. 14; Electronic Journal of Statistics 2013, doi:10.1214/13-EJS812) | https://www.openml.org/d/505 (description, section '2. Description of the data file'; the same text is the header of https://openml.org/data/v1/download/52617/tecator.arff, lines 24-62). Section 1 names the fat content as the main task; section 2 declares the three contents as the outputs (real_out=3), and the validation design includes 'E1 Extrapolation, Fat' and 'E2 Extrapolation, Protein'.",
     "verbatim": true
   },
-  "notes": "215 rows, 100 absorbances as features. Compositional: moisture + fat + protein is nearly constant, so the joint law is close to a 2-d manifold. Good stress test; watch singular covariances. | Moisture and fat correlate with -0.988: compositional data, a property of the source. | Rows are in source order, which is the source's validation design: 1-129 C (training), 130-172 M (monitoring), 173-215 T (testing); for an interpolation test the source uses rows 1-172 for training and 173-215 for testing. The file's last 25 rows, 216-223 E1 (extrapolation in fat) and 224-240 E2 (extrapolation in protein), are dropped, as in Chaouch & Laïb (2013: 160 learning, 55 test of 215) and as the source advises for an interpolation test. | The source asks publications using the data to name the instrument (Tecator Infratec Food and Feed Analyzer) and the company (Tecator); the permission note required for redistribution is in LICENSE.txt.",
+  "notes": "215 rows, 100 absorbances as features. Compositional: moisture + fat + protein is nearly constant, so the joint law is close to a 2-d manifold. Good stress test; watch singular covariances. | Moisture and fat correlate with -0.988: compositional data, a property of the source. | Rows are in source order, which is the source's validation design: 1-129 C (training), 130-172 M (monitoring), 173-215 T (testing); for an interpolation test the source uses rows 1-172 for training and 173-215 for testing. The file's last 25 rows, 216-223 E1 (extrapolation in fat) and 224-240 E2 (extrapolation in protein), are dropped, as in Chaouch & Laïb (2013: 160 learning, 55 test of 215) and as the source advises for an interpolation test. | The source asks publications using the data to name the instrument (Tecator Infratec Food and Feed Analyzer) and the company (Tecator); the permission note required for redistribution is in LICENSE.txt. | The source's C / M / T design is in split.parquet (columns set, split; load_split() in load.py); ExtraTrees, mean R2 over the three targets: random 5-fold 0.70, C+M -> T 0.68.",
   "found_via": {
     "route": "imported from MT_ScoringBench_Datasets (datasets.json entry 'openml/tecator_multi', commit a3fbbcb); targets declared by the uploader there",
     "paper": "StatLib 'tecator' (the three contents moisture, fat and protein are the measured endpoints; caret: 'endpoints'); Borggaard & Thodberg (1992), Anal. Chem. 64",

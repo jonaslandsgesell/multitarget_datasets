@@ -132,27 +132,31 @@ def read_arff(text):
 
 # ---------------------------------------------------------------- dataset-specific parsing
 def parse(paths):
-    parts = []
-    for m in ["UJIndoorLoc/trainingData.csv", "UJIndoorLoc/validationData.csv"]:
+    parts, sp = [], []
+    for m, part in [("UJIndoorLoc/trainingData.csv", "train"), ("UJIndoorLoc/validationData.csv", "test")]:
         parts.append(pd.read_csv(io.BytesIO(read_zip_member(paths[0], m))))
+        sp.append(pd.DataFrame({"file": m.split("/")[-1], "split": part}, index=range(len(parts[-1]))))
     df = pd.concat(parts, ignore_index=True)
+    # creators' split: trainingData.csv = training/reference, validationData.csv = validation/test (stored as test)
+    split = pd.concat(sp, ignore_index=True)
     Y = df[["LONGITUDE", "LATITUDE"]].astype(float)
     wap = [c for c in df.columns if c.startswith("WAP")]
     X = df[wap].astype(float).replace(100.0, np.nan)  # +100 = WAP not detected (documented sentinel)
     # drop WAPs detected in < 30 of 21048 scans (55 are never detected; near-empty columns carry no signal)
     X = X.loc[:, X.notna().sum() >= 30]
-    return X, Y
+    return X, Y, split
 
 # ----------------------------------------------------------------------------------------
 
 
 def download_and_build():
     paths = download()
-    X, Y = parse(paths)
+    X, Y, split = parse(paths)
     X = X.reset_index(drop=True)
     Y = Y.reset_index(drop=True).apply(pd.to_numeric, errors="coerce").astype(float)
     keep = Y.notna().any(axis=1).to_numpy()
     X, Y = X.loc[keep].reset_index(drop=True), Y.loc[keep].reset_index(drop=True)
+    split = split.reset_index(drop=True).loc[keep].reset_index(drop=True)
     target_cols = [str(c) for c in Y.columns]
     Y.columns = [f"target_{i}" for i in range(Y.shape[1])]
     X.columns = [str(c) for c in X.columns]
@@ -161,8 +165,10 @@ def download_and_build():
     if capped:
         idx = np.sort(np.random.default_rng(SEED).choice(n_obs, CAP, replace=False))
         X, Y = X.iloc[idx].reset_index(drop=True), Y.iloc[idx].reset_index(drop=True)
+        split = split.iloc[idx].reset_index(drop=True)
     X.to_parquet(HERE / "X.parquet", index=False)
     Y.to_parquet(HERE / "Y.parquet", index=False)
+    split.to_parquet(HERE / "split.parquet", index=False)  # row-aligned with X and Y
     info = {"n_observations": n_obs, "size_capped": capped, "target_cols": target_cols,
             "feature_cols": list(X.columns), "sha256": [sha256(p) for p in paths]}
     return X, Y, info
@@ -170,6 +176,11 @@ def download_and_build():
 
 def load():
     return pd.read_parquet(HERE / "X.parquet"), pd.read_parquet(HERE / "Y.parquet")
+
+
+def load_split():
+    """Columns file (source csv), split (train = trainingData.csv, test = validationData.csv); same row order as X and Y."""
+    return pd.read_parquet(HERE / "split.parquet")
 
 
 if __name__ == "__main__":

@@ -27,6 +27,14 @@
     "Number",
     "Replicate"
   ],
+  "groups": {
+    "file": "groups.parquet",
+    "column": "specimen_id",
+    "basis": "structure",
+    "n_groups": 68,
+    "meaning": "the source's specimen id (CCD run x diameter x tool condition, e.g. R01_D30_New; from data/measurement_hierarchy.csv, same row order as data/acquisitions.csv); 36 rows per specimen = 3 axial regions x 4 circumferential locations x 3 readings; extra columns axial_region (= feature P), theta, acquisition, location_id (816 locations, 3 readings each) and control_setting_id (15 CCD settings; the centre runs 15-17 share C15)",
+    "source_protocol": "The Zenodo deposit (README, scripts) has no modelling and no split; it describes the readings as 'repeated measurements within a specimen'."
+  },
   "size_capped": false,
   "subsample_n_rows": null,
   "subsample_seed": null,
@@ -62,7 +70,7 @@
     "quote": "The dataset contains 2,448 acquisitions and six surface descriptors (Ra, Ry, Rz, Rq, Rt, and Sm). ... source/response_cells.csv links each response to the upstream workbook, worksheet, cell coordinate ... tables/ccd_run_matrix.csv (17-run central composite design)",
     "location": "README.md and metadata/column_dictionary.csv inside the Zenodo 23422177 zip"
   },
-  "notes": "2448 acquisitions = 68 specimens (17 CCD runs x 2 diameters x 2 tool conditions) x 3 axial regions x 4 circumferential locations x 3 readings; rows are repeated measurements within specimens (grouped). Ra/Rq correlation ~0.98 (distinct roughness definitions).",
+  "notes": "2448 acquisitions = 68 specimens (17 CCD runs x 2 diameters x 2 tool conditions) x 3 axial regions x 4 circumferential locations x 3 readings; rows are repeated measurements within specimens (grouped). Ra/Rq correlation ~0.98 (distinct roughness definitions). Repeated readings are grouped by specimen in groups.parquet (load_groups() in load.py; also location_id for the 3-reading triplets). Except for the three centre-point runs, the features identify the specimen, so a random split mostly tests repeatability: ExtraTrees on all 2,448 rows, mean R2 over the 6 targets, random 5-fold 0.888, GroupKFold over specimen_id 0.455.",
   "found_via": {
     "route": "Zenodo API search",
     "paper": null,

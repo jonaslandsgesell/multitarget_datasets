@@ -68,6 +68,14 @@
   "drop_cols": [
     "Reference"
   ],
+  "groups": {
+    "file": "groups.parquet",
+    "column": "reference_id",
+    "basis": "structure",
+    "n_groups": 20,
+    "meaning": "source article of the row: column Reference of the sheet Tensile Data (ID into the sheet References, which gives the citation; column reference); 20 articles with 2-72 rows each (median 10)",
+    "source_protocol": "The authors' ML paper on this table uses plain 5-fold cross-validation (Sci. Rep. 2025, doi 10.1038/s41598-025-98849-5), not grouped by article."
+  },
   "size_capped": false,
   "subsample_n_rows": null,
   "subsample_seed": null,
@@ -117,7 +125,7 @@
     "location": "https://github.com/avakanski/Subsized-Specimens-Tensile-Properties/blob/d19b15127c8ae1be49308c29eac718b609ad895c/README.md (Usage Notes)",
     "verbatim": true
   },
-  "notes": "Uniform and total elongation are related but separately measured. Aspect-ratio columns are ratios of dimension columns (shipped by authors). Row filter: >=2 of 4 targets present.",
+  "notes": "Uniform and total elongation are related but separately measured. Aspect-ratio columns are ratios of dimension columns (shipped by authors). Row filter: >=2 of 4 targets present. Rows come from 20 articles (the dropped column Reference), so a random split puts results of the same study into training and test: split by article (groups.parquet, load_groups() in load.py). ExtraTrees, mean R2 over the 4 targets: random 5-fold 0.60, GroupKFold over articles 0.14.",
   "miner": "m2_materials_chem",
   "verification": {
     "timestamp": "2026-11-26T22:32:56+00:00",

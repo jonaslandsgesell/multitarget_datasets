@@ -24,6 +24,14 @@
     "name",
     "caption"
   ],
+  "groups": {
+    "file": "groups.parquet",
+    "column": "doi",
+    "basis": "structure",
+    "n_groups": 349,
+    "meaning": "journal article the row was text-mined from (source column doi, dropped from X); 349 articles with 1-35 rows each (median 2)",
+    "source_protocol": "The source (Sci. Data 2022, doi 10.1038/s41597-022-01215-7) defines no predictive protocol (t-SNE only)."
+  },
   "size_capped": false,
   "subsample_n_rows": null,
   "subsample_seed": null,
@@ -51,7 +59,7 @@
       "authors": "Pfeiffer, O. P.; Liu, H.; Montanelli, L.; Latypov, M. I.; Sen, F. G.; Hegadekatte, V.; Olivetti, E. A.; Homer, E. R.",
       "year": 2022,
       "arxiv_id": null,
-      "doi": "10.1038/s41597-022-01255-z",
+      "doi": "10.1038/s41597-022-01215-7",
       "url": "https://archive.materialscloud.org/records/jxxnh-d0p49"
     }
   ],
@@ -59,7 +67,7 @@
     "quote": "Property Dataset: ... 4 property-related headers ... 'YS' - Decimal - Yield strength (MPa); 'UTS' - Decimal - Ultimate tensile strength (MPa); 'temper' - String - Temper designation of the alloy; 'elong' - Decimal - Percent elongation",
     "location": "https://archive.materialscloud.org/records/jxxnh-d0p49 README.txt 'Variable Information' (Property Dataset)"
   },
-  "notes": "Features are categorical alloy identifiers (series, AA designation, temper); the composition file is not joined because it has no reliable row key to the property table. Temper is listed among the property headers in the README but is a processing condition, used here as a feature.",
+  "notes": "Features are categorical alloy identifiers (series, AA designation, temper); the composition file is not joined because it has no reliable row key to the property table. Temper is listed among the property headers in the README but is a processing condition, used here as a feature. Rows of the same article share alloys, processing and measurement setup: split by article (groups.parquet, load_groups() in load.py). ExtraTrees, mean R2 over the 3 targets: random 5-fold 0.55, GroupKFold over articles 0.17.",
   "miner": "m2_materials_chem",
   "verification": {
     "timestamp": "2026-11-26T22:33:02+00:00",
@@ -103,7 +111,7 @@
   "audit_note": "Sci. Data 2022 README: property dataset with 'property-related headers' YS, UTS, elong (plus temper, used as a feature) separate from the composition data.",
   "found_via": {
     "route": "paper-first search by m2_materials_chem (ledger source_paper: Pfeiffer et al. 2022 Sci Data); data at https://archive.materialscloud.org/records/jxxnh-d0p49",
-    "paper": "Aluminum alloy compositions and properties extracted from a corpus of scientific manuscripts and US patents (10.1038/s41597-022-01255-z)",
+    "paper": "Aluminum alloy compositions and properties extracted from a corpus of scientific manuscripts and US patents (10.1038/s41597-022-01215-7)",
     "query": null
   },
   "license_verified": {

@@ -38,6 +38,13 @@
   "drop_cols": [
     "Parameter"
   ],
+  "split": {
+    "file": "split.parquet",
+    "column": "split",
+    "protocol": "train = the 190 simulations of 190-elm-samples.csv (rows 1-190), test = the 50 independent test simulations of 50-elm-test-samples.csv (rows 191-240); column file names the source file",
+    "quote": "190-elm-samples.csv : Training input perturbed parameter samples for performing ELM simulations. 50-elm-test-samples.csv : Test input perturbed parameter samples for performing ELM simulations. train_CH-CHA.csv : Contains the five ELM simulation output flux values for 240 samples (190 train + 50 test). [arXiv:2312.02786, Sec. 4.1:] Emulators were developed for five CH4 fluxes at each site using the initial 190 simulations and then evaluated by comparing the emulator-predicted fluxes with the ELM-simulated counterparts from 50 independent test simulations at each site.",
+    "location": "https://zenodo.org/records/12738074 (record description; gpr-fit-new.py uses the first 190 rows as train, the last 50 as test); https://arxiv.org/abs/2312.02786, Sec. 4.1"
+  },
   "size_capped": false,
   "subsample_n_rows": null,
   "subsample_seed": null,
@@ -83,7 +90,7 @@
     "quote": "190-elm-samples.csv : Training input perturbed parameter samples for performing ELM simulations. 50-elm-test-samples.csv : Test input perturbed parameter samples for performing ELM simulations. train_CH-CHA.csv : Contains the five ELM simulation output flux values for 240 samples (190 train + 50 test). [gpr-fit-new.py:] This file contains training and test output ELM values for 5 different fluxes in 5 columns: Emission, Production, Diffusion, Ebullition, and Aerenchyma. [arXiv:2312.02786, Sec. 3.3:] Five model output variables are considered for sensitivity analysis: CH4 emission, CH4 production, diffusive surface CH4 flux, ebullition surface CH4 flux, and aerenchyma surface CH4 flux. The values of these fluxes are averaged for 2001-2020. [Sec. 4.1:] Emulators were developed for five CH4 fluxes at each site using the initial 190 simulations and then evaluated by comparing the emulator-predicted fluxes with the ELM-simulated counterparts from 50 independent test simulations at each site.",
     "location": "https://zenodo.org/records/12738074 (record description and gpr-fit-new.py comments); https://arxiv.org/abs/2312.02786 (Sec. 3.3 Numerical Experiment Design, Sec. 4.1)"
   },
-  "notes": "Authors' ELM simulations at the CH-CHA FLUXNET-CH4 site; physical parameter values (190-elm-samples / 50-elm-test-samples) rather than the unit LHS files. PR/EB correlated 0.95 in log space.",
+  "notes": "Authors' ELM simulations at the CH-CHA FLUXNET-CH4 site; physical parameter values (190-elm-samples / 50-elm-test-samples) rather than the unit LHS files. PR/EB correlated 0.95 in log space. The authors' 190 train / 50 test files are in split.parquet (columns file, split; load_split() in load.py); ExtraTrees, mean R2 over the five targets: random 5-fold 0.75, train -> test 0.74.",
   "miner": "m8_leads_followup",
   "found_via": {
     "route": "Zenodo API search 'sensitivity analysis training dataset electromechanics' (snowball from GPE-training-set datasets)",

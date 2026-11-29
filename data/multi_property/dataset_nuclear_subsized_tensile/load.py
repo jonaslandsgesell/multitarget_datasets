@@ -15,6 +15,7 @@ import numpy as np
 import pandas as pd
 
 import re
+import sys
 
 # --- resilient downloads (added for reproducibility): retries with backoff on timeouts/5xx, and CRAN current<->Archive fallback ---
 import time as _time
@@ -109,7 +110,8 @@ def _make_Y(df):
 
 
 def _build(paths):
-    d = pd.read_excel(paths["Tensile_Properties_of_Sub-sized_Specimens.xlsx"], sheet_name="Tensile Data", header=1)
+    xlsx = paths["Tensile_Properties_of_Sub-sized_Specimens.xlsx"]
+    d = pd.read_excel(xlsx, sheet_name="Tensile Data", header=1)
     d.columns = [str(c).strip() for c in d.columns]
     for c in TARGET_COLS:
         d[c] = pd.to_numeric(d[c], errors="coerce")
@@ -121,16 +123,22 @@ def _build(paths):
             X[c] = num.astype(float)
         else:
             X[c] = X[c].astype("string")
-    return X, _make_Y(d)
+    # groups: the source article of each row ("Reference" = ID into the sheet "References"); not a feature
+    refs = pd.read_excel(xlsx, sheet_name="References")
+    refs = dict(zip(refs["ID"].astype(int), refs["Reference"].astype(str).str.strip()))
+    groups = pd.DataFrame({"reference_id": d["Reference"].astype(int).to_numpy()})
+    groups["reference"] = groups["reference_id"].map(refs).astype("string")
+    return X, _make_Y(d), groups
 
 
 def download_and_build():
     paths = _fetch()
-    X, Y = _build(paths)
+    X, Y, groups = _build(paths)
     X = X.reset_index(drop=True)
     Y = Y.reset_index(drop=True)
     X.to_parquet(HERE / "X.parquet", index=False)
     Y.to_parquet(HERE / "Y.parquet", index=False)
+    groups.to_parquet(HERE / "groups.parquet", index=False)  # row-aligned with X and Y (same filter, no subsample)
     return X, Y
 
 
@@ -138,8 +146,15 @@ def load():
     return pd.read_parquet(HERE / "X.parquet"), pd.read_parquet(HERE / "Y.parquet")
 
 
+def load_groups():
+    """Columns reference_id (source article, ID of the sheet 'References') and reference (citation); same row order as X and Y."""
+    return pd.read_parquet(HERE / "groups.parquet")
+
+
 if __name__ == "__main__":
-    if (HERE / "X.parquet").exists() and (HERE / "Y.parquet").exists():
+    if "--build" in sys.argv:
+        X, Y = download_and_build()
+    elif (HERE / "X.parquet").exists() and (HERE / "Y.parquet").exists():
         X, Y = load()
     else:
         X, Y = download_and_build()

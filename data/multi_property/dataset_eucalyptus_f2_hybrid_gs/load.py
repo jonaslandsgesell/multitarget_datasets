@@ -97,7 +97,11 @@ def build(paths):
     site = pd.get_dummies(p["tph"].astype(str), prefix="tph").astype("int8")
     M = G.loc[p["id"].astype(int).to_numpy()].reset_index(drop=True).astype("int8")
     X = pd.concat([site, p[["age"]].astype(float), M], axis=1)
-    return X, p[TARGET_COLS]
+    # groups: full-sib family of each tree (pedigree columns of the phenotype file), trial and block; not features
+    groups = pd.DataFrame({"family": p["family"].astype(str), "male": p["male"].astype(int), "female": p["female"].astype(int),
+                           "trial": p["tph"].astype(str), "block": p["block"].astype(str)})
+    groups[["family", "trial", "block"]] = groups[["family", "trial", "block"]].astype("string")
+    return X, p[TARGET_COLS], groups
 
 
 def download_and_build():
@@ -109,21 +113,23 @@ def download_and_build():
             _fetch(url, p)
         paths[fn] = p
         shas[url] = _sha256(p)
-    X, Yr = build(paths)
+    X, Yr, groups = build(paths)
     Yr = Yr[TARGET_COLS].apply(pd.to_numeric, errors="coerce").astype(float)
     keep = Yr.notna().any(axis=1).to_numpy()
-    X, Yr = X.loc[keep], Yr.loc[keep]
+    X, Yr, groups = X.loc[keep], Yr.loc[keep], groups.loc[keep]
     n_obs = len(X)
     capped = n_obs > 100000
     if capped:
         idx = np.sort(np.random.default_rng(0).choice(n_obs, 100000, replace=False))
-        X, Yr = X.iloc[idx], Yr.iloc[idx]
+        X, Yr, groups = X.iloc[idx], Yr.iloc[idx], groups.iloc[idx]
     X = X.reset_index(drop=True)
     Y = Yr.reset_index(drop=True)
+    groups = groups.reset_index(drop=True)
     Y.columns = [f"target_{i}" for i in range(Y.shape[1])]
     X.columns = [str(c) for c in X.columns]
     X.to_parquet(HERE / "X.parquet", index=False)
     Y.to_parquet(HERE / "Y.parquet", index=False)
+    groups.to_parquet(HERE / "groups.parquet", index=False)  # row-aligned with X and Y
     info = {"n_observations": n_obs, "size_capped": capped, "sha256": shas,
             "feature_cols": list(X.columns), "target_cols": TARGET_COLS, "drop_cols": DROP_COLS}
     return X, Y, info
@@ -131,6 +137,11 @@ def download_and_build():
 
 def load():
     return pd.read_parquet(HERE / "X.parquet"), pd.read_parquet(HERE / "Y.parquet")
+
+
+def load_groups():
+    """Columns family (full-sib family), male, female (parent ids), trial (tph), block; same row order as X and Y."""
+    return pd.read_parquet(HERE / "groups.parquet")
 
 
 if __name__ == "__main__":

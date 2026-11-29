@@ -389,6 +389,13 @@
     "TIMESTAMP",
     "WAP columns detected in < 30 scans (see parse_steps)"
   ],
+  "split": {
+    "file": "split.parquet",
+    "column": "split",
+    "protocol": "train = trainingData.csv (19937 rows, rows 1-19937), test = validationData.csv (1111 rows, rows 19938-21048); the creators call the second file validation/test, it is stored as test (held-out set; tune on train only); column file names the source csv",
+    "quote": "The database consists of 19937 training/reference records (trainingData.csv file) and 1111 validation/test records (validationData.csv file).",
+    "location": "https://archive.ics.uci.edu/dataset/310/ujiindoorloc (Dataset information); Torres-Sospedra et al. 2014, IPIN"
+  },
   "size_capped": false,
   "subsample_n_rows": null,
   "subsample_seed": null,
@@ -433,7 +440,7 @@
     "quote": "Automatic user localization consists of estimating the position of the user (latitude, longitude and altitude) by using an electronic device ... Attribute 521 (Longitude): Longitude. ... Attribute 522 (Latitude): Latitude. ... Attribute 523 (Floor): Altitude in floors inside the building.",
     "location": "https://archive.ics.uci.edu/dataset/310/ujiindoorloc (Dataset information / Variable information)"
   },
-  "notes": "Creators define the position (longitude, latitude, floor/building) as the output; the integer floor and building IDs are categorical and were dropped, keeping the two continuous coordinates. Used as 'indoor loc' MTR set in Messoudi et al. 2021. Near-empty WAP columns removed: with <=11 detections a column can be spuriously collinear with the targets (WAP291 is seen at only 2 distinct positions).",
+  "notes": "Creators define the position (longitude, latitude, floor/building) as the output; the integer floor and building IDs are categorical and were dropped, keeping the two continuous coordinates. Used as 'indoor loc' MTR set in Messoudi et al. 2021. Near-empty WAP columns removed: with <=11 detections a column can be spuriously collinear with the targets (WAP291 is seen at only 2 distinct positions). The creators' training / validation files are in split.parquet (columns file, split; validationData.csv stored as test; load_split() in load.py); the WAP filter (>= 30 detections) counts both files. ExtraTrees, mean R2 over the two coordinates on 4000 rows: random 5-fold 0.98, train -> test 0.96.",
   "miner": "m5_prob_mogp",
   "verification": {
     "timestamp": "2026-11-26T22:34:35+00:00",

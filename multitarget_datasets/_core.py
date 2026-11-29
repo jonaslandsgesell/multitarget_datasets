@@ -108,6 +108,35 @@ def load(name: str) -> tuple[pd.DataFrame, pd.DataFrame]:
     return read_xy(_folder(name))
 
 
+def _row_aligned(name: str, kind: str) -> pd.DataFrame | None:
+    folder = _folder(name)
+    desc = info(name).get(kind)
+    if not desc:
+        return None
+    d = xy_dir(folder) or folder
+    p = d / desc.get("file", f"{kind}.parquet")
+    if not p.exists():
+        read_xy(folder)  # recipe-only: builds X, Y and the split / groups file into the cache
+        p = (xy_dir(folder) or folder) / desc.get("file", f"{kind}.parquet")
+    return pd.read_parquet(p)
+
+
+def load_split(name: str) -> pd.DataFrame | None:
+    """Fixed split prescribed by the data creators (row-aligned with load(name)), or None if the dataset has none.
+
+    Column info(name)['split']['column'] holds the assignment (train / validation / test, or a fold number);
+    info(name)['split'] gives the protocol and the source's quote."""
+    return _row_aligned(name, "split")
+
+
+def load_groups(name: str) -> pd.DataFrame | None:
+    """Group labels for a grouped split (row-aligned with load(name)), or None if the dataset has none.
+
+    Column info(name)['groups']['column'] is the group id (e.g. subject, site, article); rows of one group should
+    not be split between training and test. info(name)['groups']['meaning'] says what a group is."""
+    return _row_aligned(name, "groups")
+
+
 def _stats(X: pd.DataFrame, Y: pd.DataFrame) -> dict:
     Xn = X.apply(pd.to_numeric, errors="coerce")
     num = Xn.notna().any(axis=0)

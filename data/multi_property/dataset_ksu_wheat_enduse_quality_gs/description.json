@@ -41395,6 +41395,15 @@
     "Pedigree",
     "BakeScore (categorical visual score)"
   ],
+  "groups": {
+    "file": "groups.parquet",
+    "column": "line",
+    "basis": "source",
+    "n_groups": 324,
+    "meaning": "breeding line of the plot (source column Selection, the genotype join key; each line has its own marker profile, so all trials of a line have identical markers); 324 lines with 1-8 rows each (median 1, 116 lines in more than one trial); columns year, location and expt give the trial (3 years, 13 locations, 30 experiments)",
+    "quote": "Cross\u2010validation was performed on all entries across years with 20% randomly masked as the validation population; this process was repeated 100 times.",
+    "location": "Zhang-Biehn et al. 2021, Plant Genome, PMC12807266 (entries = breeding lines, modelled as line BLUPs, so a masked line is held out entirely; the paper also uses forward prediction 2015-2016 -> 2017, not stored here)"
+  },
   "size_capped": false,
   "subsample_n_rows": null,
   "subsample_seed": null,
@@ -41442,7 +41451,7 @@
     "location": "https://doaj.org/article/8d682625ddfb428aa4b0f48794aad3c2 (Abstract) | https://zenodo.org/records/7067356 (Readme.xlsx)",
     "verbatim": false
   },
-  "notes": "Plot/trial-level rows (line x location x year); lines repeat across trials (group by marker profile for splits). Traits measured on subsets (e.g. TestWt ~47%, bake traits ~78%). A few implausible values in source (TestWt=0, MixoMT=63) left as published.",
+  "notes": "Plot/trial-level rows (line x location x year); lines repeat across trials (group by marker profile for splits). Traits measured on subsets (e.g. TestWt ~47%, bake traits ~78%). A few implausible values in source (TestWt=0, MixoMT=63) left as published. Split by line (groups.parquet, load_groups() in load.py) so that no marker profile is in training and test.",
   "found_via": {
     "route": "Zenodo API search (Dryad mirror)",
     "paper": "Zhang-Biehn et al. 2021, Accelerating wheat breeding for end-use quality through association mapping and multivariate genomic prediction, Plant Genome doi:10.1002/tpg2.20164",

@@ -2031,6 +2031,14 @@
     "Carea (=Cmass*LMA/100)",
     "Narea (=Nmass*LMA/100)"
   ],
+  "groups": {
+    "file": "groups.parquet",
+    "column": "species",
+    "basis": "structure",
+    "n_groups": 11,
+    "meaning": "tree species code of the source column species (ACNE, ACRU, BEPA, PIBA, PIRE, PIST, QUAL, QUEL, QUMA, QURU, TIAM; 17-37 rows each). Species is the honest grouping: the targets are largely species traits, rows of one tree (several litter samples, column number) and of one plot (mostly single-species plots) share them. Extra columns: individual (tree id plot_individual_species, 86 trees, 1-30 rows each) and plot (source plot id, 31 plots, 1-193 rows; one plot holds 193 rows of 10 species), for a weaker grouped split",
+    "source_protocol": "The source stratifies by species instead ('calibration (75%) and validation (25%) datasets, stratified such that the proportions of each species were identical in each dataset'; bioRxiv 10.1101/2023.11.27.568939), i.e. every species is in both sets."
+  },
   "size_capped": false,
   "subsample_n_rows": null,
   "subsample_seed": null,
@@ -2074,7 +2082,7 @@
     "quote": "'Here, we develop and evaluate the performance of partial least-squares regression (PLSR) models that use reflectance spectra of intact or ground leaves to estimate leaf litter traits, including carbon and nitrogen concentration, carbon fractions, and leaf mass per area (LMA).' README: 'The spectra and trait data together have been used to calibrate and validate a set of partial least-squares regression models used for predicting traits from spectra'.",
     "location": "https://zenodo.org/records/11074956 description + README.md"
   },
-  "notes": "Intact-litter spectra used as X (the same samples measured ground are a second modality of the same dataset, not included). 11 temperate tree species; species-structured data. recalcitrant/Carea/Narea dropped as exact deterministic functions of kept targets.",
+  "notes": "Intact-litter spectra used as X (the same samples measured ground are a second modality of the same dataset, not included). 11 temperate tree species; species-structured data. recalcitrant/Carea/Narea dropped as exact deterministic functions of kept targets. For prediction on unseen species split by species (groups.parquet, load_groups() in load.py; also individual and plot ids). ExtraTrees, mean R2 over the 5 targets: random 5-fold 0.65, GroupKFold over species 0.19 (over trees 0.53, over plots 0.42).",
   "found_via": {
     "route": "Zenodo API search (Dryad mirror)",
     "paper": "Kothari, Hobbie & Cavender-Bares 2024, Rapid estimates of leaf litter chemistry using reflectance spectroscopy, Can. J. For. Res. doi:10.1139/cjfr-2023-0280 (preprint doi:10.1101/2023.11.27.568939)",

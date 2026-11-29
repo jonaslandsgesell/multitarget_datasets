@@ -9,6 +9,14 @@ LICENSE.txt       the source's licence statement, copied word for word
 X.parquet         features (original column names)            -- not committed for recipe-only datasets
 Y.parquet         targets as target_0..target_{d-1} (float)    -- not committed for recipe-only datasets
 ```
+Optional, written by the same `download_and_build()` and **row-aligned** with X and Y (same row filter and subsample):
+`split.parquet` when the source prescribes a split (field `split` in description.json: file, column, protocol, quote,
+location; `load_split()` in load.py), `groups.parquet` when rows cluster by a group that is a column of the source
+(subject, site, family, article, ...; field `groups`: file, column, basis, n_groups, meaning; `load_groups()` in load.py).
+`basis: source` only if the source or a paper on this data splits by that group (add `quote` verbatim + `location`);
+otherwise `basis: structure` with `source_protocol` (what the source does instead). Do not invent groups (e.g. spatial
+blocks) that are not in the source; describe such structure in `notes`. Examples: `dataset_uci_gas_turbine_co_nox`
+(split), `dataset_nh3_h2_combustion_jsr` (split and groups). Layout: README, "Layout of the parquets".
 
 ## Before you start: does the dataset qualify?
 

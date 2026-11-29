@@ -124,6 +124,15 @@
     "oks-11",
     "oks-12"
   ],
+  "groups": {
+    "file": "groups.parquet",
+    "column": "participant",
+    "basis": "source",
+    "n_groups": 18,
+    "meaning": "participant id from the source column 'participant' (18 participants, 56 participant-days each); column window (1-4) numbers the participant's biweekly clinical assessment windows (72 windows of 14 days, from 'clinical-timestamp'), columns clinical_date and date give the assessment date and the day of the row",
+    "quote": "Leave-one-person-out cross-validation: The dataset was divided by participant folds, and models were iteratively trained on all but one participant, testing on the heldout unseen individual.",
+    "location": "arXiv:2608.23531, validation setups and Sec. B 'Leave-one-person-out cross-validation' (the paper also uses leave-one-week-out cross-validation, not stored here)"
+  },
   "size_capped": false,
   "subsample_n_rows": null,
   "subsample_seed": null,
@@ -178,7 +187,7 @@
     "quote": "Five clinical outcomes were assessed every two weeks: the Social Isolation Scale, Oxford Hip Score, Oxford Knee Score, Timed Up and Go test, and 30-second Chair Stand test.",
     "location": "arXiv:2608.23531 abstract; data at https://zenodo.org/records/17943110"
   },
-  "notes": "1008 participant-day instances from 18 older adults monitored for up to 8 weeks after lower-limb fracture or hip replacement, using wearable sensors (accelerometer, heart rate, GPS, sleep, step count). Clinical assessments were collected biweekly and assigned to preceding 14-day windows of sensor data. All 5 targets are whole-number scores (integer counts or Likert sums); TUG is in seconds. 14 TUG=0 entries from participant 9 converted to NaN. All 1008 rows have values for 4/5 targets; 994/1008 (98.6%) have all 5 targets. The same clinical score repeats within each 14-day assessment window for a participant. Features are imputed: 'For days with missing sensor recordings for a participant, the corresponding sensor values were imputed using the mean of that participant's other days within the same week and biweekly clinical assessment period' (Zenodo 17943110 description); the imputation was done at the sensor level before feature extraction.",
+  "notes": "1008 participant-day instances from 18 older adults monitored for up to 8 weeks after lower-limb fracture or hip replacement, using wearable sensors (accelerometer, heart rate, GPS, sleep, step count). Clinical assessments were collected biweekly and assigned to preceding 14-day windows of sensor data. All 5 targets are whole-number scores (integer counts or Likert sums); TUG is in seconds. 14 TUG=0 entries from participant 9 converted to NaN. All 1008 rows have values for 4/5 targets; 994/1008 (98.6%) have all 5 targets. The same clinical score repeats within each 14-day assessment window for a participant. Features are imputed: 'For days with missing sensor recordings for a participant, the corresponding sensor values were imputed using the mean of that participant's other days within the same week and biweekly clinical assessment period' (Zenodo 17943110 description); the imputation was done at the sensor level before feature extraction. Split by participant (groups.parquet, load_groups() in load.py; the column window gives the 14-day assessment windows): ExtraTrees, mean R2 over the five targets on the 994 rows with all targets, random 5-fold 0.76, GroupKFold over participants -0.06.",
   "found_via": {
     "route": "arXiv search 'multi-output regression' -> arXiv:2608.23531 (Ray et al. 2026) -> Zenodo record 17943110",
     "paper": "Ray, Mishra, Abedi, Chu, Ahmad & Khan (2026) 'Predicting Multiple Clinical Outcomes Related to Functional Recovery and Social Isolation Among Older Adults After Lower-Limb Fracture or Hip Replacement', arXiv:2608.23531",

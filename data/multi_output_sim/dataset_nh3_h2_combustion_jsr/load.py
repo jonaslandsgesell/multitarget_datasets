@@ -172,7 +172,9 @@ def parse(paths):
     X = df[["mechanism_id", "X_H2_fuel", "phi", "T0_K", "P_bar"]]
     drop = ["run_id", "condition_id", "interpolation_split", "H2_extrapolation_role", "pressure_extrapolation_role",
             "status", "tau_s", "NOx_ppm", "error", "runtime_s"]
-    return X, df[TARGET_COLS], drop
+    # not inputs: condition_id groups the 3 mechanism rows of one condition, the role columns are the authors' splits
+    side = df[["condition_id", "interpolation_split", "H2_extrapolation_role", "pressure_extrapolation_role"]]
+    return X, df[TARGET_COLS], drop, side
 
 
 META = {
@@ -198,16 +200,22 @@ META = {
 
 def download_and_build():
     paths = _fetch(URLS)
-    X, Yo, drop_cols = parse(paths)
+    X, Yo, drop_cols, side = parse(paths)
     Yo = Yo[TARGET_COLS].apply(pd.to_numeric, errors="coerce").astype(float)
     keep = Yo.notna().any(axis=1).to_numpy()
     X = X.loc[keep].reset_index(drop=True)
     Yo = Yo.loc[keep].reset_index(drop=True)
-    n_obs = len(Yo)
+    side = side.loc[keep].reset_index(drop=True)
+    n_obs = len(Yo)  # 45,000 rows, below the cap
     if n_obs > CAP:
         idx = np.sort(np.random.default_rng(0).choice(n_obs, CAP, replace=False))
         X = X.iloc[idx].reset_index(drop=True)
         Yo = Yo.iloc[idx].reset_index(drop=True)
+        side = side.iloc[idx].reset_index(drop=True)
+    # row-aligned with X and Y
+    side[["condition_id"]].to_parquet(HERE / "groups.parquet", index=False)
+    side.drop(columns="condition_id").rename(columns={"interpolation_split": "split"}).to_parquet(
+        HERE / "split.parquet", index=False)
     Y = Yo.copy()
     Y.columns = [f"target_{i}" for i in range(Y.shape[1])]
     X.columns = [str(c) for c in X.columns]
@@ -219,6 +227,18 @@ def download_and_build():
 
 def load():
     return pd.read_parquet(HERE / "X.parquet"), pd.read_parquet(HERE / "Y.parquet")
+
+
+def load_groups():
+    """Column condition_id (3 rows per condition, one per mechanism); same row order as X and Y."""
+    return pd.read_parquet(HERE / "groups.parquet")
+
+
+def load_split():
+    """Columns split (the authors' interpolation_split: train / validation / test), H2_extrapolation_role
+    (H2_in_domain / H2_OOD_test), pressure_extrapolation_role (P_train_1_20 / P_bridge_20_30 / P_OOD_test_30_40);
+    constant within condition_id; same row order as X and Y."""
+    return pd.read_parquet(HERE / "split.parquet")
 
 
 if __name__ == "__main__":
