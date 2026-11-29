@@ -1956,9 +1956,9 @@
       "Phosphorus"
     ],
     "decision": "small_effect",
-    "kci_p": 0.0259236429419327,
+    "kci_p": 0.02592364294419991,
     "holm_p": 1.0,
-    "residual_dcor": 0.1437063582352563,
+    "residual_dcor": 0.14370635819420838,
     "scale_ratio": 51.76962165360325,
     "n_curation": 329,
     "thresholds": {

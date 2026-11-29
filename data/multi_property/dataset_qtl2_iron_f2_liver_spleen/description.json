@@ -185,9 +185,9 @@
       "spleen"
     ],
     "decision": "selected",
-    "kci_p": 0.0248025891140606,
+    "kci_p": 0.02480258911405997,
     "holm_p": 1.0,
-    "residual_dcor": 0.2972559402953685,
+    "residual_dcor": 0.29725594029536884,
     "scale_ratio": 4.402022397561557,
     "n_curation": 57,
     "thresholds": {

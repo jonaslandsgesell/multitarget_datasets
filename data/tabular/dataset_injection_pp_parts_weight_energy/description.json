@@ -123,7 +123,7 @@
       "energy"
     ],
     "decision": "kci_not_significant",
-    "kci_p": 0.2165781929992501,
+    "kci_p": 0.21657819299925085,
     "holm_p": 1.0,
     "residual_dcor": null,
     "scale_ratio": 42.06173632574013,

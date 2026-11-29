@@ -120,10 +120,10 @@
       "Split Tensile Strength (MPa)"
     ],
     "decision": "kci_not_significant",
-    "kci_p": 0.1321695633060873,
+    "kci_p": 0.1321695633060863,
     "holm_p": 1.0,
     "residual_dcor": null,
-    "scale_ratio": 24.43382357352433,
+    "scale_ratio": 24.433823573524332,
     "n_curation": 22,
     "thresholds": {
       "alpha": 0.05,

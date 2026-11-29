@@ -113,9 +113,9 @@
       "out:Heating eui"
     ],
     "decision": "small_effect",
-    "kci_p": 2.2029389423749987e-10,
-    "holm_p": 2.2249683317987493e-08,
-    "residual_dcor": 0.0887484005522379,
+    "kci_p": 2.202938942374999e-10,
+    "holm_p": 2.224968331798749e-08,
+    "residual_dcor": 0.08874840055223793,
     "scale_ratio": 5.512753680435676,
     "n_curation": 1000,
     "thresholds": {

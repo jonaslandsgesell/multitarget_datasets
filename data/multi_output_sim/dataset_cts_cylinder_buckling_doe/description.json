@@ -121,10 +121,10 @@
       "Pcr"
     ],
     "decision": "scale_ratio",
-    "kci_p": 0.0023085350970978,
-    "holm_p": 0.1823742726707286,
-    "residual_dcor": 0.3275987771428052,
-    "scale_ratio": 10653.821058684529,
+    "kci_p": 0.0023085350971032703,
+    "holm_p": 0.18237427267115836,
+    "residual_dcor": 0.3160903045750103,
+    "scale_ratio": 10653.821058684527,
     "n_curation": 400,
     "thresholds": {
       "alpha": 0.05,

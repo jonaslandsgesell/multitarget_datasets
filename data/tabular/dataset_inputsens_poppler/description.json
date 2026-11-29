@@ -132,9 +132,9 @@
       "time"
     ],
     "decision": "scale_ratio",
-    "kci_p": 0.0332862000674236,
+    "kci_p": 0.033286200066596106,
     "holm_p": 1.0,
-    "residual_dcor": 0.3214963026250089,
+    "residual_dcor": 0.3306817435916422,
     "scale_ratio": 1097340.755715153,
     "n_curation": 1000,
     "thresholds": {

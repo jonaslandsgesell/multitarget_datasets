@@ -219,9 +219,9 @@
       "NASI2_48H__0"
     ],
     "decision": "selected",
-    "kci_p": 9.422585633966919e-08,
+    "kci_p": 9.422585633966918e-08,
     "holm_p": 9.328359777627249e-06,
-    "residual_dcor": 0.3643952529111759,
+    "residual_dcor": 0.36439535658188693,
     "scale_ratio": 148.48357304425366,
     "n_curation": 1000,
     "thresholds": {

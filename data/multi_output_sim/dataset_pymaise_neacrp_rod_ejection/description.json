@@ -131,8 +131,8 @@
     ],
     "decision": "small_effect",
     "kci_p": 3.2518020590899255e-05,
-    "holm_p": 0.0030566939355445,
-    "residual_dcor": 0.142617692786818,
+    "holm_p": 0.00305669393554453,
+    "residual_dcor": 0.15014634103344868,
     "scale_ratio": 1106.6466449270156,
     "n_curation": 400,
     "thresholds": {

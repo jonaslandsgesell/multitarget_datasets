@@ -378,10 +378,10 @@
       "X4.Hydroxybutyl"
     ],
     "decision": "kci_not_significant",
-    "kci_p": 0.2747570959423706,
+    "kci_p": 0.27475709594229913,
     "holm_p": 1.0,
     "residual_dcor": null,
-    "scale_ratio": 60.07571247560645,
+    "scale_ratio": 60.075712475606444,
     "n_curation": 32,
     "thresholds": {
       "alpha": 0.05,

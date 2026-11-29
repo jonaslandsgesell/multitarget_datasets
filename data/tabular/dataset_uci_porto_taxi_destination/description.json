@@ -139,8 +139,8 @@
     ],
     "decision": "selected",
     "kci_p": 1.63202784619898e-14,
-    "holm_p": 1.7136292385089293e-12,
-    "residual_dcor": 0.2746138802453207,
+    "holm_p": 1.7136292385089291e-12,
+    "residual_dcor": 0.28032609715762447,
     "scale_ratio": 1.1274339688220174,
     "n_curation": 1000,
     "thresholds": {

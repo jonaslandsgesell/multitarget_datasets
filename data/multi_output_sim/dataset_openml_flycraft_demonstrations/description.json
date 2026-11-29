@@ -136,7 +136,7 @@
       "action_nz"
     ],
     "decision": "kci_not_significant",
-    "kci_p": 0.0767354785451517,
+    "kci_p": 0.07673547854487162,
     "holm_p": 1.0,
     "residual_dcor": null,
     "scale_ratio": 14.801011110092292,

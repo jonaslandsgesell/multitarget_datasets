@@ -155,9 +155,9 @@
       "terminal_extension_both"
     ],
     "decision": "small_effect",
-    "kci_p": 0.0334444744760791,
+    "kci_p": 0.03344447447637389,
     "holm_p": 1.0,
-    "residual_dcor": 0.0329483923459112,
+    "residual_dcor": 0.03974762186253525,
     "scale_ratio": 1.1912162365266818,
     "n_curation": 583,
     "thresholds": {

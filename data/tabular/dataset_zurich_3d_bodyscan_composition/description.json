@@ -151,7 +151,7 @@
       "visceral.adipose.tissue.value"
     ],
     "decision": "kci_not_significant",
-    "kci_p": 0.3083726765591017,
+    "kci_p": 0.3083726765591087,
     "holm_p": 1.0,
     "residual_dcor": null,
     "scale_ratio": 3.976971045391959,

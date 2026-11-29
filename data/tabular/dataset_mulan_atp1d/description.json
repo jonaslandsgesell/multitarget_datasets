@@ -554,9 +554,9 @@
       "LBL_ALLminp0_fut_001"
     ],
     "decision": "selected",
-    "kci_p": 0.0398248834679278,
+    "kci_p": 0.03982488346803814,
     "holm_p": 1.0,
-    "residual_dcor": 0.445078184236108,
+    "residual_dcor": 0.4450781842360088,
     "scale_ratio": 2.5253228102502243,
     "n_curation": 67,
     "thresholds": {

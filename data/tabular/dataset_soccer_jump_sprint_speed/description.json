@@ -115,10 +115,10 @@
       "Speed 50m"
     ],
     "decision": "kci_not_significant",
-    "kci_p": 0.1290835302947601,
+    "kci_p": 0.12908353029486452,
     "holm_p": 1.0,
     "residual_dcor": null,
-    "scale_ratio": 1.5732377266414663,
+    "scale_ratio": 1.5732377266414665,
     "n_curation": 40,
     "thresholds": {
       "alpha": 0.05,

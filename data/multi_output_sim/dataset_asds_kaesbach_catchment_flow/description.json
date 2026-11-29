@@ -179,7 +179,7 @@
     "url": "https://hess.copernicus.org/articles/23/3787/2019/ (article and supplement title page)",
     "retrieved": "2026-11-27"
   },
-  "has_conditional_multitarget_dependence": false,
+  "has_conditional_multitarget_dependence": true,
   "kci_screen": {
     "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
     "target_dim": 2,
@@ -187,10 +187,10 @@
       "flooding",
       "discharge_gauge_C"
     ],
-    "decision": "small_effect",
+    "decision": "selected",
     "kci_p": 0.0,
     "holm_p": 0.0,
-    "residual_dcor": 0.1982619564261454,
+    "residual_dcor": 0.21209462616032596,
     "scale_ratio": 1.0624869752592587,
     "n_curation": 1000,
     "thresholds": {

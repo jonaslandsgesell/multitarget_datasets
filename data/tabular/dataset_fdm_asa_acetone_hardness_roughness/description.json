@@ -107,7 +107,7 @@
       "surface_roughness_(micrometer)"
     ],
     "decision": "kci_not_significant",
-    "kci_p": 0.4394166434552881,
+    "kci_p": 0.4394166434552521,
     "holm_p": 1.0,
     "residual_dcor": null,
     "scale_ratio": 2.72284741132732,

@@ -135,7 +135,7 @@
       "FL"
     ],
     "decision": "kci_not_significant",
-    "kci_p": 0.3611828231043904,
+    "kci_p": 0.3611828230984835,
     "holm_p": 1.0,
     "residual_dcor": null,
     "scale_ratio": 2.244269233504636,

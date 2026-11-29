@@ -164,10 +164,10 @@
       "omega"
     ],
     "decision": "kci_not_significant",
-    "kci_p": 0.29666468079924,
+    "kci_p": 0.2966646808008224,
     "holm_p": 1.0,
     "residual_dcor": null,
-    "scale_ratio": 1.5650884842634505,
+    "scale_ratio": 1.5650884842634503,
     "n_curation": 1000,
     "thresholds": {
       "alpha": 0.05,

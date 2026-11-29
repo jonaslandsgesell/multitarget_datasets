@@ -125,7 +125,7 @@
       "I1"
     ],
     "decision": "kci_not_significant",
-    "kci_p": 0.0641198868498791,
+    "kci_p": 0.06411988684988623,
     "holm_p": 1.0,
     "residual_dcor": null,
     "scale_ratio": 24.42112629433821,

@@ -203,7 +203,7 @@
     "url": "https://archive.ics.uci.edu/dataset/437/residential+building+data+set",
     "retrieved": "2026-11-27"
   },
-  "has_conditional_multitarget_dependence": true,
+  "has_conditional_multitarget_dependence": false,
   "kci_screen": {
     "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
     "target_dim": 2,
@@ -211,10 +211,10 @@
       "V-9",
       "V-10"
     ],
-    "decision": "selected",
-    "kci_p": 0.0414185086848707,
+    "decision": "small_effect",
+    "kci_p": 0.04141850868488217,
     "holm_p": 1.0,
-    "residual_dcor": 0.2055657792014059,
+    "residual_dcor": 0.1895327242867431,
     "scale_ratio": 6.705035127434564,
     "n_curation": 74,
     "thresholds": {

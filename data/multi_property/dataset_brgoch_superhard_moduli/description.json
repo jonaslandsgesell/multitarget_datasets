@@ -267,9 +267,9 @@
       "shear_modulus"
     ],
     "decision": "selected",
-    "kci_p": 0.0034691705765542,
-    "holm_p": 0.2636569638181245,
-    "residual_dcor": 0.4841413792763225,
+    "kci_p": 0.0034691705765559355,
+    "holm_p": 0.2636569638182511,
+    "residual_dcor": 0.48414134265754877,
     "scale_ratio": 1.6012071715950051,
     "n_curation": 515,
     "thresholds": {

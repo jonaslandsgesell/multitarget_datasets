@@ -297,7 +297,7 @@
       "rapesPerPop"
     ],
     "decision": "kci_not_significant",
-    "kci_p": 0.4258918092400722,
+    "kci_p": 0.42589180924007486,
     "holm_p": 1.0,
     "residual_dcor": null,
     "scale_ratio": 4.041945315957345,

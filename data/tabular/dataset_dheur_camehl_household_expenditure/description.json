@@ -158,7 +158,7 @@
       "food"
     ],
     "decision": "kci_not_significant",
-    "kci_p": 0.3959316661019822,
+    "kci_p": 0.39593166610132524,
     "holm_p": 1.0,
     "residual_dcor": null,
     "scale_ratio": 9.09484087538549,

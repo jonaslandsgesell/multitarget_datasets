@@ -124,10 +124,10 @@
       "Particle_diameter_(nm)"
     ],
     "decision": "kci_not_significant",
-    "kci_p": 0.1303474935711899,
+    "kci_p": 0.13034749357119424,
     "holm_p": 1.0,
     "residual_dcor": null,
-    "scale_ratio": 4020.71533838896,
+    "scale_ratio": 4020.7153383889595,
     "n_curation": 26,
     "thresholds": {
       "alpha": 0.05,

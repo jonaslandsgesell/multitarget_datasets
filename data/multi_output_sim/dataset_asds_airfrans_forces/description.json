@@ -129,10 +129,10 @@
       "CD"
     ],
     "decision": "small_effect",
-    "kci_p": 6.097690764117481e-05,
-    "holm_p": 0.005609875502988,
-    "residual_dcor": 0.1546213036073571,
-    "scale_ratio": 101.10377622445996,
+    "kci_p": 6.097690764128583e-05,
+    "holm_p": 0.005609875502998296,
+    "residual_dcor": 0.15462130360735712,
+    "scale_ratio": 101.10377622445995,
     "n_curation": 200,
     "thresholds": {
       "alpha": 0.05,

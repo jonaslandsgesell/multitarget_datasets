@@ -2154,9 +2154,9 @@
       "hemicellulose"
     ],
     "decision": "selected",
-    "kci_p": 0.0012125934190425,
-    "holm_p": 0.1018578471995752,
-    "residual_dcor": 0.5394577413804031,
+    "kci_p": 0.0012125934190436727,
+    "holm_p": 0.1018578471996685,
+    "residual_dcor": 0.539457741380486,
     "scale_ratio": 2.139268550833586,
     "n_curation": 63,
     "thresholds": {

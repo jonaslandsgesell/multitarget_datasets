@@ -118,7 +118,7 @@
     "decision": "selected",
     "kci_p": 0.0,
     "holm_p": 0.0,
-    "residual_dcor": 0.8104461704731017,
+    "residual_dcor": 0.8064634417313225,
     "scale_ratio": 1.3378354422218104,
     "n_curation": 1000,
     "thresholds": {

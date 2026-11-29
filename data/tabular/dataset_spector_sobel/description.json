@@ -136,7 +136,7 @@
       "logic_util"
     ],
     "decision": "kci_not_significant",
-    "kci_p": 0.0559164900554743,
+    "kci_p": 0.05591649005533461,
     "holm_p": 1.0,
     "residual_dcor": null,
     "scale_ratio": 5698.460974926684,

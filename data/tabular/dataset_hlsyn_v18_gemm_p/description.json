@@ -150,10 +150,10 @@
       "total-LUT"
     ],
     "decision": "kci_not_significant",
-    "kci_p": 0.1590381521110359,
+    "kci_p": 0.1590381521110118,
     "holm_p": 1.0,
     "residual_dcor": null,
-    "scale_ratio": 1.2754993822887355,
+    "scale_ratio": 1.2754993822887357,
     "n_curation": 147,
     "thresholds": {
       "alpha": 0.05,

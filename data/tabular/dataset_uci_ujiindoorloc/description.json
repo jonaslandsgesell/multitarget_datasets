@@ -497,7 +497,7 @@
       "LATITUDE"
     ],
     "decision": "kci_not_significant",
-    "kci_p": 0.0867838331234428,
+    "kci_p": 0.08678383312341476,
     "holm_p": 1.0,
     "residual_dcor": null,
     "scale_ratio": 1.8401231684176689,

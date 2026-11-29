@@ -192,8 +192,8 @@
       "Ultimate Tensile Strength (MPa)"
     ],
     "decision": "selected",
-    "kci_p": 0.0017128640553545,
-    "holm_p": 0.1404548525390718,
+    "kci_p": 0.001712864055354535,
+    "holm_p": 0.14045485253907186,
     "residual_dcor": 0.771080407898531,
     "scale_ratio": 1.40930130318975,
     "n_curation": 59,

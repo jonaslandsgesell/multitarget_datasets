@@ -166,10 +166,10 @@
       "2ppm_adsorbed"
     ],
     "decision": "selected",
-    "kci_p": 0.0215275986903206,
+    "kci_p": 0.021527598690344707,
     "holm_p": 1.0,
     "residual_dcor": 0.7616317394682012,
-    "scale_ratio": 1.2614485488979703,
+    "scale_ratio": 1.2614485488979705,
     "n_curation": 29,
     "thresholds": {
       "alpha": 0.05,

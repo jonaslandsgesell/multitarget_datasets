@@ -143,7 +143,7 @@
       "LAI"
     ],
     "decision": "kci_not_significant",
-    "kci_p": 0.0515034872946806,
+    "kci_p": 0.05150348729481202,
     "holm_p": 1.0,
     "residual_dcor": null,
     "scale_ratio": 54.87252405794849,

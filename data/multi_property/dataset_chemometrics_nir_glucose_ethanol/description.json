@@ -348,10 +348,10 @@
       "Ethanol"
     ],
     "decision": "kci_not_significant",
-    "kci_p": 0.2113312500777865,
+    "kci_p": 0.21133125007769205,
     "holm_p": 1.0,
     "residual_dcor": null,
-    "scale_ratio": 1.512496185375242,
+    "scale_ratio": 1.5124961853752419,
     "n_curation": 33,
     "thresholds": {
       "alpha": 0.05,

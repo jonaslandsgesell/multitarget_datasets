@@ -336,7 +336,7 @@
       "MALIC (g kg-1)"
     ],
     "decision": "kci_not_significant",
-    "kci_p": 0.6507117294791278,
+    "kci_p": 0.6507117294731649,
     "holm_p": 1.0,
     "residual_dcor": null,
     "scale_ratio": 1.4960998617986758,

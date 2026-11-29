@@ -142,7 +142,7 @@
       "Hardness AVG"
     ],
     "decision": "kci_not_significant",
-    "kci_p": 0.2374051165784537,
+    "kci_p": 0.2374051165784561,
     "holm_p": 1.0,
     "residual_dcor": null,
     "scale_ratio": 7.615266510962989,

@@ -126,7 +126,7 @@
       "hg"
     ],
     "decision": "kci_not_significant",
-    "kci_p": 0.1389033010303721,
+    "kci_p": 0.13890330103036475,
     "holm_p": 1.0,
     "residual_dcor": null,
     "scale_ratio": 2.633315782251512,

@@ -170,10 +170,10 @@
       "etime"
     ],
     "decision": "scale_ratio",
-    "kci_p": 0.0385728834554977,
+    "kci_p": 0.038572883455493145,
     "holm_p": 1.0,
-    "residual_dcor": 0.258541688007915,
-    "scale_ratio": 1802185.84838346,
+    "residual_dcor": 0.25650676750995893,
+    "scale_ratio": 1802185.8483834597,
     "n_curation": 1000,
     "thresholds": {
       "alpha": 0.05,

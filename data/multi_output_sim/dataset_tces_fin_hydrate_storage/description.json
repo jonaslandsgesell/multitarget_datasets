@@ -106,10 +106,10 @@
       "P(W/m)"
     ],
     "decision": "small_effect",
-    "kci_p": 0.0334059840351164,
+    "kci_p": 0.03340598403511663,
     "holm_p": 1.0,
     "residual_dcor": 0.0,
-    "scale_ratio": 1018.7666230959152,
+    "scale_ratio": 1018.7666230959151,
     "n_curation": 64,
     "thresholds": {
       "alpha": 0.05,

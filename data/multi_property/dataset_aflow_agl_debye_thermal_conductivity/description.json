@@ -108,10 +108,10 @@
       "AGL thermal conductivity (300 K) (W m-1\u00a0K-1)"
     ],
     "decision": "selected",
-    "kci_p": 0.0009147114367226,
-    "holm_p": 0.0795798949948675,
+    "kci_p": 0.000914711436722504,
+    "holm_p": 0.07957989499485785,
     "residual_dcor": 0.5553261913062434,
-    "scale_ratio": 18.950181658975477,
+    "scale_ratio": 18.950181658975474,
     "n_curation": 196,
     "thresholds": {
       "alpha": 0.05,

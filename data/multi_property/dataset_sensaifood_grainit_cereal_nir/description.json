@@ -467,7 +467,7 @@
       "Moisture"
     ],
     "decision": "kci_not_significant",
-    "kci_p": 0.2778027405927342,
+    "kci_p": 0.27780274059311805,
     "holm_p": 1.0,
     "residual_dcor": null,
     "scale_ratio": 1.9682705428496872,

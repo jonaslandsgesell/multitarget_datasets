@@ -155,7 +155,7 @@
       "height"
     ],
     "decision": "kci_not_significant",
-    "kci_p": 0.0552060080536754,
+    "kci_p": 0.05520600805365661,
     "holm_p": 1.0,
     "residual_dcor": null,
     "scale_ratio": 2.622913493547769,

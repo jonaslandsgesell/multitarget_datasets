@@ -378,9 +378,9 @@
       "alpha"
     ],
     "decision": "small_effect",
-    "kci_p": 0.0144473366027285,
-    "holm_p": 0.9937025038274522,
-    "residual_dcor": 0.07958907618194,
+    "kci_p": 0.01444733660283437,
+    "holm_p": 0.9937025038272224,
+    "residual_dcor": 0.07958907627673263,
     "scale_ratio": 5.5283442817935455,
     "n_curation": 1000,
     "thresholds": {

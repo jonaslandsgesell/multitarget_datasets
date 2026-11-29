@@ -504,7 +504,7 @@
       "Power2"
     ],
     "decision": "kci_not_significant",
-    "kci_p": 0.1084753449327362,
+    "kci_p": 0.10847534493291455,
     "holm_p": 1.0,
     "residual_dcor": null,
     "scale_ratio": 1.065593467109842,

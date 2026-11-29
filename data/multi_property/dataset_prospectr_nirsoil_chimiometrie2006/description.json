@@ -829,9 +829,9 @@
       "Ciso"
     ],
     "decision": "selected",
-    "kci_p": 0.0010075465002157,
-    "holm_p": 0.0856414525183368,
-    "residual_dcor": 0.7875317225741872,
+    "kci_p": 0.0010075465001985195,
+    "holm_p": 0.08564145251687416,
+    "residual_dcor": 0.7875317225703955,
     "scale_ratio": 1.3463917273838777,
     "n_curation": 116,
     "thresholds": {
