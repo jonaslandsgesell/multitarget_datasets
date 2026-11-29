@@ -106,5 +106,26 @@
     "license": "CC BY 4.0",
     "url": "https://archive.ics.uci.edu/dataset/849/power+consumption+of+tetouan+city",
     "retrieved": "2026-11-27"
+  },
+  "has_conditional_multitarget_dependence": true,
+  "kci_screen": {
+    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "target_dim": 2,
+    "targets": [
+      "Zone 1 Power Consumption",
+      "Zone 2  Power Consumption"
+    ],
+    "decision": "selected",
+    "kci_p": 0.0,
+    "holm_p": 0.0,
+    "residual_dcor": 0.8104461704731017,
+    "scale_ratio": 1.3378354422218104,
+    "n_curation": 1000,
+    "thresholds": {
+      "alpha": 0.05,
+      "effect_min": 0.2,
+      "scale_ratio_max": 500.0
+    },
+    "results_file": "metadata/kci_screen_d2.csv"
   }
 }

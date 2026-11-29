@@ -29,9 +29,17 @@ def _folders() -> dict[str, Path]:
     return {f.name[len("dataset_"):]: f for f in sorted(data_dir().glob("*/dataset_*")) if (f / "description.json").exists()}
 
 
-def list_datasets() -> list[str]:
-    """Slugs of all datasets."""
-    return list(_folders())
+DEPENDENCE_FLAG = "has_conditional_multitarget_dependence"
+
+
+def list_datasets(conditionally_dependent: bool | None = None) -> list[str]:
+    """Slugs of all datasets; conditionally_dependent=True/False keeps only those whose description.json flag
+    `has_conditional_multitarget_dependence` (d=2 KCI screen, see kci_screen.py) has that value."""
+    folders = _folders()
+    if conditionally_dependent is None:
+        return list(folders)
+    return [s for s, f in folders.items()
+            if bool(json.loads((f / "description.json").read_text(encoding="utf-8")).get(DEPENDENCE_FLAG)) == conditionally_dependent]
 
 
 def _folder(name: str) -> Path:
@@ -175,7 +183,8 @@ def show_datasets(stats: bool = True, family: str | None = None, print_table: bo
         r = {"name": slug, "title": d["name"], "family": d["task_family"],
              "license": (d.get("license_verified") or {}).get("license", d.get("license")),
              "redistribution": d.get("redistribution", "full"), "tier": d.get("provenance_tier"),
-             "n": d["n_observations"], "d_x": d["d_x"], "d_y": d["d_y"], "size_capped": d["size_capped"]}
+             "n": d["n_observations"], "d_x": d["d_x"], "d_y": d["d_y"], "size_capped": d["size_capped"],
+             "cond_dep": d.get(DEPENDENCE_FLAG), "split": "split" in d, "groups": "groups" in d}
         if stats:
             s = cached.get(slug)
             if s is None and xy_dir(f) is not None:

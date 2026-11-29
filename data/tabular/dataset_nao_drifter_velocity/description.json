@@ -127,5 +127,26 @@
   },
   "requires": [
     "h5py"
-  ]
+  ],
+  "has_conditional_multitarget_dependence": false,
+  "kci_screen": {
+    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "target_dim": 2,
+    "targets": [
+      "u",
+      "v"
+    ],
+    "decision": "kci_not_significant",
+    "kci_p": 0.152877801867302,
+    "holm_p": 1.0,
+    "residual_dcor": null,
+    "scale_ratio": 1.001635493594953,
+    "n_curation": 1000,
+    "thresholds": {
+      "alpha": 0.05,
+      "effect_min": 0.2,
+      "scale_ratio_max": 500.0
+    },
+    "results_file": "metadata/kci_screen_d2.csv"
+  }
 }

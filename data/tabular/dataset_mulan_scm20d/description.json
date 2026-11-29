@@ -254,5 +254,26 @@
       "content_hash_X": "6bf156e3ee9f41a7",
       "content_hash_Y": "2bcb82ac2dd212b1"
     }
+  },
+  "has_conditional_multitarget_dependence": true,
+  "kci_screen": {
+    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "target_dim": 2,
+    "targets": [
+      "LBL",
+      "MTLp2A"
+    ],
+    "decision": "selected",
+    "kci_p": 0.0,
+    "holm_p": 0.0,
+    "residual_dcor": 0.800117589253299,
+    "scale_ratio": 1.0922888657402727,
+    "n_curation": 1000,
+    "thresholds": {
+      "alpha": 0.05,
+      "effect_min": 0.2,
+      "scale_ratio_max": 500.0
+    },
+    "results_file": "metadata/kci_screen_d2.csv"
   }
 }

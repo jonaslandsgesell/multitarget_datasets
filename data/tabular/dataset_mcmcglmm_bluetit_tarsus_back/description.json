@@ -118,5 +118,26 @@
     "license": "GPL-2.0-or-later",
     "url": "https://cran.r-project.org/web/packages/MCMCglmm/index.html",
     "retrieved": "2026-11-27"
+  },
+  "has_conditional_multitarget_dependence": false,
+  "kci_screen": {
+    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "target_dim": 2,
+    "targets": [
+      "tarsus",
+      "back"
+    ],
+    "decision": "noncontinuous_target",
+    "kci_p": null,
+    "holm_p": 1.0,
+    "residual_dcor": null,
+    "scale_ratio": null,
+    "n_curation": 166,
+    "thresholds": {
+      "alpha": 0.05,
+      "effect_min": 0.2,
+      "scale_ratio_max": 500.0
+    },
+    "results_file": "metadata/kci_screen_d2.csv"
   }
 }

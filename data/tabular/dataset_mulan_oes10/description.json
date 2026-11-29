@@ -493,5 +493,26 @@
       "content_hash_X": "c9fc42fa7cd10a5c",
       "content_hash_Y": "b76f7920cf53f440"
     }
+  },
+  "has_conditional_multitarget_dependence": false,
+  "kci_screen": {
+    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "target_dim": 2,
+    "targets": [
+      "513021_Butchers_and_Meat_Cutters",
+      "292071_Medical_Records_and_Health_Information_Technicians"
+    ],
+    "decision": "kci_not_significant",
+    "kci_p": 0.0877578214228709,
+    "holm_p": 1.0,
+    "residual_dcor": null,
+    "scale_ratio": 1.2713779563482903,
+    "n_curation": 81,
+    "thresholds": {
+      "alpha": 0.05,
+      "effect_min": 0.2,
+      "scale_ratio_max": 500.0
+    },
+    "results_file": "metadata/kci_screen_d2.csv"
   }
 }

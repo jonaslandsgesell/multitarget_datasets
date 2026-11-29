@@ -103,5 +103,26 @@
     "license": "CC-BY-4.0",
     "url": "https://data.mendeley.com/datasets/6c63pj5nf4/1",
     "retrieved": "2026-11-27"
+  },
+  "has_conditional_multitarget_dependence": false,
+  "kci_screen": {
+    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "target_dim": 2,
+    "targets": [
+      "out:eui",
+      "out:Heating eui"
+    ],
+    "decision": "small_effect",
+    "kci_p": 2.2029389423749987e-10,
+    "holm_p": 2.2249683317987493e-08,
+    "residual_dcor": 0.0887484005522379,
+    "scale_ratio": 5.512753680435676,
+    "n_curation": 1000,
+    "thresholds": {
+      "alpha": 0.05,
+      "effect_min": 0.2,
+      "scale_ratio_max": 500.0
+    },
+    "results_file": "metadata/kci_screen_d2.csv"
   }
 }

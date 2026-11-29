@@ -330,5 +330,26 @@
       "content_hash_X": "1f064cb7f751179f",
       "content_hash_Y": "0764fb55124de397"
     }
+  },
+  "has_conditional_multitarget_dependence": true,
+  "kci_screen": {
+    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "target_dim": 2,
+    "targets": [
+      "LOG HLM_CLint (mL/min/kg)",
+      "LOG RLM_CLint (mL/min/kg)"
+    ],
+    "decision": "selected",
+    "kci_p": 0.0,
+    "holm_p": 0.0,
+    "residual_dcor": 0.2504817986227909,
+    "scale_ratio": 1.222275166672148,
+    "n_curation": 486,
+    "thresholds": {
+      "alpha": 0.05,
+      "effect_min": 0.2,
+      "scale_ratio_max": 500.0
+    },
+    "results_file": "metadata/kci_screen_d2.csv"
   }
 }

@@ -114,5 +114,26 @@
     "license": "MIT (repository LICENSE; copyright Aspuru-Guzik group repo)",
     "url": "GitHub",
     "retrieved": "2026-11-27"
+  },
+  "has_conditional_multitarget_dependence": false,
+  "kci_screen": {
+    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "target_dim": 2,
+    "targets": [
+      "Encapsulation_efficiency",
+      "Particle_diameter_(nm)"
+    ],
+    "decision": "kci_not_significant",
+    "kci_p": 0.1303474935711899,
+    "holm_p": 1.0,
+    "residual_dcor": null,
+    "scale_ratio": 4020.71533838896,
+    "n_curation": 26,
+    "thresholds": {
+      "alpha": 0.05,
+      "effect_min": 0.2,
+      "scale_ratio_max": 500.0
+    },
+    "results_file": "metadata/kci_screen_d2.csv"
   }
 }

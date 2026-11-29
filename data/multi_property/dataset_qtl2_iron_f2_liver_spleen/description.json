@@ -175,5 +175,26 @@
     "license": "GPL-3 (package licence; GitHub: LICENSE.md)",
     "url": "GitHub",
     "retrieved": "2026-11-27"
+  },
+  "has_conditional_multitarget_dependence": true,
+  "kci_screen": {
+    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "target_dim": 2,
+    "targets": [
+      "liver",
+      "spleen"
+    ],
+    "decision": "selected",
+    "kci_p": 0.0248025891140606,
+    "holm_p": 1.0,
+    "residual_dcor": 0.2972559402953685,
+    "scale_ratio": 4.402022397561557,
+    "n_curation": 57,
+    "thresholds": {
+      "alpha": 0.05,
+      "effect_min": 0.2,
+      "scale_ratio_max": 500.0
+    },
+    "results_file": "metadata/kci_screen_d2.csv"
   }
 }

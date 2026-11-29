@@ -2986,5 +2986,26 @@
     "license": "cc-by-4.0 (Creative Commons Attribution 4.0 International)",
     "url": "https://zenodo.org/records/13752405",
     "retrieved": "2026-11-27"
+  },
+  "has_conditional_multitarget_dependence": false,
+  "kci_screen": {
+    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "target_dim": 2,
+    "targets": [
+      "Density(gcm-\u00b3)_simulated",
+      "Rg_simulated"
+    ],
+    "decision": "kci_not_significant",
+    "kci_p": 0.1824846837539516,
+    "holm_p": 1.0,
+    "residual_dcor": null,
+    "scale_ratio": 36.48992106514,
+    "n_curation": 28,
+    "thresholds": {
+      "alpha": 0.05,
+      "effect_min": 0.2,
+      "scale_ratio_max": 500.0
+    },
+    "results_file": "metadata/kci_screen_d2.csv"
   }
 }

@@ -122,21 +122,33 @@ identical to the committed ones (recipe-only: to the stored hashes), and `DIFF`/
 The comparison uses `pandas.util.hash_pandas_object`, whose values changed with pandas 3: use pandas >= 3 (as the package requires).
 A few loaders need extra packages, listed in `description.json` -> `requires` (`pip install -e ".[loaders]"` installs them).
 
-## Conditional-dependence screen (standalone KCI)
-Do the targets stay dependent *after conditioning on X*? `multitarget_datasets/kci_screen.py` implements the model-free
-screen of ScoringBench's `multivariate_screening` (kernel conditional-independence test KCI, block chain
-`Y_j ⊥ Y_<j | X`, Bonferroni-combined; residual distance-correlation >= 0.20; scale ratio <= 500; quality gates for
-ordinal targets, feature leakage and redundant targets; Holm recorded) **without any ScoringBench dependency**.
+## Conditional-dependence screen (KCI) and the flag `has_conditional_multitarget_dependence`
+Do the targets stay dependent *after conditioning on X*? `multitarget_datasets/kci_screen.py` runs a model-free screen
+(kernel conditional-independence test KCI, block chain `Y_j ⊥ Y_<j | X`, Bonferroni-combined; residual
+distance-correlation >= 0.20; scale ratio <= 500; quality gates for ordinal targets, feature leakage and redundant
+targets; Holm recorded). It needs no ScoringBench code; it is the protocol (`kci_continuous_audited_v3`) of
+Multivariate ScoringBench, whose default `scoringbench` source reads the flag below.
 ```bash
 pip install -e ".[screen]"        # adds causal-learn, scikit-learn
-mtd-kci-screen                    # d=2 on all datasets -> metadata/kci_screen_d2.csv
-mtd-kci-screen --target_dims 2 3 5 --workers 8 --only uci_tetouan_power
+mtd-kci-screen                    # d=2 on all datasets -> metadata/kci_screen_d2.csv + flag in every description.json
+mtd-kci-screen --apply_csv metadata/kci_screen_d2.csv   # only (re)write the flags from the committed result
+mtd-kci-screen --target_dims 2 3 5 --workers 8 --only uci_tetouan_power   # ad-hoc; does not touch description.json
 ```
 The screen uses the first `d` targets in column order (`target_0, ...`) on a fixed 20% curation split (<= 1000 rows).
+
+**The flag.** Every `description.json` carries the d=2 result:
+- `has_conditional_multitarget_dependence`: `true` when the decision is `selected` or `scale_ratio`, i.e. the KCI test
+  rejects conditional independence at alpha = 0.05, the residual distance correlation is >= 0.20 and the targets are
+  continuous. (`scale_ratio`: dependent, but the two targets' standard deviations differ by more than 500x.)
+- `kci_screen`: protocol, `target_dim`, the two target names, `decision`, `kci_p`, `holm_p`, `residual_dcor`,
+  `scale_ratio`, `n_curation`, thresholds.
+
+`mtd.list_datasets(conditionally_dependent=True)` lists the flagged datasets; `show_datasets()` shows the column `cond_dep`.
+
 Committed result at d=2 (`metadata/kci_screen_d2.csv`): **54 of 127 (43%) conditionally dependent** (49 selected + 5 with scale
 ratio > 500), 37 KCI not significant, 20 significant but residual dcor < 0.20, 16 rejected as non-continuous
 (ordinal/count-like) targets. On the original 116 datasets it gives the same decisions and p-values as ScoringBench's
-own screening script.
+former screening script. A new dataset gets its flag by rerunning `mtd-kci-screen` (all datasets: Holm is over the family).
 
 ## Layout
 ```

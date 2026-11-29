@@ -129,5 +129,26 @@
     "license": "Creative Commons Attribution 4.0 International (cc-by-4.0)",
     "url": "Zenodo",
     "retrieved": "2026-11-27"
+  },
+  "has_conditional_multitarget_dependence": false,
+  "kci_screen": {
+    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "target_dim": 2,
+    "targets": [
+      "fis_gas_produced",
+      "max_fuel_centerline_temp"
+    ],
+    "decision": "kci_not_significant",
+    "kci_p": 0.1047046573564914,
+    "holm_p": 1.0,
+    "residual_dcor": null,
+    "scale_ratio": 23579556.96002598,
+    "n_curation": 80,
+    "thresholds": {
+      "alpha": 0.05,
+      "effect_min": 0.2,
+      "scale_ratio_max": 500.0
+    },
+    "results_file": "metadata/kci_screen_d2.csv"
   }
 }

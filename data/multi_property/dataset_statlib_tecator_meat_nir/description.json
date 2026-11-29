@@ -264,5 +264,26 @@
       "content_hash_X": "07988951911b3b88",
       "content_hash_Y": "9be33df706da6764"
     }
+  },
+  "has_conditional_multitarget_dependence": true,
+  "kci_screen": {
+    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "target_dim": 2,
+    "targets": [
+      "moisture",
+      "fat"
+    ],
+    "decision": "selected",
+    "kci_p": 0.002095806135306,
+    "holm_p": 0.1676644908244817,
+    "residual_dcor": 0.6463790993208999,
+    "scale_ratio": 1.2651144217081012,
+    "n_curation": 43,
+    "thresholds": {
+      "alpha": 0.05,
+      "effect_min": 0.2,
+      "scale_ratio_max": 500.0
+    },
+    "results_file": "metadata/kci_screen_d2.csv"
   }
 }

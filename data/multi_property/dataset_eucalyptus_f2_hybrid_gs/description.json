@@ -24931,5 +24931,26 @@
     "license": "CC0-1.0",
     "url": "https://zenodo.org/records/5006496",
     "retrieved": "2026-11-27"
+  },
+  "has_conditional_multitarget_dependence": false,
+  "kci_screen": {
+    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "target_dim": 2,
+    "targets": [
+      "MAI",
+      "BWD"
+    ],
+    "decision": "kci_not_significant",
+    "kci_p": 0.1526454195598989,
+    "holm_p": 1.0,
+    "residual_dcor": null,
+    "scale_ratio": 1.923952655843802,
+    "n_curation": 154,
+    "thresholds": {
+      "alpha": 0.05,
+      "effect_min": 0.2,
+      "scale_ratio_max": 500.0
+    },
+    "results_file": "metadata/kci_screen_d2.csv"
   }
 }

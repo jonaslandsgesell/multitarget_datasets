@@ -156,5 +156,26 @@
     "license": "Creative Commons Attribution 4.0 International (cc-by-4.0)",
     "url": "Zenodo",
     "retrieved": "2026-11-27"
+  },
+  "has_conditional_multitarget_dependence": true,
+  "kci_screen": {
+    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "target_dim": 2,
+    "targets": [
+      "1ppm_adsorbed",
+      "2ppm_adsorbed"
+    ],
+    "decision": "selected",
+    "kci_p": 0.0215275986903206,
+    "holm_p": 1.0,
+    "residual_dcor": 0.7616317394682012,
+    "scale_ratio": 1.2614485488979703,
+    "n_curation": 29,
+    "thresholds": {
+      "alpha": 0.05,
+      "effect_min": 0.2,
+      "scale_ratio_max": 500.0
+    },
+    "results_file": "metadata/kci_screen_d2.csv"
   }
 }

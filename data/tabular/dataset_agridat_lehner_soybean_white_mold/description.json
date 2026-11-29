@@ -111,5 +111,26 @@
     "license": "GPL-3.0 (per-dataset statement in man/lehner.soybeanmold.Rd; package: MIT + file LICENSE)",
     "url": "https://github.com/cran/agridat/blob/522df4238c4cb7ba731c20fddccc99bf8fd04e03/man/lehner.soybeanmold.Rd (data set); https://cran.r-project.org/package=agridat (package DESCRIPTION)",
     "retrieved": "2026-11-27"
+  },
+  "has_conditional_multitarget_dependence": false,
+  "kci_screen": {
+    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "target_dim": 2,
+    "targets": [
+      "yield",
+      "sclerotia"
+    ],
+    "decision": "kci_not_significant",
+    "kci_p": 0.5874713493869537,
+    "holm_p": 1.0,
+    "residual_dcor": null,
+    "scale_ratio": 3.635856753377937,
+    "n_curation": 63,
+    "thresholds": {
+      "alpha": 0.05,
+      "effect_min": 0.2,
+      "scale_ratio_max": 500.0
+    },
+    "results_file": "metadata/kci_screen_d2.csv"
   }
 }
