@@ -395,5 +395,26 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/8263430",
     "retrieved": "2026-11-27"
+  },
+  "has_conditional_multitarget_dependence": false,
+  "kci_screen": {
+    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "target_dim": 2,
+    "targets": [
+      "Fat",
+      "Prot"
+    ],
+    "decision": "small_effect",
+    "kci_p": 0.0019125235204506819,
+    "holm_p": 0.15491440515650523,
+    "residual_dcor": 0.01969084519138344,
+    "scale_ratio": 2.339889126006655,
+    "n_curation": 245,
+    "thresholds": {
+      "alpha": 0.05,
+      "effect_min": 0.2,
+      "scale_ratio_max": 500.0
+    },
+    "results_file": "metadata/kci_screen_d2.csv"
   }
 }

@@ -142,5 +142,26 @@
     "license": "CC BY 4.0",
     "url": "Mendeley",
     "retrieved": "2026-11-27"
+  },
+  "has_conditional_multitarget_dependence": false,
+  "kci_screen": {
+    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "target_dim": 2,
+    "targets": [
+      "NH3_ppm",
+      "NO_ppm"
+    ],
+    "decision": "small_effect",
+    "kci_p": 3.58046925441613e-12,
+    "holm_p": 3.6878833320486137e-10,
+    "residual_dcor": 0.0779161930682571,
+    "scale_ratio": 266.0907562664956,
+    "n_curation": 1000,
+    "thresholds": {
+      "alpha": 0.05,
+      "effect_min": 0.2,
+      "scale_ratio_max": 500.0
+    },
+    "results_file": "metadata/kci_screen_d2.csv"
   }
 }

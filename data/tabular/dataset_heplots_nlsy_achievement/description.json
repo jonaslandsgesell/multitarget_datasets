@@ -107,5 +107,26 @@
     "license": "GPL-2.0-or-later",
     "url": "https://cran.r-project.org/web/packages/heplots/index.html",
     "retrieved": "2026-11-27"
+  },
+  "has_conditional_multitarget_dependence": true,
+  "kci_screen": {
+    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "target_dim": 2,
+    "targets": [
+      "math",
+      "read"
+    ],
+    "decision": "selected",
+    "kci_p": 0.009322078459402361,
+    "holm_p": 0.6618675706175676,
+    "residual_dcor": 0.44044050020464826,
+    "scale_ratio": 1.0545385624655397,
+    "n_curation": 49,
+    "thresholds": {
+      "alpha": 0.05,
+      "effect_min": 0.2,
+      "scale_ratio_max": 500.0
+    },
+    "results_file": "metadata/kci_screen_d2.csv"
   }
 }

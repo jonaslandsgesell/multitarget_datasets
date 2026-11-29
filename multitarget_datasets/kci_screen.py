@@ -4,8 +4,8 @@ Question answered per dataset: do the targets stay dependent *after conditioning
     H0: Q(Y_1..Y_d | X) = prod_j Q(Y_j | X)
 tested with the kernel conditional independence test (KCI, Zhang et al. 2011) on the chain of block hypotheses
 Y_j ⊥ Y_{<j} | X (j = 2..d), Bonferroni-combined, plus a residual distance-correlation effect-size gate.
-The logic follows ScoringBench's `scripts/multivariate_screening` (protocol kci_continuous_audited_v3) and was
-re-implemented here so the package has no dependency on that repository.
+The protocol (kci_continuous_audited_v3) was developed in ScoringBench's former `scripts/multivariate_screening`;
+this module is now its only implementation, and ScoringBench's multivariate `scoringbench` source reads the flag below.
 
 Steps per dataset (first `d` targets in column order target_0.., default d=2):
  1. rows with all d targets present; curation split = random 20% of rows capped at 1000 (seed 0)
@@ -15,8 +15,14 @@ Steps per dataset (first `d` targets in column order target_0.., default d=2):
  4. Holm correction across the family of candidates (recorded; the selection rule uses the raw p-value, as in ScoringBench)
  5. exact-duplicate detection through data fingerprints
 
+The d=2 result is the dataset's conditional-dependence flag: a full run at d=2 (no --only / --quality_only) writes
+`has_conditional_multitarget_dependence` (bool) and the details (`kci_screen`) into every description.json.
+The flag is true when the decision is `selected` or `scale_ratio` (KCI significant, residual dcor >= 0.20, continuous
+targets; the scale-ratio gate is recorded in `kci_screen.decision` but does not concern dependence).
+
 Needs the optional extra:  pip install -e ".[screen]"   (causal-learn, scikit-learn)
 CLI: mtd-kci-screen [--target_dims 2] [--workers 4] [--only slug ...] [--quality_only] [--out file.csv]
+     mtd-kci-screen --apply_csv metadata/kci_screen_d2.csv     # write the flags from a committed d=2 result, no screening
 """
 from __future__ import annotations
 
@@ -40,6 +46,11 @@ CURATION_FRACTION = 0.2
 CURATION_CAP = 1000
 SCALE_RATIO_MAX = 500.0
 PROTOCOL = "kci_continuous_audited_v3 (standalone re-implementation)"
+
+#: description.json key of the conditional-dependence flag, and the screen dimension that sets it
+FLAG = "has_conditional_multitarget_dependence"
+FLAG_TARGET_DIM = 2
+FLAG_DECISIONS = ("selected", "scale_ratio")  # KCI significant + residual dcor >= EFFECT_MIN on continuous targets
 
 # target discreteness detector thresholds (same constants as ScoringBench's univariate/discreteness.py)
 MIN_UNIQUE, ECF_TOL, LATTICE_UNIQUE_RATIO, LATTICE_MAX_UNIQUE, ATOM_MASS_MAX = 20, 1e-2, 0.10, 100, 0.10
@@ -318,6 +329,53 @@ def screen_all(target_dim: int = 2, only=None, workers: int = 4, quality_only: b
     return pd.DataFrame(rows)
 
 
+def _clean(v):
+    if v is None or (isinstance(v, float) and not np.isfinite(v)):
+        return None
+    return v.item() if isinstance(v, np.generic) else v
+
+
+def _dump_like(original: str, obj: dict) -> str:
+    """Re-serialise with the file's own convention (indent 2, ASCII-escaped unless the file holds raw non-ASCII)."""
+    ascii_ok = json.dumps(json.loads(original), indent=2, default=str) == original
+    return json.dumps(obj, indent=2, default=str, ensure_ascii=ascii_ok)
+
+
+def write_flags(df: pd.DataFrame, verbose: bool = True) -> int:
+    """Store a d=2 screen result (rows of screen_all / kci_screen_d2.csv) in each dataset's description.json.
+
+    Sets FLAG (bool) and `kci_screen` (decision, p-values, effect size, thresholds). Returns the number of
+    datasets flagged as conditionally dependent."""
+    df = df[df["d"] == FLAG_TARGET_DIM]
+    folders = _folders()
+    n_true = 0
+    for row in df.to_dict("records"):
+        folder = folders.get(row["dataset"])
+        if folder is None:
+            continue
+        f = folder / "description.json"
+        text = f.read_text(encoding="utf-8")
+        desc = json.loads(text)
+        flag = row["decision"] in FLAG_DECISIONS
+        n_true += flag
+        desc.pop(FLAG, None); desc.pop("kci_screen", None)
+        desc[FLAG] = bool(flag)
+        desc["kci_screen"] = {
+            "protocol": PROTOCOL, "target_dim": FLAG_TARGET_DIM,
+            "targets": list(desc.get("target_cols", [])[:FLAG_TARGET_DIM]),
+            "decision": row["decision"],
+            "kci_p": _clean(row.get("kci_p")), "holm_p": _clean(row.get("holm_p")),
+            "residual_dcor": _clean(row.get("residual_dcor")), "scale_ratio": _clean(row.get("scale_ratio")),
+            "n_curation": _clean(row.get("n_curation")),
+            "thresholds": {"alpha": ALPHA, "effect_min": EFFECT_MIN, "scale_ratio_max": SCALE_RATIO_MAX},
+            "results_file": f"metadata/kci_screen_d{FLAG_TARGET_DIM}.csv",
+        }
+        f.write_text(_dump_like(text, desc), encoding="utf-8")
+    if verbose:
+        print(f"wrote {FLAG} into {len(df)} description.json files ({n_true} true)")
+    return n_true
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--target_dims", nargs="+", type=int, default=[2])
@@ -325,7 +383,11 @@ def main(argv=None):
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--quality_only", action="store_true")
     ap.add_argument("--out", help="CSV path (default: metadata/kci_screen_d<d>.csv; {d} is substituted)")
+    ap.add_argument("--apply_csv", help=f"only write {FLAG} into description.json from this d={FLAG_TARGET_DIM} result CSV")
     a = ap.parse_args(argv)
+    if a.apply_csv:
+        write_flags(pd.read_csv(a.apply_csv))
+        return
     for d in a.target_dims:
         df = screen_all(d, a.only, a.workers, a.quality_only)
         out = (a.out or str(REPO / "metadata" / "kci_screen_d{d}.csv")).format(d=d)
@@ -333,6 +395,8 @@ def main(argv=None):
         dep = int((df.selected | df.scale_ablation).sum())
         print(f"\nd={d}: {len(df)} datasets, {dep} conditionally dependent ({100 * dep / len(df):.1f}%) -> {out}")
         print(df["decision"].value_counts().to_string())
+        if d == FLAG_TARGET_DIM and not a.only and not a.quality_only:
+            write_flags(df)
 
 
 if __name__ == "__main__":

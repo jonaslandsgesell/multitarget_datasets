@@ -113,5 +113,26 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/20309380",
     "retrieved": "2026-11-27"
+  },
+  "has_conditional_multitarget_dependence": false,
+  "kci_screen": {
+    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "target_dim": 2,
+    "targets": [
+      "weight_avg",
+      "energy"
+    ],
+    "decision": "kci_not_significant",
+    "kci_p": 0.21657819299925085,
+    "holm_p": 1.0,
+    "residual_dcor": null,
+    "scale_ratio": 42.06173632574013,
+    "n_curation": 131,
+    "thresholds": {
+      "alpha": 0.05,
+      "effect_min": 0.2,
+      "scale_ratio_max": 500.0
+    },
+    "results_file": "metadata/kci_screen_d2.csv"
   }
 }

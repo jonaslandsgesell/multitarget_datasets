@@ -188,5 +188,26 @@
     "license": "CC BY 4.0",
     "url": "https://figshare.com/articles/dataset/Design_data_for_sensitivity_analysis_of_human_atrial_myocyte_models/11309756",
     "retrieved": "2026-11-27"
+  },
+  "has_conditional_multitarget_dependence": true,
+  "kci_screen": {
+    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "target_dim": 2,
+    "targets": [
+      "dVdt_max",
+      "Vmax"
+    ],
+    "decision": "selected",
+    "kci_p": 0.00010083583835962528,
+    "holm_p": 0.009075225452366276,
+    "residual_dcor": 0.6642436968282995,
+    "scale_ratio": 8.185528927244185,
+    "n_curation": 57,
+    "thresholds": {
+      "alpha": 0.05,
+      "effect_min": 0.2,
+      "scale_ratio_max": 500.0
+    },
+    "results_file": "metadata/kci_screen_d2.csv"
   }
 }

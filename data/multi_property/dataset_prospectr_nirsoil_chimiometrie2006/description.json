@@ -819,5 +819,26 @@
     "license": "MIT + file LICENSE (copyright 2014-2026 Leonardo Ramirez Lopez)",
     "url": "CRAN",
     "retrieved": "2026-11-27"
+  },
+  "has_conditional_multitarget_dependence": true,
+  "kci_screen": {
+    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "target_dim": 2,
+    "targets": [
+      "Nt",
+      "Ciso"
+    ],
+    "decision": "selected",
+    "kci_p": 0.0010075465001985195,
+    "holm_p": 0.08564145251687416,
+    "residual_dcor": 0.7875317225703955,
+    "scale_ratio": 1.3463917273838777,
+    "n_curation": 116,
+    "thresholds": {
+      "alpha": 0.05,
+      "effect_min": 0.2,
+      "scale_ratio_max": 500.0
+    },
+    "results_file": "metadata/kci_screen_d2.csv"
   }
 }

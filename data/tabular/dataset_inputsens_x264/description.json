@@ -160,5 +160,26 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/6363953",
     "retrieved": "2026-11-27"
+  },
+  "has_conditional_multitarget_dependence": true,
+  "kci_screen": {
+    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "target_dim": 2,
+    "targets": [
+      "size",
+      "etime"
+    ],
+    "decision": "scale_ratio",
+    "kci_p": 0.038572883455493145,
+    "holm_p": 1.0,
+    "residual_dcor": 0.25650676750995893,
+    "scale_ratio": 1802185.8483834597,
+    "n_curation": 1000,
+    "thresholds": {
+      "alpha": 0.05,
+      "effect_min": 0.2,
+      "scale_ratio_max": 500.0
+    },
+    "results_file": "metadata/kci_screen_d2.csv"
   }
 }

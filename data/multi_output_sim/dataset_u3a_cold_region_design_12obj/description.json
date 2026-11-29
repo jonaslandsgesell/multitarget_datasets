@@ -171,5 +171,26 @@
     "license": "CC BY 4.0",
     "url": "https://data.mendeley.com/datasets/3yjtdm3bc4/1",
     "retrieved": "2026-11-27"
+  },
+  "has_conditional_multitarget_dependence": true,
+  "kci_screen": {
+    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "target_dim": 2,
+    "targets": [
+      "o1",
+      "o2"
+    ],
+    "decision": "selected",
+    "kci_p": 0.0,
+    "holm_p": 0.0,
+    "residual_dcor": 0.7479879852846666,
+    "scale_ratio": 1.0078917339585105,
+    "n_curation": 379,
+    "thresholds": {
+      "alpha": 0.05,
+      "effect_min": 0.2,
+      "scale_ratio_max": 500.0
+    },
+    "results_file": "metadata/kci_screen_d2.csv"
   }
 }

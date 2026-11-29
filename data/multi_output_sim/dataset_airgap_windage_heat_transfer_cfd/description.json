@@ -103,5 +103,26 @@
     "license": "CC BY 4.0 (Creative Commons Attribution 4.0 International)",
     "url": "https://data.mendeley.com/datasets/wsvff8x53b/1",
     "retrieved": "2026-11-27"
+  },
+  "has_conditional_multitarget_dependence": false,
+  "kci_screen": {
+    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "target_dim": 2,
+    "targets": [
+      "Skin friction Cf",
+      "Windage"
+    ],
+    "decision": "small_effect",
+    "kci_p": 0.014401485562713368,
+    "holm_p": 0.9937025038272224,
+    "residual_dcor": 0.18733222742239886,
+    "scale_ratio": 462.21591010318775,
+    "n_curation": 240,
+    "thresholds": {
+      "alpha": 0.05,
+      "effect_min": 0.2,
+      "scale_ratio_max": 500.0
+    },
+    "results_file": "metadata/kci_screen_d2.csv"
   }
 }

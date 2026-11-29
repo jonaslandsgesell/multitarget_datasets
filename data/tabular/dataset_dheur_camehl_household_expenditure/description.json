@@ -148,5 +148,26 @@
       "content_hash_X": "bfcb777a75353105",
       "content_hash_Y": "dfcbcf75830b015c"
     }
+  },
+  "has_conditional_multitarget_dependence": false,
+  "kci_screen": {
+    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "target_dim": 2,
+    "targets": [
+      "inc",
+      "food"
+    ],
+    "decision": "kci_not_significant",
+    "kci_p": 0.39593166610132524,
+    "holm_p": 1.0,
+    "residual_dcor": null,
+    "scale_ratio": 9.09484087538549,
+    "n_curation": 1000,
+    "thresholds": {
+      "alpha": 0.05,
+      "effect_min": 0.2,
+      "scale_ratio_max": 500.0
+    },
+    "results_file": "metadata/kci_screen_d2.csv"
   }
 }

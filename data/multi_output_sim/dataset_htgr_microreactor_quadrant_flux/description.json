@@ -135,5 +135,26 @@
     "license": "MIT (original repo) / CC-BY-4.0 (as-data-sets, pyMAISE copy)",
     "url": "https://github.com/deanrp2/MicroControl/blob/main/LICENSE",
     "retrieved": "2026-11-27"
+  },
+  "has_conditional_multitarget_dependence": true,
+  "kci_screen": {
+    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "target_dim": 2,
+    "targets": [
+      "fluxQ1",
+      "fluxQ2"
+    ],
+    "decision": "selected",
+    "kci_p": 6.672774190186193e-05,
+    "holm_p": 0.006072224513069435,
+    "residual_dcor": 0.5622369289721056,
+    "scale_ratio": 1.0073176076534445,
+    "n_curation": 150,
+    "thresholds": {
+      "alpha": 0.05,
+      "effect_min": 0.2,
+      "scale_ratio_max": 500.0
+    },
+    "results_file": "metadata/kci_screen_d2.csv"
   }
 }

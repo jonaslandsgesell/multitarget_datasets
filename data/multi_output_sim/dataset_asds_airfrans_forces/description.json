@@ -119,5 +119,26 @@
     "license": "ODbL v1.0 (Open Data Commons Open Database License)",
     "url": "https://github.com/Extrality/AirfRANS/blob/main/LICENSE",
     "retrieved": "2026-11-27"
+  },
+  "has_conditional_multitarget_dependence": false,
+  "kci_screen": {
+    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "target_dim": 2,
+    "targets": [
+      "CL",
+      "CD"
+    ],
+    "decision": "small_effect",
+    "kci_p": 6.097690764128583e-05,
+    "holm_p": 0.005609875502998296,
+    "residual_dcor": 0.15462130360735712,
+    "scale_ratio": 101.10377622445995,
+    "n_curation": 200,
+    "thresholds": {
+      "alpha": 0.05,
+      "effect_min": 0.2,
+      "scale_ratio_max": 500.0
+    },
+    "results_file": "metadata/kci_screen_d2.csv"
   }
 }

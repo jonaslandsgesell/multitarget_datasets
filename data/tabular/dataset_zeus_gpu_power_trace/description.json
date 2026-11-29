@@ -113,5 +113,26 @@
     "license": "Apache-2.0",
     "url": "https://github.com/ml-energy/zeus/blob/v0.4.0/LICENSE",
     "retrieved": "2026-11-27"
+  },
+  "has_conditional_multitarget_dependence": true,
+  "kci_screen": {
+    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "target_dim": 2,
+    "targets": [
+      "time_per_epoch",
+      "average_power"
+    ],
+    "decision": "selected",
+    "kci_p": 0.0,
+    "holm_p": 0.0,
+    "residual_dcor": 0.2895267777728073,
+    "scale_ratio": 142.6420970141314,
+    "n_curation": 322,
+    "thresholds": {
+      "alpha": 0.05,
+      "effect_min": 0.2,
+      "scale_ratio_max": 500.0
+    },
+    "results_file": "metadata/kci_screen_d2.csv"
   }
 }

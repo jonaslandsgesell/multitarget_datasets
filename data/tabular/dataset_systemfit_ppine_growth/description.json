@@ -116,5 +116,26 @@
     "license": "GPL (>= 2)",
     "url": "https://cran.r-project.org/web/packages/systemfit/index.html",
     "retrieved": "2026-11-27"
+  },
+  "has_conditional_multitarget_dependence": false,
+  "kci_screen": {
+    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "target_dim": 2,
+    "targets": [
+      "dg",
+      "hg"
+    ],
+    "decision": "kci_not_significant",
+    "kci_p": 0.13890330103036475,
+    "holm_p": 1.0,
+    "residual_dcor": null,
+    "scale_ratio": 2.633315782251512,
+    "n_curation": 33,
+    "thresholds": {
+      "alpha": 0.05,
+      "effect_min": 0.2,
+      "scale_ratio_max": 500.0
+    },
+    "results_file": "metadata/kci_screen_d2.csv"
   }
 }

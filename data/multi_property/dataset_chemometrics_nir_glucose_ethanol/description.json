@@ -338,5 +338,26 @@
     "license": "GPL (>= 3)",
     "url": "https://cran.r-project.org/package=chemometrics (DESCRIPTION; https://github.com/cran/chemometrics)",
     "retrieved": "2026-11-27"
+  },
+  "has_conditional_multitarget_dependence": false,
+  "kci_screen": {
+    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "target_dim": 2,
+    "targets": [
+      "Glucose",
+      "Ethanol"
+    ],
+    "decision": "kci_not_significant",
+    "kci_p": 0.21133125007769205,
+    "holm_p": 1.0,
+    "residual_dcor": null,
+    "scale_ratio": 1.5124961853752419,
+    "n_curation": 33,
+    "thresholds": {
+      "alpha": 0.05,
+      "effect_min": 0.2,
+      "scale_ratio_max": 500.0
+    },
+    "results_file": "metadata/kci_screen_d2.csv"
   }
 }

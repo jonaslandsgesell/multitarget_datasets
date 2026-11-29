@@ -175,5 +175,26 @@
       "content_hash_X": "174f52293d46ad41",
       "content_hash_Y": "cd4313be55ddf99c"
     }
+  },
+  "has_conditional_multitarget_dependence": false,
+  "kci_screen": {
+    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "target_dim": 2,
+    "targets": [
+      "Hand-Wing.Index",
+      "Tarsus.Length"
+    ],
+    "decision": "small_effect",
+    "kci_p": 0.00015147416061755958,
+    "holm_p": 0.013481200294962803,
+    "residual_dcor": 0.08301613958004643,
+    "scale_ratio": 1.4895744314127488,
+    "n_curation": 1000,
+    "thresholds": {
+      "alpha": 0.05,
+      "effect_min": 0.2,
+      "scale_ratio_max": 500.0
+    },
+    "results_file": "metadata/kci_screen_d2.csv"
   }
 }

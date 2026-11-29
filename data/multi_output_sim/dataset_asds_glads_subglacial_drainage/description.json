@@ -125,5 +125,26 @@
     "license": "MIT (mit-license)",
     "url": "https://zenodo.org/records/15053542",
     "retrieved": "2026-11-27"
+  },
+  "has_conditional_multitarget_dependence": false,
+  "kci_screen": {
+    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "target_dim": 2,
+    "targets": [
+      "fQ_mean",
+      "log10Ts_mean"
+    ],
+    "decision": "small_effect",
+    "kci_p": 0.004230737931475104,
+    "holm_p": 0.3130746069291577,
+    "residual_dcor": 0.1170323499926958,
+    "scale_ratio": 1.5337137782011072,
+    "n_curation": 122,
+    "thresholds": {
+      "alpha": 0.05,
+      "effect_min": 0.2,
+      "scale_ratio_max": 500.0
+    },
+    "results_file": "metadata/kci_screen_d2.csv"
   }
 }

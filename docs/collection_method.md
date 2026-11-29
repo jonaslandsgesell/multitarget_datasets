@@ -51,5 +51,5 @@ is verbatim when `target_provenance.verbatim` is true; otherwise it summarises t
 | duplicates | `scripts/find_duplicates.py` | no two datasets share the same data: identical columns, targets with the same distribution (deciles within 1% of the std: subsamples, copies with rows removed), or targets whose values are contained in a column of another dataset (filtered copies, same data with other targets); every pair it reports is decided by hand |
 | target relations | `scripts/check_target_relations.py` | no target is a binning / monotone map / formula of other targets (numbers in `index/target_relation_report.csv`) |
 | reproducibility | `mtd-regenerate` | `load.py` rebuilds exactly the committed parquets (recipe-only: the stored hashes) from the public source |
-| conditional dependence | `mtd-kci-screen` | do the targets stay dependent given X (`metadata/kci_screen_d2.csv`) - informative, not an admission rule |
+| conditional dependence | `mtd-kci-screen` | do the targets stay dependent given X (`metadata/kci_screen_d2.csv`, flag `has_conditional_multitarget_dependence` + `kci_screen` in `description.json`) - informative, not an admission rule; Multivariate ScoringBench uses only flagged datasets |
 

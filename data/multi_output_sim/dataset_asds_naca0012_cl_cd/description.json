@@ -164,5 +164,26 @@
     "license": "CC BY 4.0 (data), MIT (code) - paulcon/as-data-sets",
     "url": "https://github.com/paulcon/as-data-sets/blob/a463bb39f4b7602c697a0cb2d3465259a8ef8a50/LICENSE-DATA",
     "retrieved": "2026-11-27"
+  },
+  "has_conditional_multitarget_dependence": false,
+  "kci_screen": {
+    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "target_dim": 2,
+    "targets": [
+      "Lift",
+      "Drag"
+    ],
+    "decision": "small_effect",
+    "kci_p": 2.2440910384946555e-05,
+    "holm_p": 0.0021543273969548693,
+    "residual_dcor": 0.019562788146795372,
+    "scale_ratio": 12.317560927393854,
+    "n_curation": 351,
+    "thresholds": {
+      "alpha": 0.05,
+      "effect_min": 0.2,
+      "scale_ratio_max": 500.0
+    },
+    "results_file": "metadata/kci_screen_d2.csv"
   }
 }

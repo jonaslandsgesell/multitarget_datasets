@@ -119,5 +119,26 @@
       "content_hash_X": "904b6c25678aca47",
       "content_hash_Y": "71c26d72e41cf6f3"
     }
+  },
+  "has_conditional_multitarget_dependence": true,
+  "kci_screen": {
+    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "target_dim": 2,
+    "targets": [
+      "Sepal.Width",
+      "Petal.Length"
+    ],
+    "decision": "selected",
+    "kci_p": 0.019103643656627534,
+    "holm_p": 1.0,
+    "residual_dcor": 0.3802477333685722,
+    "scale_ratio": 4.01583783825225,
+    "n_curation": 30,
+    "thresholds": {
+      "alpha": 0.05,
+      "effect_min": 0.2,
+      "scale_ratio_max": 500.0
+    },
+    "results_file": "metadata/kci_screen_d2.csv"
   }
 }
