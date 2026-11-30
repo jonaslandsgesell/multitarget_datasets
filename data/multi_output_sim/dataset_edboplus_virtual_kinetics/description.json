@@ -125,14 +125,14 @@
       "I1"
     ],
     "decision": "kci_not_significant",
-    "kci_p": 0.06411988684988623,
+    "kci_p": 0.0641198868498862,
     "holm_p": 1.0,
     "residual_dcor": null,
     "scale_ratio": 24.42112629433821,
     "n_curation": 96,
     "thresholds": {
       "alpha": 0.05,
-      "effect_min": 0.2,
+      "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
     "results_file": "metadata/kci_screen_d2.csv"

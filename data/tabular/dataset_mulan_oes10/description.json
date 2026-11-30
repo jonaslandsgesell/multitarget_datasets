@@ -503,14 +503,14 @@
       "292071_Medical_Records_and_Health_Information_Technicians"
     ],
     "decision": "kci_not_significant",
-    "kci_p": 0.08775782142300392,
+    "kci_p": 0.0877578214230039,
     "holm_p": 1.0,
     "residual_dcor": null,
     "scale_ratio": 1.2713779563482903,
     "n_curation": 81,
     "thresholds": {
       "alpha": 0.05,
-      "effect_min": 0.2,
+      "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
     "results_file": "metadata/kci_screen_d2.csv"

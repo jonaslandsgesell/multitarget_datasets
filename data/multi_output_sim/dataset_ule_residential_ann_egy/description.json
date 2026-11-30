@@ -125,14 +125,14 @@
       "Y2"
     ],
     "decision": "kci_not_significant",
-    "kci_p": 0.24380433752762942,
+    "kci_p": 0.2438043375276294,
     "holm_p": 1.0,
     "residual_dcor": null,
     "scale_ratio": 1.616484494230993,
     "n_curation": 29,
     "thresholds": {
       "alpha": 0.05,
-      "effect_min": 0.2,
+      "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
     "results_file": "metadata/kci_screen_d2.csv"

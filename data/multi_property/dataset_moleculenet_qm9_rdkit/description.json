@@ -378,14 +378,14 @@
       "alpha"
     ],
     "decision": "small_effect",
-    "kci_p": 0.01444733660283437,
+    "kci_p": 0.0144473366028343,
     "holm_p": 0.9937025038272224,
-    "residual_dcor": 0.07958907627673263,
+    "residual_dcor": 0.0795890762767326,
     "scale_ratio": 5.5283442817935455,
     "n_curation": 1000,
     "thresholds": {
       "alpha": 0.05,
-      "effect_min": 0.2,
+      "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
     "results_file": "metadata/kci_screen_d2.csv"

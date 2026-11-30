@@ -219,14 +219,14 @@
       "NASI2_48H__0"
     ],
     "decision": "selected",
-    "kci_p": 9.422585633966918e-08,
+    "kci_p": 9.422585633966919e-08,
     "holm_p": 9.328359777627249e-06,
-    "residual_dcor": 0.36439535658188693,
+    "residual_dcor": 0.3643953565818869,
     "scale_ratio": 148.48357304425366,
     "n_curation": 1000,
     "thresholds": {
       "alpha": 0.05,
-      "effect_min": 0.2,
+      "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
     "results_file": "metadata/kci_screen_d2.csv"

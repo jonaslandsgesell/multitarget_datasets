@@ -554,14 +554,14 @@
       "LBL_ALLminp0_fut_001"
     ],
     "decision": "selected",
-    "kci_p": 0.03982488346803814,
+    "kci_p": 0.0398248834680381,
     "holm_p": 1.0,
     "residual_dcor": 0.4450781842360088,
     "scale_ratio": 2.5253228102502243,
     "n_curation": 67,
     "thresholds": {
       "alpha": 0.05,
-      "effect_min": 0.2,
+      "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
     "results_file": "metadata/kci_screen_d2.csv"

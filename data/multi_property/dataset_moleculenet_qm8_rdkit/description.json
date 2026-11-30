@@ -369,14 +369,14 @@
       "E2-CC2"
     ],
     "decision": "selected",
-    "kci_p": 0.0009766463941707215,
-    "holm_p": 0.08399158989868205,
+    "kci_p": 0.0009766463941707,
+    "holm_p": 0.083991589898682,
     "residual_dcor": 0.3787316054981572,
     "scale_ratio": 1.2863902452581657,
     "n_curation": 1000,
     "thresholds": {
       "alpha": 0.05,
-      "effect_min": 0.2,
+      "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
     "results_file": "metadata/kci_screen_d2.csv"

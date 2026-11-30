@@ -152,14 +152,14 @@
       "Excess Return.1"
     ],
     "decision": "selected",
-    "kci_p": 0.0008129822792668495,
-    "holm_p": 0.07154244057548276,
+    "kci_p": 0.0008129822792668,
+    "holm_p": 0.0715424405754827,
     "residual_dcor": 0.7059657456141972,
     "scale_ratio": 1.123435275153881,
     "n_curation": 63,
     "thresholds": {
       "alpha": 0.05,
-      "effect_min": 0.2,
+      "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
     "results_file": "metadata/kci_screen_d2.csv"

@@ -238,14 +238,14 @@
       "runoff_ratio"
     ],
     "decision": "selected",
-    "kci_p": 0.0030501034029395413,
-    "holm_p": 0.23485796202634468,
+    "kci_p": 0.0030501034029395,
+    "holm_p": 0.2348579620263446,
     "residual_dcor": 0.5427222623673553,
     "scale_ratio": 6.977810615431557,
     "n_curation": 134,
     "thresholds": {
       "alpha": 0.05,
-      "effect_min": 0.2,
+      "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
     "results_file": "metadata/kci_screen_d2.csv"

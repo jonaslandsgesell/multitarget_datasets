@@ -132,14 +132,14 @@
       "FLOW_cm"
     ],
     "decision": "selected",
-    "kci_p": 0.025853390185601066,
+    "kci_p": 0.025853390185601,
     "holm_p": 1.0,
-    "residual_dcor": 0.9329698059997105,
-    "scale_ratio": 1.8491382041558102,
+    "residual_dcor": 0.9329698059997104,
+    "scale_ratio": 1.8491382041558104,
     "n_curation": 21,
     "thresholds": {
       "alpha": 0.05,
-      "effect_min": 0.2,
+      "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
     "results_file": "metadata/kci_screen_d2.csv"

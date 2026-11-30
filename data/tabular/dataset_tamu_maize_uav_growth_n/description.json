@@ -143,14 +143,14 @@
       "LAI"
     ],
     "decision": "kci_not_significant",
-    "kci_p": 0.05150348729481202,
+    "kci_p": 0.051503487294812,
     "holm_p": 1.0,
     "residual_dcor": null,
     "scale_ratio": 54.87252405794849,
     "n_curation": 51,
     "thresholds": {
       "alpha": 0.05,
-      "effect_min": 0.2,
+      "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
     "results_file": "metadata/kci_screen_d2.csv"

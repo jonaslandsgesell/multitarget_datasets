@@ -136,14 +136,14 @@
       "action_nz"
     ],
     "decision": "kci_not_significant",
-    "kci_p": 0.07673547854487162,
+    "kci_p": 0.0767354785448716,
     "holm_p": 1.0,
     "residual_dcor": null,
     "scale_ratio": 14.801011110092292,
     "n_curation": 1000,
     "thresholds": {
       "alpha": 0.05,
-      "effect_min": 0.2,
+      "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
     "results_file": "metadata/kci_screen_d2.csv"

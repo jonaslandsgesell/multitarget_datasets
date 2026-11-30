@@ -121,12 +121,12 @@
     "decision": "small_effect",
     "kci_p": 0.0,
     "holm_p": 0.0,
-    "residual_dcor": 0.11080352902734106,
+    "residual_dcor": 0.110803529027341,
     "scale_ratio": 36.20968714341225,
     "n_curation": 994,
     "thresholds": {
       "alpha": 0.05,
-      "effect_min": 0.2,
+      "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
     "results_file": "metadata/kci_screen_d2.csv"

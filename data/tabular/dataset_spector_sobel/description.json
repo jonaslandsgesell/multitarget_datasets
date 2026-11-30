@@ -136,14 +136,14 @@
       "logic_util"
     ],
     "decision": "kci_not_significant",
-    "kci_p": 0.05591649005533461,
+    "kci_p": 0.0559164900553346,
     "holm_p": 1.0,
     "residual_dcor": null,
     "scale_ratio": 5698.460974926684,
     "n_curation": 276,
     "thresholds": {
       "alpha": 0.05,
-      "effect_min": 0.2,
+      "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
     "results_file": "metadata/kci_screen_d2.csv"

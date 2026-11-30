@@ -123,11 +123,11 @@
     "kci_p": 0.1321695633060863,
     "holm_p": 1.0,
     "residual_dcor": null,
-    "scale_ratio": 24.433823573524332,
+    "scale_ratio": 24.43382357352433,
     "n_curation": 22,
     "thresholds": {
       "alpha": 0.05,
-      "effect_min": 0.2,
+      "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
     "results_file": "metadata/kci_screen_d2.csv"

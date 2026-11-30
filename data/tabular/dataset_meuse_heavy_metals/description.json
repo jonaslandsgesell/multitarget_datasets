@@ -146,14 +146,14 @@
       "copper"
     ],
     "decision": "selected",
-    "kci_p": 0.00866624252946735,
+    "kci_p": 0.0086662425294673,
     "holm_p": 0.6239694621216492,
     "residual_dcor": 0.9086071555593662,
     "scale_ratio": 6.390915420006718,
     "n_curation": 31,
     "thresholds": {
       "alpha": 0.05,
-      "effect_min": 0.2,
+      "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
     "results_file": "metadata/kci_screen_d2.csv"

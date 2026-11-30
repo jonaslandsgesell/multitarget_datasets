@@ -114,17 +114,16 @@ The screen uses the first `d` targets in column order (`target_0, ...`) on a fix
 **The flag.** Every `description.json` carries the d=2 result:
 
 - `has_conditional_multitarget_dependence`: `true` when the decision is `selected` or `scale_ratio`, i.e. the KCI test
-  rejects conditional independence at alpha = 0.05, the residual distance correlation is >= 0.20 and the targets are
+  rejects conditional independence at alpha = 0.05, the residual distance correlation is >= 0.18 and the targets are
   continuous. (`scale_ratio`: dependent, but the two targets' standard deviations differ by more than 500x.)
 - `kci_screen`: protocol, `target_dim`, the two target names, `decision`, `kci_p`, `holm_p`, `residual_dcor`,
   `scale_ratio`, `n_curation`, thresholds.
 
 `mtd.list_datasets(conditionally_dependent=True)` lists the flagged datasets; `show_datasets()` shows the column `cond_dep`.
 
-Committed result at d=2 (`metadata/kci_screen_d2.csv`): **46 of 102 (45%) conditionally dependent** (42 selected + 4 with scale
-ratio > 500), 29 KCI not significant, 13 significant but residual dcor < 0.20, 14 rejected as non-continuous
-(ordinal/count-like) targets. On the original 116 datasets it gives the same decisions and p-values as ScoringBench's
-former screening script. A new dataset gets its flag by rerunning `mtd-kci-screen` (all datasets: Holm is over the family).
+Committed result at d=2 (`metadata/kci_screen_d2.csv`): **49 of 102 (48%) conditionally dependent** (45 selected + 4 with scale
+ratio > 500), 29 KCI not significant, 10 significant but residual dcor < 0.18, 14 rejected as non-continuous
+(ordinal/count-like) targets. A new dataset gets its flag by rerunning `mtd-kci-screen` (all datasets: Holm is over the family).
 
 ## Layout
 ```

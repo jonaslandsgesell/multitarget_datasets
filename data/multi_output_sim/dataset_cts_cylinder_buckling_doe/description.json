@@ -121,14 +121,14 @@
       "Pcr"
     ],
     "decision": "scale_ratio",
-    "kci_p": 0.0023085350971032703,
-    "holm_p": 0.18237427267115836,
+    "kci_p": 0.0023085350971032,
+    "holm_p": 0.1823742726711583,
     "residual_dcor": 0.3160903045750103,
-    "scale_ratio": 10653.821058684527,
+    "scale_ratio": 10653.821058684529,
     "n_curation": 400,
     "thresholds": {
       "alpha": 0.05,
-      "effect_min": 0.2,
+      "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
     "results_file": "metadata/kci_screen_d2.csv"

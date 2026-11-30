@@ -197,13 +197,13 @@
     ],
     "decision": "selected",
     "kci_p": 3.28900221351347e-05,
-    "holm_p": 0.003058772058567527,
+    "holm_p": 0.0030587720585675,
     "residual_dcor": 0.6672765653811147,
     "scale_ratio": 5.992883613589433,
     "n_curation": 59,
     "thresholds": {
       "alpha": 0.05,
-      "effect_min": 0.2,
+      "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
     "results_file": "metadata/kci_screen_d2.csv"

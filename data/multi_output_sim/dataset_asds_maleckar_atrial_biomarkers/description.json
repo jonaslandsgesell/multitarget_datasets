@@ -198,14 +198,14 @@
       "Vmax"
     ],
     "decision": "selected",
-    "kci_p": 0.00010083583835962528,
-    "holm_p": 0.009075225452366276,
+    "kci_p": 0.0001008358383596,
+    "holm_p": 0.0090752254523662,
     "residual_dcor": 0.6642436968282995,
     "scale_ratio": 8.185528927244185,
     "n_curation": 57,
     "thresholds": {
       "alpha": 0.05,
-      "effect_min": 0.2,
+      "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
     "results_file": "metadata/kci_screen_d2.csv"

@@ -280,14 +280,14 @@
       "EDP,lv"
     ],
     "decision": "selected",
-    "kci_p": 0.048000774953429914,
+    "kci_p": 0.0480007749534299,
     "holm_p": 1.0,
-    "residual_dcor": 0.36812064330010136,
+    "residual_dcor": 0.3681206433001013,
     "scale_ratio": 4.524430129148922,
     "n_curation": 126,
     "thresholds": {
       "alpha": 0.05,
-      "effect_min": 0.2,
+      "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
     "results_file": "metadata/kci_screen_d2.csv"

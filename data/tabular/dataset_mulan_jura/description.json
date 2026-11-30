@@ -140,14 +140,14 @@
       "Co"
     ],
     "decision": "kci_not_significant",
-    "kci_p": 0.14297078589063206,
+    "kci_p": 0.142970785890632,
     "holm_p": 1.0,
     "residual_dcor": null,
     "scale_ratio": 4.328731317918868,
     "n_curation": 72,
     "thresholds": {
       "alpha": 0.05,
-      "effect_min": 0.2,
+      "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
     "results_file": "metadata/kci_screen_d2.csv"

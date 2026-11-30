@@ -150,14 +150,14 @@
       "ered"
     ],
     "decision": "kci_not_significant",
-    "kci_p": 0.06880356088551354,
+    "kci_p": 0.0688035608855135,
     "holm_p": 1.0,
     "residual_dcor": null,
     "scale_ratio": 62.90149480374776,
     "n_curation": 282,
     "thresholds": {
       "alpha": 0.05,
-      "effect_min": 0.2,
+      "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
     "results_file": "metadata/kci_screen_d2.csv"

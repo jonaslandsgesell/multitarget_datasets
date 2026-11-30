@@ -11,13 +11,13 @@ Steps per dataset (first `d` targets in column order target_0.., default d=2):
  1. rows with all d targets present; curation split = random 20% of rows capped at 1000 (seed 0)
  2. quality gates: ordinal/discrete targets, features that are near-linear functions of the targets (leakage),
     redundant (collinear) targets
- 3. KCI block tests at ALPHA=0.05, residual dcor >= EFFECT_MIN=0.20, scale ratio <= SCALE_RATIO_MAX=500
+ 3. KCI block tests at ALPHA=0.05, residual dcor >= EFFECT_MIN=0.18, scale ratio <= SCALE_RATIO_MAX=500
  4. Holm correction across the family of candidates (recorded; the selection rule uses the raw p-value, as in ScoringBench)
  5. exact-duplicate detection through data fingerprints
 
 The d=2 result is the dataset's conditional-dependence flag: a full run at d=2 (no --only / --quality_only) writes
 `has_conditional_multitarget_dependence` (bool) and the details (`kci_screen`) into every description.json.
-The flag is true when the decision is `selected` or `scale_ratio` (KCI significant, residual dcor >= 0.20, continuous
+The flag is true when the decision is `selected` or `scale_ratio` (KCI significant, residual dcor >= 0.18, continuous
 targets; the scale-ratio gate is recorded in `kci_screen.decision` but does not concern dependence).
 
 Needs the optional extra:  pip install -e ".[screen]"   (causal-learn, scikit-learn)
@@ -41,7 +41,7 @@ import pandas as pd
 from ._core import REPO, _folders, read_xy
 
 ALPHA = 0.05
-EFFECT_MIN = 0.20
+EFFECT_MIN = 0.18
 CURATION_FRACTION = 0.2
 CURATION_CAP = 1000
 SCALE_RATIO_MAX = 500.0

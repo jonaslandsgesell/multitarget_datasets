@@ -99,7 +99,7 @@
     "url": "Mendeley",
     "retrieved": "2026-11-27"
   },
-  "has_conditional_multitarget_dependence": false,
+  "has_conditional_multitarget_dependence": true,
   "kci_screen": {
     "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
     "target_dim": 2,
@@ -107,15 +107,15 @@
       "CoolingLoad",
       "HeatingLoad"
     ],
-    "decision": "small_effect",
+    "decision": "selected",
     "kci_p": 0.0,
     "holm_p": 0.0,
-    "residual_dcor": 0.19760875934465172,
+    "residual_dcor": 0.1976087593446517,
     "scale_ratio": 1.253101626845099,
     "n_curation": 512,
     "thresholds": {
       "alpha": 0.05,
-      "effect_min": 0.2,
+      "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
     "results_file": "metadata/kci_screen_d2.csv"

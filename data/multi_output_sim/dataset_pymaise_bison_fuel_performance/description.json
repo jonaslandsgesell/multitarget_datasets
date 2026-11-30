@@ -139,14 +139,14 @@
       "max_fuel_centerline_temp"
     ],
     "decision": "kci_not_significant",
-    "kci_p": 0.10470465735650725,
+    "kci_p": 0.1047046573565072,
     "holm_p": 1.0,
     "residual_dcor": null,
     "scale_ratio": 23579556.96002598,
     "n_curation": 80,
     "thresholds": {
       "alpha": 0.05,
-      "effect_min": 0.2,
+      "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
     "results_file": "metadata/kci_screen_d2.csv"

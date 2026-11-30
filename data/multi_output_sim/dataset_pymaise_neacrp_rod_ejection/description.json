@@ -131,13 +131,13 @@
     ],
     "decision": "small_effect",
     "kci_p": 3.2518020590899255e-05,
-    "holm_p": 0.00305669393554453,
-    "residual_dcor": 0.15014634103344868,
+    "holm_p": 0.0030566939355445,
+    "residual_dcor": 0.1501463410334486,
     "scale_ratio": 1106.6466449270156,
     "n_curation": 400,
     "thresholds": {
       "alpha": 0.05,
-      "effect_min": 0.2,
+      "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
     "results_file": "metadata/kci_screen_d2.csv"

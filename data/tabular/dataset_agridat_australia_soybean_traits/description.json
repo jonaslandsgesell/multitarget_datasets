@@ -155,14 +155,14 @@
       "height"
     ],
     "decision": "kci_not_significant",
-    "kci_p": 0.05520600805365661,
+    "kci_p": 0.0552060080536566,
     "holm_p": 1.0,
     "residual_dcor": null,
     "scale_ratio": 2.622913493547769,
     "n_curation": 93,
     "thresholds": {
       "alpha": 0.05,
-      "effect_min": 0.2,
+      "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
     "results_file": "metadata/kci_screen_d2.csv"

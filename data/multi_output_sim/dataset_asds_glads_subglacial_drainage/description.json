@@ -135,14 +135,14 @@
       "log10Ts_mean"
     ],
     "decision": "small_effect",
-    "kci_p": 0.004230737931475104,
+    "kci_p": 0.0042307379314751,
     "holm_p": 0.3130746069291577,
     "residual_dcor": 0.1170323499926958,
     "scale_ratio": 1.5337137782011072,
     "n_curation": 122,
     "thresholds": {
       "alpha": 0.05,
-      "effect_min": 0.2,
+      "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
     "results_file": "metadata/kci_screen_d2.csv"

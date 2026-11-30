@@ -267,14 +267,14 @@
       "shear_modulus"
     ],
     "decision": "selected",
-    "kci_p": 0.0034691705765559355,
+    "kci_p": 0.0034691705765559,
     "holm_p": 0.2636569638182511,
-    "residual_dcor": 0.48414134265754877,
+    "residual_dcor": 0.4841413426575487,
     "scale_ratio": 1.6012071715950051,
     "n_curation": 515,
     "thresholds": {
       "alpha": 0.05,
-      "effect_min": 0.2,
+      "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
     "results_file": "metadata/kci_screen_d2.csv"
