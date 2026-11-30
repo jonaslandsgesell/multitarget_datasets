@@ -10,15 +10,12 @@ dataset_asds_maleckar_atrial_biomarkers,multi_output_sim,VERIFIED,CC BY 4.0
 dataset_asds_naca0012_cl_cd,multi_output_sim,VERIFIED,"CC BY 4.0 (data), MIT (code) - paulcon/as-data-sets"
 dataset_asds_torord_ionic_calcium,multi_output_sim,VERIFIED,CC BY 4.0 (cc-by-4.0)
 dataset_cts_cylinder_buckling_doe,multi_output_sim,VERIFIED,CC-BY-4.0
-dataset_e3sm_elm_wetland_methane,multi_output_sim,VERIFIED,CC-BY-4.0
 dataset_edboplus_virtual_kinetics,multi_output_sim,VERIFIED,MIT
 dataset_fbpic_lpa_multiobjective,multi_output_sim,VERIFIED,CC-BY-4.0
-dataset_gene_mastu_pedestal_linear,multi_output_sim,VERIFIED,CC-BY-4.0
 dataset_hip_implant_contact_fem,multi_output_sim,VERIFIED,CC-BY-4.0
 dataset_htgr_microreactor_quadrant_flux,multi_output_sim,VERIFIED,"MIT (original repo) / CC-BY-4.0 (as-data-sets, pyMAISE copy)"
 dataset_icub_dyn_2,multi_output_sim,VERIFIED,CC-BY-4.0
 dataset_kerman_office_energyplus_eui,multi_output_sim,VERIFIED,CC-BY-4.0
-dataset_nh3_h2_combustion_jsr,multi_output_sim,VERIFIED,CC BY 4.0
 dataset_nrel_fowt_fatigue_del,multi_output_sim,VERIFIED,Creative Commons Attribution 4.0 International (cc-by-4.0)
 dataset_piezo_quadfinger_harvester,multi_output_sim,VERIFIED,CC BY 4.0
 dataset_plate_bolted_natural_frequencies,multi_output_sim,VERIFIED,CC BY 4.0
@@ -30,32 +27,19 @@ dataset_tces_fin_hydrate_storage,multi_output_sim,VERIFIED,CC BY 4.0
 dataset_u3a_cold_region_design_12obj,multi_output_sim,VERIFIED,CC BY 4.0
 dataset_ule_residential_ann_egy,multi_output_sim,VERIFIED,CC BY 4.0
 dataset_aflow_agl_debye_thermal_conductivity,multi_property,VERIFIED,cc-by-4.0 (Creative Commons Attribution 4.0 International)
-dataset_aluminum_alloy_textmined_tensile,multi_property,VERIFIED,Creative Commons Attribution 4.0 International (cc-by-4.0)
-dataset_austrian_nir_soil_spectral_library,multi_property,VERIFIED,cc-by-4.0 (Creative Commons Attribution 4.0 International)
-dataset_azodi_white_spruce_gp,multi_property,VERIFIED,cc-zero (CC0 1.0 Universal)
 dataset_biomass_pyrolysis_bioliquid_water,multi_property,VERIFIED,cc-by-4.0 (Creative Commons Attribution 4.0 International)
 dataset_brgoch_superhard_moduli,multi_property,VERIFIED,MIT
 dataset_chemometrics_nir_glucose_ethanol,multi_property,VERIFIED,GPL (>= 3)
-dataset_copolymer_md_properties,multi_property,VERIFIED,cc-by-4.0 (Creative Commons Attribution 4.0 International)
-dataset_eucalyptus_f2_hybrid_gs,multi_property,VERIFIED,CC0-1.0
-dataset_kothari_leaf_litter_chemistry,multi_property,VERIFIED,CC0-1.0
-dataset_ksu_wheat_enduse_quality_gs,multi_property,VERIFIED,CC0-1.0
-dataset_milk_nir_transmittance_composition,multi_property,VERIFIED,CC-BY-4.0
-dataset_nuclear_subsized_tensile,multi_property,VERIFIED,Creative Commons Attribution 4.0 International (cc-by-4.0)
 dataset_olympus_lnp3_formulation,multi_property,VERIFIED,MIT (repository LICENSE; copyright Aspuru-Guzik group repo)
 dataset_olympus_redoxmers,multi_property,VERIFIED,MIT (repository LICENSE; copyright Aspuru-Guzik group repo)
 dataset_perovskite_modules_pce_jsc_ff,multi_property,VERIFIED,Creative Commons Attribution 4.0 International (cc-by-4.0)
-dataset_prospectr_nirsoil_chimiometrie2006,multi_property,VERIFIED,MIT + file LICENSE (copyright 2014-2026 Leonardo Ramirez Lopez)
 dataset_qtl2_iron_f2_liver_spleen,multi_property,VERIFIED,GPL-3 (package licence; GitHub: LICENSE.md)
 dataset_qtl_multitrait_arabidopsis_metabolites,multi_property,VERIFIED,GPL-3 (package licence)
 dataset_recycled_aggregate_concrete_mech,multi_property,VERIFIED,CC BY 4.0
 dataset_sensaifood_grainit_cereal_nir,multi_property,VERIFIED,Creative Commons Attribution 4.0 International (cc-by-4.0)
 dataset_soil_p_adsorption_isotherm,multi_property,VERIFIED,Creative Commons Attribution 4.0 International (cc-by-4.0)
-dataset_tomato_nir_taste_compounds,multi_property,VERIFIED,CC BY-SA 4.0
-dataset_ucph_sugar_process_fluorescence,multi_property,VERIFIED,"No formal licence; ""available for public use"", provided ""as is"" (ucphchemometrics.com datasets page)"
 dataset_agridat_australia_soybean_traits,tabular,VERIFIED,MIT + file LICENSE
 dataset_agridat_lehner_soybean_white_mold,tabular,VERIFIED,"GPL-3 (data set, per Rd 'Data included here via GPL3 license.'); package MIT + file LICENSE"
-dataset_aisi12l14_turning_roughness_descriptors,tabular,VERIFIED,cc-by-4.0 (Creative Commons Attribution 4.0 International)
 dataset_camels_us_signatures,tabular,VERIFIED,cc-by-4.0 (Creative Commons Attribution 4.0 International)
 dataset_candisc_hsb_scores,tabular,VERIFIED,GPL (>= 2)
 dataset_drf_births_natality,tabular,VERIFIED,MIT (repository) + NCHS Data User Agreement (underlying CDC natality data)
@@ -68,12 +52,9 @@ dataset_injection_pp_parts_weight_energy,tabular,VERIFIED,CC-BY-4.0
 dataset_inputsens_gcc,tabular,VERIFIED,CC-BY-4.0
 dataset_inputsens_poppler,tabular,VERIFIED,CC-BY-4.0
 dataset_inputsens_x264,tabular,VERIFIED,CC-BY-4.0
-dataset_knee_contact_force,tabular,VERIFIED,CC-BY-4.0
-dataset_maison_llf_recovery,tabular,VERIFIED,CC0-1.0
 dataset_mcmcglmm_bluetit_tarsus_back,tabular,VERIFIED,GPL-2.0-or-later
 dataset_meuse_heavy_metals,tabular,VERIFIED,GPL-2.0-or-later
 dataset_mulan_scpf,tabular,VERIFIED,Public (OpenML 'licence' field; no further terms stated)
-dataset_nao_drifter_velocity,tabular,VERIFIED,CC-BY-4.0
 dataset_nyc_taxi_dropoff,tabular,VERIFIED,"MIT (repository LICENSE, verbatim in LICENSE.txt); no separate licence stated for the NYC TLC trip data"
 dataset_pvd_alcu_apc_spc_metrology,tabular,VERIFIED,Creative Commons Attribution 4.0 International (cc-by-4.0)
 dataset_rrr_combo17_galaxy_izenman,tabular,VERIFIED,GPL-3 (package licence)
@@ -83,12 +64,9 @@ dataset_sru_sulfur_recovery_unit,tabular,VERIFIED,CC BY 4.0
 dataset_systemfit_ppine_growth,tabular,VERIFIED,GPL (>= 2)
 dataset_tamu_maize_uav_growth_n,tabular,VERIFIED,CC BY 4.0
 dataset_tropical_tree_agb_bgb_vietnam,tabular,VERIFIED,CC BY 4.0
-dataset_uci_communities_crime_unnorm,tabular,VERIFIED,CC BY 4.0
-dataset_uci_gas_turbine_co_nox,tabular,VERIFIED,CC BY 4.0
 dataset_uci_residential_building,tabular,VERIFIED,CC BY 4.0
 dataset_uci_stock_portfolio,tabular,VERIFIED,CC BY 4.0
 dataset_uci_tetouan_power,tabular,VERIFIED,CC BY 4.0
-dataset_uci_ujiindoorloc,tabular,VERIFIED,CC BY 4.0
 dataset_wonji_biomass_boiler_mimo,tabular,VERIFIED,CC BY 4.0
 dataset_zeus_gpu_power_trace,tabular,VERIFIED,Apache-2.0
 dataset_zurich_3d_bodyscan_composition,tabular,VERIFIED,CC BY 4.0
@@ -98,7 +76,6 @@ dataset_dheur_feldman_protein_f7_rmsd,tabular,VERIFIED,MIT (repository LICENSE);
 dataset_dheur_feldman_blogfeedback,tabular,VERIFIED,MIT (repository LICENSE); original data: see LICENSE.txt
 dataset_dheur_feldman_kc_house,tabular,VERIFIED,MIT (repository LICENSE); original data: see LICENSE.txt
 dataset_dheur_camehl_household_expenditure,tabular,VERIFIED,MIT (repository LICENSE); original data: see LICENSE.txt
-dataset_avonet_bird_morphology,tabular,VERIFIED,CC BY 4.0
 dataset_biogen_adme_clearance_efflux,multi_property,VERIFIED,MIT (repository LICENSE)
 dataset_moleculenet_qm8_rdkit,multi_property,VERIFIED,MIT (repository LICENSE); SMILES CC0 1.0 (QM9)
 dataset_moleculenet_qm9_rdkit,multi_property,VERIFIED,CC0 1.0 (original QM9 deposit on figshare)
@@ -117,9 +94,7 @@ dataset_mulan_scm1d,tabular,VERIFIED,Public (OpenML 'licence' field)
 dataset_mulan_scm20d,tabular,VERIFIED,Public (OpenML 'licence' field)
 dataset_mulan_slump,multi_property,VERIFIED,Public (OpenML 'licence' field)
 dataset_openml_youtube_personality,tabular,VERIFIED,Public (OpenML 'licence' field)
-dataset_statlib_tecator_meat_nir,multi_property,VERIFIED,Public domain with permission note (Tecator statement; OpenML 'Public')
 dataset_mass_crabs_morphology,tabular,VERIFIED,GPL-2 | GPL-3 (R package MASS)
-dataset_uci_beijing_multisite_air_quality,tabular,VERIFIED,CC BY 4.0
 dataset_uci_large_wave_farm_perth49,multi_output_sim,VERIFIED,CC BY 4.0
 dataset_uci_porto_taxi_destination,tabular,VERIFIED,CC BY 4.0
 dataset_uci_student_performance,tabular,VERIFIED,CC BY 4.0

@@ -29,6 +29,17 @@ def _folders() -> dict[str, Path]:
     return {f.name[len("dataset_"):]: f for f in sorted(data_dir().glob("*/dataset_*")) if (f / "description.json").exists()}
 
 
+def dependent_data_dir() -> Path:
+    return Path(os.environ.get("MTD_DEPENDENT_DATA_DIR", REPO / "dependent_datasets"))
+
+
+def _dependent_folders() -> dict[str, Path]:
+    d = dependent_data_dir()
+    if not d.is_dir():
+        return {}
+    return {f.name[len("dataset_"):]: f for f in sorted(d.glob("*/dataset_*")) if (f / "description.json").exists()}
+
+
 DEPENDENCE_FLAG = "has_conditional_multitarget_dependence"
 
 
@@ -42,9 +53,14 @@ def list_datasets(conditionally_dependent: bool | None = None) -> list[str]:
             if bool(json.loads((f / "description.json").read_text(encoding="utf-8")).get(DEPENDENCE_FLAG)) == conditionally_dependent]
 
 
+def list_dependent_datasets() -> list[str]:
+    """Slugs of experimental dependent datasets (with fixed splits or group structures)."""
+    return list(_dependent_folders())
+
+
 def _folder(name: str) -> Path:
     name = name[len("dataset_"):] if name.startswith("dataset_") else name
-    f = _folders().get(name)
+    f = _folders().get(name) or _dependent_folders().get(name)
     if f is None:
         raise KeyError(f"unknown dataset '{name}'; see show_datasets()")
     return f
@@ -89,30 +105,15 @@ def build(folder: Path, out_dir: Path | None = None) -> None:
 
 
 def read_xy(folder: Path, build_missing: bool = True) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """(X, Y) of a dataset folder; a recipe-only dataset is built from its source on first use."""
+    """(X, Y) of a dataset folder."""
     d = xy_dir(folder)
     if d is None:
-        desc = json.loads((folder / "description.json").read_text())
-        if not (is_recipe_only(desc) and build_missing):
-            raise FileNotFoundError(f"no X.parquet/Y.parquet for {folder.name}")
-        d = cache_dir() / folder.name[len("dataset_"):]
-        print(f"{folder.name}: recipe-only (the licence does not allow shipping the data); "
-              f"building it from the source into {d} ...", file=sys.stderr)
-        build(folder, d)
-        checks = (desc.get("verification") or {}).get("checks", {})
-        X, Y = pd.read_parquet(d / "X.parquet"), pd.read_parquet(d / "Y.parquet")
-        if checks.get("content_hash_X") and (content_hash(X), content_hash(Y)) != (checks["content_hash_X"], checks["content_hash_Y"]):
-            print(f"WARNING {folder.name}: rebuilt data differs from the verified build (the source may have changed; "
-                  f"hashes are computed with pandas >= 3)", file=sys.stderr)
-        return X, Y
+        raise FileNotFoundError(f"no X.parquet/Y.parquet for {folder.name}")
     return pd.read_parquet(d / "X.parquet"), pd.read_parquet(d / "Y.parquet")
 
 
 def load(name: str) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Return (X, Y); Y columns are target_0..target_{d_y-1}, original names in info(name)['target_cols'].
-
-    Recipe-only datasets (info(name)['redistribution'] == 'recipe_only') are downloaded from the original
-    source and built into cache_dir() on first use."""
+    """Return (X, Y); Y columns are target_0..target_{d_y-1}, original names in info(name)['target_cols']."""
     return read_xy(_folder(name))
 
 
@@ -168,7 +169,7 @@ def show_datasets(stats: bool = True, family: str | None = None, print_table: bo
     """Overview of all datasets: name, family, licence, redistribution, provenance tier, n, d_x, d_y and X/Y statistics.
 
     stats=True reads precomputed statistics (metadata/dataset_stats.csv and, if present, the d=2 conditional-dependence
-    screen metadata/kci_screen_d2.csv) and computes missing ones from the parquets (never downloads recipe-only data).
+    screen metadata/kci_screen_d2.csv) and computes missing ones from the parquets.
     Returns the DataFrame (and prints it unless print_table=False).
     """
     cache = REPO / "metadata" / "dataset_stats.csv"

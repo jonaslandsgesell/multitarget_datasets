@@ -89,12 +89,12 @@ def main() -> None:
         w.writerows(rows)
     md = ["# Multi-target regression datasets — index", "",
           f"{len(rows)} datasets. Columns: where it was found (paper/search route), original source, download host.", "",
-          "| dataset | family | n | d_x | d_y | host | found via | original source | tier | data | audit | cond. dep. (d=2) |",
-          "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+          "| dataset | family | n | d_x | d_y | host | found via | original source | tier | audit | cond. dep. (d=2) |",
+          "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         md.append(f"| [{r['dataset_id']}](../data/{r['task_family']}/{r['dataset_id']}/description.json) | {r['task_family']} | {r['n_observations']} | "
                   f"{r['d_x']} | {r['d_y']} | [{r['host']}]({r['url']}) | {str(r['found_via'])[:120]} | "
-                  f"{str(r['original_source'])[:120]} | {r['provenance_tier']} | {'recipe' if r['redistribution'] == 'recipe_only' else 'parquet'} | {r['audit_status']} | "
+                  f"{str(r['original_source'])[:120]} | {r['provenance_tier']} | {r['audit_status']} | "
                   f"{ {True: 'yes', False: 'no'}.get(r['has_conditional_multitarget_dependence'], '-') } |")
     (ROOT / "index" / "INDEX.md").write_text("\n".join(md) + "\n")
     print(f"wrote {out_csv} and INDEX.md with {len(rows)} rows")
