@@ -257,6 +257,13 @@
   "license": "MIT (repository LICENSE)",
   "source_papers": [
     {
+      "title": "Probabilistic Contrastive Pretraining for Multi-task ADME Property Prediction",
+      "authors": "Y. Xue, S. P. Veccham, S. Paliwal, T. Shimko, M. Livne",
+      "year": 2026,
+      "arxiv_id": "2606.11508",
+      "doi": "10.48550/arXiv.2606.11508",
+      "url": "https://arxiv.org/abs/2606.11508"    },
+    {
       "title": "Prospective Validation of Machine Learning Algorithms for ADME Prediction: An Industrial Perspective",
       "authors": "Fang et al.",
       "year": 2023,
@@ -266,19 +273,20 @@
     }
   ],
   "target_provenance": {
-    "quote": "The file \"ADME_public_set_3521.csv\" contains the compound Smiles, vendor and vendor ID, and the experimental log(properties) for six endpoints: HLM, RLM, Solubility, MDR1-MDCK ER, hPPB, and rPPB",
-    "location": "https://github.com/molecularinformatics/Computational-ADME/blob/b00df003de117ce9e5b381afd886095c5f2af2d5/README.md (section Data)",
+    "quote": "[Data creators, repository README:] The file \"ADME_public_set_3521.csv\" contains the compound Smiles, vendor and vendor ID, and the experimental log(properties) for six endpoints: HLM, RLM, Solubility, MDR1-MDCK ER, hPPB, and rPPB [Xue et al. 2026, arXiv:2606.11508, Appendix C, 'Biogen':] The Biogen ADME dataset [Fang et al., 2023] comprises six endpoints with 3.5K unique molecules. We discarded two of the six endpoints - human and rat plasma protein binding - due to their small size (194 and 168 unique molecules respectively, compared to 2,172-3,086 across the four endpoints we kept). We use the Human Liver Microsomal Clearance (intrinsic), Rat Liver Microsomal Clearance (intrinsic), MDR1-MDCK efflux ratio, and solubility at pH 6.8.",
+    "location": "https://github.com/molecularinformatics/Computational-ADME/blob/b00df003de117ce9e5b381afd886095c5f2af2d5/README.md (section Data); https://arxiv.org/html/2606.11508v1 (Appendix C, 'Biogen')",
     "verbatim": true
   },
-  "notes": "prepare: RDKit 2D descriptors (217) from SMILES, then drop SMILES; keep rows with all three targets (2,428; HLM+RLM only: 3,049). Residual Spearman HLM-RLM 0.57, HLM-MDR1 -0.21 (our check). Human vs rat microsomal clearance is the textbook cross-species dependence. PPB pairs have <200 rows.",
+  "notes": "Targets are a subset: no source models exactly these three jointly. The closest is Xue et al. (2026, arXiv:2606.11508), who use this table (Fang et al. 2023) with four of its six endpoints - HLM_CLint, RLM_CLint, MDR1-MDCK ER and solubility at pH 6.8 - and drop the two plasma-protein-binding endpoints for small size. Solubility is left out here because the benchmark needs complete Y vectors: complete cases are 2,428 rows for these three targets but only 1,533 with solubility added (HLM+RLM only: 3,049; all four with NaN allowed: 3,510). Xue et al. do not need complete cases - they compute losses only on observed labels - and use a Bemis-Murcko scaffold split, not the random split used here. prepare: RDKit 2D descriptors (217) from SMILES, then drop SMILES; keep rows with all three targets. Residual Spearman HLM-RLM 0.57, HLM-MDR1 -0.21 (our check). Human vs rat microsomal clearance is the textbook cross-species dependence. PPB pairs have <200 rows.",
   "found_via": {
-    "route": "imported from MT_ScoringBench_Datasets (datasets.json entry 'github/biogen_adme', commit a3fbbcb); targets declared by the paper there",
-    "paper": "Fang et al. (2023), J. Chem. Inf. Model. 63, doi:10.1021/acs.jcim.3c00160",
+    "route": "imported from MT_ScoringBench_Datasets (datasets.json entry 'github/biogen_adme', commit a3fbbcb); target set re-reviewed manually 2026-12-06",
+    "paper": "Xue, Veccham, Paliwal, Shimko & Livne (2026), Probabilistic Contrastive Pretraining for Multi-task ADME Property Prediction, arXiv:2606.11508 (Appendix C: four joint endpoints on this table); data: Fang et al. (2023), J. Chem. Inf. Model. 63, doi:10.1021/acs.jcim.3c00160",
+    "note": "The three targets here are a subset of the four endpoints modelled jointly in arXiv:2606.11508; solubility at pH 6.8 was removed because the benchmark needs complete Y vectors (2,428 complete rows without it, 1,533 with it). No source uses exactly these three targets.",
     "query": null
   },
-  "provenance_tier": "A",
-  "audit_status": "imported_not_audited",
-  "audit_note": "Tier A assigned at import from the MT_ScoringBench entry (targets_declared_by=paper) and its notes; not re-audited by the independent provenance audit (provenance/audit.jsonl).",
+  "provenance_tier": "B",
+  "audit_status": "ok_B",
+  "audit_note": "Tier B (2026-12-06, manual review; was tier A at import from the MT_ScoringBench entry, not re-audited then). The data creators declare all six endpoints of this table as measured outputs, and Xue et al. (2026, arXiv:2606.11508) model four of them jointly on this table, but no source uses exactly these three: solubility at pH 6.8 was dropped here to keep complete Y vectors. Downgraded to B because the target set is our subset, not a source's declaration.",
   "license_verified": {
     "status": "VERIFIED",
     "license": "MIT (repository LICENSE)",

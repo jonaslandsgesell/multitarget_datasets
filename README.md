@@ -29,8 +29,8 @@ Command line: `mtd-show [--family tabular] [--no-stats]`.
 
 | family | datasets | | provenance tier | datasets |
 |---|---|---|---|---|
-| `tabular` | 56 | | A (declared by the data creators) | 81 |
-| `multi_property` | 16 | | B (defined by a paper on this table) | 21 |
+| `tabular` | 56 | | A (declared by the data creators) | 80 |
+| `multi_property` | 16 | | B (defined by a paper on this table) | 22 |
 | `multi_output_sim` | 29 | | C (weaker, see below) | 0 |
 | `multi_horizon` | 1 | | | |
 
