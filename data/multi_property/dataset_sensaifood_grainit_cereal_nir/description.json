@@ -458,25 +458,25 @@
     "url": "Zenodo",
     "retrieved": "2026-11-27"
   },
-  "has_conditional_multitarget_dependence": false,
+  "has_conditional_multitarget_dependence": true,
   "kci_screen": {
-    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "protocol": "kci_continuous_audited_v4 (all targets, max pairwise residual dcor)",
     "target_dim": 2,
     "targets": [
       "Protein",
       "Moisture"
     ],
-    "decision": "kci_not_significant",
-    "kci_p": 0.277802740593118,
+    "decision": "selected",
+    "kci_p": 0.045813538355385264,
     "holm_p": 1.0,
-    "residual_dcor": null,
-    "scale_ratio": 1.9682705428496872,
-    "n_curation": 137,
+    "residual_dcor": 0.3692250773686355,
+    "scale_ratio": 1.774141524836901,
+    "n_curation": 200,
     "thresholds": {
       "alpha": 0.05,
       "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
-    "results_file": "metadata/kci_screen_d2.csv"
+    "results_file": "metadata/kci_screen.csv"
   }
 }

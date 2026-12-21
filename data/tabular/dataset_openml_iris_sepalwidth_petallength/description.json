@@ -120,25 +120,25 @@
       "content_hash_Y": "71c26d72e41cf6f3"
     }
   },
-  "has_conditional_multitarget_dependence": true,
+  "has_conditional_multitarget_dependence": false,
   "kci_screen": {
-    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "protocol": "kci_continuous_audited_v4 (all targets, max pairwise residual dcor)",
     "target_dim": 2,
     "targets": [
       "Sepal.Width",
       "Petal.Length"
     ],
-    "decision": "selected",
-    "kci_p": 0.0191036436566275,
-    "holm_p": 1.0,
-    "residual_dcor": 0.3802477333685722,
-    "scale_ratio": 4.01583783825225,
-    "n_curation": 30,
+    "decision": "small_effect",
+    "kci_p": 0.007465935239795329,
+    "holm_p": 0.31356928007140383,
+    "residual_dcor": 0.0,
+    "scale_ratio": 4.0500912648378975,
+    "n_curation": 150,
     "thresholds": {
       "alpha": 0.05,
       "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
-    "results_file": "metadata/kci_screen_d2.csv"
+    "results_file": "metadata/kci_screen.csv"
   }
 }

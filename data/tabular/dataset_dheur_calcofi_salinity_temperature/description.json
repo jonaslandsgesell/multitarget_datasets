@@ -125,7 +125,7 @@
   },
   "has_conditional_multitarget_dependence": true,
   "kci_screen": {
-    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "protocol": "kci_continuous_audited_v4 (all targets, max pairwise residual dcor)",
     "target_dim": 2,
     "targets": [
       "T_degC",
@@ -134,7 +134,7 @@
     "decision": "selected",
     "kci_p": 0.0,
     "holm_p": 0.0,
-    "residual_dcor": 0.3097258100917784,
+    "residual_dcor": 0.30972581009177846,
     "scale_ratio": 8.264307370745763,
     "n_curation": 1000,
     "thresholds": {
@@ -142,6 +142,6 @@
       "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
-    "results_file": "metadata/kci_screen_d2.csv"
+    "results_file": "metadata/kci_screen.csv"
   }
 }

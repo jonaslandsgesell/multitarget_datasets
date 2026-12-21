@@ -369,25 +369,47 @@
     "url": "CRAN",
     "retrieved": "2026-11-27"
   },
-  "has_conditional_multitarget_dependence": false,
+  "has_conditional_multitarget_dependence": true,
   "kci_screen": {
-    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
-    "target_dim": 2,
+    "protocol": "kci_continuous_audited_v4 (all targets, max pairwise residual dcor)",
+    "target_dim": 24,
     "targets": [
       "X3.Hydroxypropyl",
-      "X4.Hydroxybutyl"
+      "X4.Hydroxybutyl",
+      "X4.Methylsulfinylbutyl",
+      "X3.Butenyl",
+      "X3.Methylthiopropyl",
+      "X3.Methylsulfinylpropyl",
+      "X7.Methylsulfinylheptyl",
+      "X4.Methylthiobutyl",
+      "X5.Methylsulfinylpentyl",
+      "X5.Methylthiopentyl",
+      "X2.Propenyl",
+      "X3.Benzoyloxypropyl",
+      "X6.Methylthiohexyl",
+      "X6.Methylsulfinylhexyl",
+      "X4.Benzoyloxybutyl",
+      "X7.Methylthioheptyl",
+      "X5.Benzoyloxypentyl",
+      "X6.Benzoyloxyhexyl",
+      "Quercetin.deoxyhexosyl.dihexoside",
+      "Kaempferol.dideoxyhexosyl.dihexoside",
+      "Quercetin.deoxyhexosyl.hexoside",
+      "Isohamnetin.deoxyhesoxyl.dihexoside",
+      "Isohamnetin.deoxyhesoxyl.hexoside",
+      "Kaempferol.dideoxyhexosyl.hexoside"
     ],
-    "decision": "kci_not_significant",
-    "kci_p": 0.2747570959422991,
-    "holm_p": 1.0,
-    "residual_dcor": null,
-    "scale_ratio": 60.07571247560645,
-    "n_curation": 32,
+    "decision": "scale_ratio",
+    "kci_p": 2.385194286635972e-06,
+    "holm_p": 0.0001550376286313382,
+    "residual_dcor": 0.7823478940739258,
+    "scale_ratio": 2193.6986731016605,
+    "n_curation": 158,
     "thresholds": {
       "alpha": 0.05,
       "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
-    "results_file": "metadata/kci_screen_d2.csv"
+    "results_file": "metadata/kci_screen.csv"
   }
 }

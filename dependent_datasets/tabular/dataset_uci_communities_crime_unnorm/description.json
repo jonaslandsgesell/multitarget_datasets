@@ -288,25 +288,31 @@
     "url": "https://archive.ics.uci.edu/dataset/211/communities+and+crime+unnormalized",
     "retrieved": "2026-11-27"
   },
-  "has_conditional_multitarget_dependence": false,
+  "has_conditional_multitarget_dependence": true,
   "kci_screen": {
-    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
-    "target_dim": 2,
+    "protocol": "kci_continuous_audited_v4 (all targets, max pairwise residual dcor)",
+    "target_dim": 8,
     "targets": [
       "murdPerPop",
-      "rapesPerPop"
+      "rapesPerPop",
+      "robbbPerPop",
+      "assaultPerPop",
+      "burglPerPop",
+      "larcPerPop",
+      "autoTheftPerPop",
+      "arsonsPerPop"
     ],
-    "decision": "kci_not_significant",
-    "kci_p": 0.42589180924007486,
-    "holm_p": 1.0,
-    "residual_dcor": null,
-    "scale_ratio": 4.041945315957345,
-    "n_curation": 401,
+    "decision": "selected",
+    "kci_p": 7.232214827013195e-12,
+    "holm_p": 7.955436309714514e-11,
+    "residual_dcor": 0.5362683750135215,
+    "scale_ratio": 176.43958450716624,
+    "n_curation": 380,
     "thresholds": {
       "alpha": 0.05,
-      "effect_min": 0.2,
+      "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
-    "results_file": "metadata/kci_screen_d2.csv"
+    "results_file": "metadata/kci_screen_dependent.csv"
   }
 }

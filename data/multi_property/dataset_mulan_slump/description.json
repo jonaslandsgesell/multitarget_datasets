@@ -125,23 +125,24 @@
   },
   "has_conditional_multitarget_dependence": true,
   "kci_screen": {
-    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
-    "target_dim": 2,
+    "protocol": "kci_continuous_audited_v4 (all targets, max pairwise residual dcor)",
+    "target_dim": 3,
     "targets": [
       "SLUMP_cm",
-      "FLOW_cm"
+      "FLOW_cm",
+      "Compressive_Strength_Mpa"
     ],
     "decision": "selected",
-    "kci_p": 0.025853390185601,
-    "holm_p": 1.0,
-    "residual_dcor": 0.9329698059997104,
-    "scale_ratio": 1.8491382041558104,
-    "n_curation": 21,
+    "kci_p": 2.8447605882275795e-05,
+    "holm_p": 0.001678408747054272,
+    "residual_dcor": 0.7763558448961071,
+    "scale_ratio": 2.241399656555845,
+    "n_curation": 103,
     "thresholds": {
       "alpha": 0.05,
       "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
-    "results_file": "metadata/kci_screen_d2.csv"
+    "results_file": "metadata/kci_screen.csv"
   }
 }

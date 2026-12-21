@@ -103,23 +103,24 @@
   },
   "has_conditional_multitarget_dependence": true,
   "kci_screen": {
-    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
-    "target_dim": 2,
+    "protocol": "kci_continuous_audited_v4 (all targets, max pairwise residual dcor)",
+    "target_dim": 3,
     "targets": [
       "Temperature (degc)",
-      "Pressure (PSI)"
+      "Pressure (PSI)",
+      "Drum level (%)"
     ],
     "decision": "selected",
-    "kci_p": 0.0015927513787467,
-    "holm_p": 0.1321983644359764,
-    "residual_dcor": 0.9600961972981754,
-    "scale_ratio": 7.579846072782209,
-    "n_curation": 40,
+    "kci_p": 2.9723891481481246e-06,
+    "holm_p": 0.00019023290548147997,
+    "residual_dcor": 0.8017865516905346,
+    "scale_ratio": 6.732142889837889,
+    "n_curation": 200,
     "thresholds": {
       "alpha": 0.05,
       "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
-    "results_file": "metadata/kci_screen_d2.csv"
+    "results_file": "metadata/kci_screen.csv"
   }
 }

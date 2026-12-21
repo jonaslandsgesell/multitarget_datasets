@@ -106,23 +106,24 @@
   },
   "has_conditional_multitarget_dependence": true,
   "kci_screen": {
-    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
-    "target_dim": 2,
+    "protocol": "kci_continuous_audited_v4 (all targets, max pairwise residual dcor)",
+    "target_dim": 3,
     "targets": [
       "Skin friction Cf",
-      "Windage"
+      "Windage",
+      "Nu"
     ],
-    "decision": "selected",
-    "kci_p": 0.0144014855627133,
-    "holm_p": 0.9937025038272224,
-    "residual_dcor": 0.1873322274223988,
-    "scale_ratio": 462.21591010318775,
+    "decision": "scale_ratio",
+    "kci_p": 0.01183729312036319,
+    "holm_p": 0.4853290179348908,
+    "residual_dcor": 0.2829809913053759,
+    "scale_ratio": 3302.042720431776,
     "n_curation": 240,
     "thresholds": {
       "alpha": 0.05,
       "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
-    "results_file": "metadata/kci_screen_d2.csv"
+    "results_file": "metadata/kci_screen.csv"
   }
 }

@@ -126,25 +126,26 @@
       "content_hash_Y": "409161ea5bac3253"
     }
   },
-  "has_conditional_multitarget_dependence": false,
+  "has_conditional_multitarget_dependence": true,
   "kci_screen": {
-    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
-    "target_dim": 2,
+    "protocol": "kci_continuous_audited_v4 (all targets, max pairwise residual dcor)",
+    "target_dim": 3,
     "targets": [
       "CW",
-      "FL"
+      "FL",
+      "RW"
     ],
-    "decision": "kci_not_significant",
-    "kci_p": 0.3611828230984835,
-    "holm_p": 1.0,
-    "residual_dcor": null,
-    "scale_ratio": 2.244269233504636,
-    "n_curation": 40,
+    "decision": "selected",
+    "kci_p": 0.0011531546703085205,
+    "holm_p": 0.057657733515426024,
+    "residual_dcor": 0.3572762368215078,
+    "scale_ratio": 3.0590421521473408,
+    "n_curation": 200,
     "thresholds": {
       "alpha": 0.05,
       "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
-    "results_file": "metadata/kci_screen_d2.csv"
+    "results_file": "metadata/kci_screen.csv"
   }
 }

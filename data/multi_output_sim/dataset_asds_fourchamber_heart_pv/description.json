@@ -260,23 +260,41 @@
   },
   "has_conditional_multitarget_dependence": true,
   "kci_screen": {
-    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
-    "target_dim": 2,
+    "protocol": "kci_continuous_audited_v4 (all targets, max pairwise residual dcor)",
+    "target_dim": 20,
     "targets": [
       "EDV_LV",
-      "EDP_LV"
+      "EDP_LV",
+      "ESV_LV",
+      "pmax_LV",
+      "dpdt_max_LV",
+      "dpdt_min_LV",
+      "EDV_RV",
+      "EDP_RV",
+      "ESV_RV",
+      "pmax_RV",
+      "dpdt_max_RV",
+      "dpdt_min_RV",
+      "EDV_LA",
+      "ESV_LA",
+      "EDVvwave_LA",
+      "pmax_LA",
+      "EDV_RA",
+      "ESV_RA",
+      "EDVvwave_RA",
+      "pmax_RA"
     ],
     "decision": "selected",
-    "kci_p": 0.0029203969535079,
-    "holm_p": 0.2277909623736229,
-    "residual_dcor": 0.4351275600569073,
-    "scale_ratio": 8.583824958400813,
-    "n_curation": 81,
+    "kci_p": 0.0,
+    "holm_p": 0.0,
+    "residual_dcor": 0.6803250878169128,
+    "scale_ratio": 374.01077055308895,
+    "n_curation": 200,
     "thresholds": {
       "alpha": 0.05,
       "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
-    "results_file": "metadata/kci_screen_d2.csv"
+    "results_file": "metadata/kci_screen.csv"
   }
 }

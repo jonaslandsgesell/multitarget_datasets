@@ -101,23 +101,23 @@
   },
   "has_conditional_multitarget_dependence": true,
   "kci_screen": {
-    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "protocol": "kci_continuous_audited_v4 (all targets, max pairwise residual dcor)",
     "target_dim": 2,
     "targets": [
       "AGL Debye temperature (K)",
       "AGL thermal conductivity (300 K) (W m-1\u00a0K-1)"
     ],
     "decision": "selected",
-    "kci_p": 0.0009147114367225,
-    "holm_p": 0.0795798949948578,
-    "residual_dcor": 0.5553261913062434,
-    "scale_ratio": 18.950181658975477,
-    "n_curation": 196,
+    "kci_p": 1.0727278498823267e-07,
+    "holm_p": 7.401822164188054e-06,
+    "residual_dcor": 0.43809303049660886,
+    "scale_ratio": 17.690319031467844,
+    "n_curation": 200,
     "thresholds": {
       "alpha": 0.05,
       "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
-    "results_file": "metadata/kci_screen_d2.csv"
+    "results_file": "metadata/kci_screen.csv"
   }
 }

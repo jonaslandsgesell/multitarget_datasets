@@ -89,7 +89,7 @@ def main() -> None:
         w.writerows(rows)
     md = ["# Multi-target regression datasets — index", "",
           f"{len(rows)} datasets. Columns: where it was found (paper/search route), original source, download host.", "",
-          "| dataset | family | n | d_x | d_y | host | found via | original source | tier | audit | cond. dep. (d=2) |",
+          "| dataset | family | n | d_x | d_y | host | found via | original source | tier | audit | cond. dep. |",
           "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         md.append(f"| [{r['dataset_id']}](../data/{r['task_family']}/{r['dataset_id']}/description.json) | {r['task_family']} | {r['n_observations']} | "

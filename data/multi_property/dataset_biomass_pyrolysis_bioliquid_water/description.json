@@ -120,25 +120,25 @@
     "url": "https://zenodo.org/records/19205977",
     "retrieved": "2026-11-27"
   },
-  "has_conditional_multitarget_dependence": false,
+  "has_conditional_multitarget_dependence": true,
   "kci_screen": {
-    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "protocol": "kci_continuous_audited_v4 (all targets, max pairwise residual dcor)",
     "target_dim": 2,
     "targets": [
       "bio-liquid yield(wt%)",
       "Water content"
     ],
-    "decision": "kci_not_significant",
-    "kci_p": 0.4304450370260728,
-    "holm_p": 1.0,
-    "residual_dcor": null,
-    "scale_ratio": 1.0429716244366625,
-    "n_curation": 83,
+    "decision": "selected",
+    "kci_p": 0.02501540219296583,
+    "holm_p": 0.9005544789467699,
+    "residual_dcor": 0.3236220651254543,
+    "scale_ratio": 1.2284376400837251,
+    "n_curation": 200,
     "thresholds": {
       "alpha": 0.05,
       "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
-    "results_file": "metadata/kci_screen_d2.csv"
+    "results_file": "metadata/kci_screen.csv"
   }
 }

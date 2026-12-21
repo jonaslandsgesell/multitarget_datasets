@@ -149,25 +149,27 @@
       "content_hash_Y": "dfcbcf75830b015c"
     }
   },
-  "has_conditional_multitarget_dependence": false,
+  "has_conditional_multitarget_dependence": true,
   "kci_screen": {
-    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
-    "target_dim": 2,
+    "protocol": "kci_continuous_audited_v4 (all targets, max pairwise residual dcor)",
+    "target_dim": 4,
     "targets": [
       "inc",
-      "food"
+      "food",
+      "house",
+      "utili"
     ],
-    "decision": "kci_not_significant",
-    "kci_p": 0.3959316661013252,
-    "holm_p": 1.0,
-    "residual_dcor": null,
-    "scale_ratio": 9.09484087538549,
+    "decision": "selected",
+    "kci_p": 2.4123904855399836e-05,
+    "holm_p": 0.0014474342913239902,
+    "residual_dcor": 0.28481922989426406,
+    "scale_ratio": 20.623712976475307,
     "n_curation": 1000,
     "thresholds": {
       "alpha": 0.05,
       "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
-    "results_file": "metadata/kci_screen_d2.csv"
+    "results_file": "metadata/kci_screen.csv"
   }
 }

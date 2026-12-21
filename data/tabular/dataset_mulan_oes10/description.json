@@ -494,25 +494,39 @@
       "content_hash_Y": "b76f7920cf53f440"
     }
   },
-  "has_conditional_multitarget_dependence": false,
+  "has_conditional_multitarget_dependence": true,
   "kci_screen": {
-    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
-    "target_dim": 2,
+    "protocol": "kci_continuous_audited_v4 (all targets, max pairwise residual dcor)",
+    "target_dim": 16,
     "targets": [
       "513021_Butchers_and_Meat_Cutters",
-      "292071_Medical_Records_and_Health_Information_Technicians"
+      "292071_Medical_Records_and_Health_Information_Technicians",
+      "392021_Nonfarm_Animal_Caretakers",
+      "151131_Computer_Programmers",
+      "151141_Database_Administrators",
+      "291069_Physicians_and_Surgeons__All_Other",
+      "119032_Education_Administrators__Elementary_and_Secondary_School",
+      "432011_Switchboard_Operators__Including_Answering_Service",
+      "419022_Real_Estate_Sales_Agents",
+      "292037_Radiologic_Technologists_and_Technicians*",
+      "519061_Inspectors__Testers__Sorters__Samplers__and_Weighers",
+      "291051_Pharmacists",
+      "172141_Mechanical_Engineers",
+      "431011_First-Line_Supervisors_of_Office_and_Administrative_Support_Workers",
+      "291127_Speech-Language_Pathologists",
+      "412021_Counter_and_Rental_Clerks"
     ],
-    "decision": "kci_not_significant",
-    "kci_p": 0.0877578214230039,
-    "holm_p": 1.0,
-    "residual_dcor": null,
-    "scale_ratio": 1.2713779563482903,
-    "n_curation": 81,
+    "decision": "selected",
+    "kci_p": 2.1826442320183048e-08,
+    "holm_p": 1.5715038470531795e-06,
+    "residual_dcor": 0.3929755007614607,
+    "scale_ratio": 13.57730344003667,
+    "n_curation": 200,
     "thresholds": {
       "alpha": 0.05,
       "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
-    "results_file": "metadata/kci_screen_d2.csv"
+    "results_file": "metadata/kci_screen.csv"
   }
 }

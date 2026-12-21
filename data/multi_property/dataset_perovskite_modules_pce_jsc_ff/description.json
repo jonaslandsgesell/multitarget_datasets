@@ -141,23 +141,24 @@
   },
   "has_conditional_multitarget_dependence": true,
   "kci_screen": {
-    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
-    "target_dim": 2,
+    "protocol": "kci_continuous_audited_v4 (all targets, max pairwise residual dcor)",
+    "target_dim": 3,
     "targets": [
       "Efficiency (%)",
-      "Jsc (mA/cm2)"
+      "Jsc (mA/cm2)",
+      "FF (%)"
     ],
     "decision": "selected",
-    "kci_p": 0.0041115382452846,
-    "holm_p": 0.3083653683963488,
-    "residual_dcor": 0.5798484937736419,
-    "scale_ratio": 1.4805338021573364,
-    "n_curation": 66,
+    "kci_p": 0.0024411560101600394,
+    "holm_p": 0.11717548848768189,
+    "residual_dcor": 0.6701901889680801,
+    "scale_ratio": 2.9106574338342552,
+    "n_curation": 200,
     "thresholds": {
       "alpha": 0.05,
       "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
-    "results_file": "metadata/kci_screen_d2.csv"
+    "results_file": "metadata/kci_screen.csv"
   }
 }

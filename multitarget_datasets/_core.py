@@ -45,7 +45,7 @@ DEPENDENCE_FLAG = "has_conditional_multitarget_dependence"
 
 def list_datasets(conditionally_dependent: bool | None = None) -> list[str]:
     """Slugs of all datasets; conditionally_dependent=True/False keeps only those whose description.json flag
-    `has_conditional_multitarget_dependence` (d=2 KCI screen, see kci_screen.py) has that value."""
+    `has_conditional_multitarget_dependence` (KCI screen over all targets, see kci_screen.py) has that value."""
     folders = _folders()
     if conditionally_dependent is None:
         return list(folders)
@@ -168,13 +168,13 @@ def _stats(X: pd.DataFrame, Y: pd.DataFrame) -> dict:
 def show_datasets(stats: bool = True, family: str | None = None, print_table: bool = True) -> pd.DataFrame:
     """Overview of all datasets: name, family, licence, redistribution, provenance tier, n, d_x, d_y and X/Y statistics.
 
-    stats=True reads precomputed statistics (metadata/dataset_stats.csv and, if present, the d=2 conditional-dependence
-    screen metadata/kci_screen_d2.csv) and computes missing ones from the parquets.
+    stats=True reads precomputed statistics (metadata/dataset_stats.csv and, if present, the conditional-dependence
+    screen metadata/kci_screen.csv) and computes missing ones from the parquets.
     Returns the DataFrame (and prints it unless print_table=False).
     """
     cache = REPO / "metadata" / "dataset_stats.csv"
     cached = pd.read_csv(cache).set_index("slug").to_dict("index") if (stats and cache.exists()) else {}
-    kci_file = REPO / "metadata" / "kci_screen_d2.csv"
+    kci_file = REPO / "metadata" / "kci_screen.csv"
     kci = pd.read_csv(kci_file).set_index("dataset") if (stats and kci_file.exists()) else None
     rows = []
     for slug, f in _folders().items():
@@ -193,7 +193,7 @@ def show_datasets(stats: bool = True, family: str | None = None, print_table: bo
             r.update(s or {})
             if kci is not None and slug in kci.index:
                 k = kci.loc[slug]
-                r["kci_d2"] = k["decision"]; r["kci_d2_p"] = k["kci_p"]; r["kci_d2_dcor"] = k["residual_dcor"]
+                r["kci"] = k["decision"]; r["kci_p"] = k["kci_p"]; r["kci_dcor"] = k["residual_dcor"]
         rows.append(r)
     df = pd.DataFrame(rows)
     if print_table:

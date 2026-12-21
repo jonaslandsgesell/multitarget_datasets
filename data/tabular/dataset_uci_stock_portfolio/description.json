@@ -143,25 +143,29 @@
     "url": "https://archive.ics.uci.edu/dataset/390/stock+portfolio+performance",
     "retrieved": "2026-11-27"
   },
-  "has_conditional_multitarget_dependence": true,
+  "has_conditional_multitarget_dependence": false,
   "kci_screen": {
-    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
-    "target_dim": 2,
+    "protocol": "kci_continuous_audited_v4 (all targets, max pairwise residual dcor)",
+    "target_dim": 6,
     "targets": [
       "Annual Return.1",
-      "Excess Return.1"
+      "Excess Return.1",
+      "Systematic Risk.1",
+      "Total Risk.1",
+      "Abs. Win Rate.1",
+      "Rel. Win Rate.1"
     ],
-    "decision": "selected",
-    "kci_p": 0.0008129822792668,
-    "holm_p": 0.0715424405754827,
-    "residual_dcor": 0.7059657456141972,
-    "scale_ratio": 1.123435275153881,
-    "n_curation": 63,
+    "decision": "noncontinuous_target",
+    "kci_p": null,
+    "holm_p": 1.0,
+    "residual_dcor": null,
+    "scale_ratio": null,
+    "n_curation": 200,
     "thresholds": {
       "alpha": 0.05,
       "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
-    "results_file": "metadata/kci_screen_d2.csv"
+    "results_file": "metadata/kci_screen.csv"
   }
 }

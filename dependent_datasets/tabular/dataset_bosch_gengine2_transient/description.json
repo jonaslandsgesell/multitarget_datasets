@@ -1,0 +1,210 @@
+{
+  "dataset_id": "dataset_bosch_gengine2_transient",
+  "source_id": "github:boschresearch/Bosch-Engine-Datasets@16d1bae/gengine2/*.csv",
+  "name": "Bosch gasoline engine, transient test runs (gengine2, 10 Hz time series): engine inputs -> emissions and exhaust/catalyst temperatures",
+  "task_family": "tabular",
+  "n_observations": 569628,
+  "n_rows": 100000,
+  "d_x": 4,
+  "d_y": 5,
+  "target_cols": [
+    "Particle Numbers",
+    "HC",
+    "Nox",
+    "Temperatue (Exhaus Manifold)",
+    "Temperature (Catalyst 1)"
+  ],
+  "feature_cols": [
+    "Speed",
+    "Load",
+    "Lambda",
+    "Ignition Angle"
+  ],
+  "drop_cols": [],
+  "size_capped": true,
+  "subsample_n_rows": 100000,
+  "subsample_seed": 0,
+  "redistribution": "full",
+  "download_recipe": {
+    "urls": [
+      "https://raw.githubusercontent.com/boschresearch/Bosch-Engine-Datasets/16d1bae048f5aa9459a5d1f98c695a05ba63c032/gengine2/raw_000000_measurement_000000.csv",
+      "https://raw.githubusercontent.com/boschresearch/Bosch-Engine-Datasets/16d1bae048f5aa9459a5d1f98c695a05ba63c032/gengine2/raw_000001_measurement_000000.csv",
+      "https://raw.githubusercontent.com/boschresearch/Bosch-Engine-Datasets/16d1bae048f5aa9459a5d1f98c695a05ba63c032/gengine2/raw_000002_measurement_000000.csv",
+      "https://raw.githubusercontent.com/boschresearch/Bosch-Engine-Datasets/16d1bae048f5aa9459a5d1f98c695a05ba63c032/gengine2/raw_000003_measurement_000000.csv",
+      "https://raw.githubusercontent.com/boschresearch/Bosch-Engine-Datasets/16d1bae048f5aa9459a5d1f98c695a05ba63c032/gengine2/raw_000004_measurement_000000.csv",
+      "https://raw.githubusercontent.com/boschresearch/Bosch-Engine-Datasets/16d1bae048f5aa9459a5d1f98c695a05ba63c032/gengine2/raw_000005_measurement_000000.csv",
+      "https://raw.githubusercontent.com/boschresearch/Bosch-Engine-Datasets/16d1bae048f5aa9459a5d1f98c695a05ba63c032/gengine2/raw_000006_measurement_000000.csv",
+      "https://raw.githubusercontent.com/boschresearch/Bosch-Engine-Datasets/16d1bae048f5aa9459a5d1f98c695a05ba63c032/gengine2/raw_000007_measurement_000000.csv",
+      "https://raw.githubusercontent.com/boschresearch/Bosch-Engine-Datasets/16d1bae048f5aa9459a5d1f98c695a05ba63c032/gengine2/raw_000008_measurement_000000.csv",
+      "https://raw.githubusercontent.com/boschresearch/Bosch-Engine-Datasets/16d1bae048f5aa9459a5d1f98c695a05ba63c032/gengine2/raw_000009_measurement_000000.csv",
+      "https://raw.githubusercontent.com/boschresearch/Bosch-Engine-Datasets/16d1bae048f5aa9459a5d1f98c695a05ba63c032/gengine2/raw_000010_measurement_000000.csv",
+      "https://raw.githubusercontent.com/boschresearch/Bosch-Engine-Datasets/16d1bae048f5aa9459a5d1f98c695a05ba63c032/gengine2/raw_000011_measurement_000000.csv",
+      "https://raw.githubusercontent.com/boschresearch/Bosch-Engine-Datasets/16d1bae048f5aa9459a5d1f98c695a05ba63c032/gengine2/raw_000012_measurement_000000.csv",
+      "https://raw.githubusercontent.com/boschresearch/Bosch-Engine-Datasets/16d1bae048f5aa9459a5d1f98c695a05ba63c032/gengine2/raw_000013_measurement_000000.csv",
+      "https://raw.githubusercontent.com/boschresearch/Bosch-Engine-Datasets/16d1bae048f5aa9459a5d1f98c695a05ba63c032/gengine2/raw_000014_measurement_000000.csv",
+      "https://raw.githubusercontent.com/boschresearch/Bosch-Engine-Datasets/16d1bae048f5aa9459a5d1f98c695a05ba63c032/gengine2/raw_000015_measurement_000000.csv",
+      "https://raw.githubusercontent.com/boschresearch/Bosch-Engine-Datasets/16d1bae048f5aa9459a5d1f98c695a05ba63c032/gengine2/raw_000016_measurement_000000.csv",
+      "https://raw.githubusercontent.com/boschresearch/Bosch-Engine-Datasets/16d1bae048f5aa9459a5d1f98c695a05ba63c032/gengine2/raw_000017_measurement_000000.csv",
+      "https://raw.githubusercontent.com/boschresearch/Bosch-Engine-Datasets/16d1bae048f5aa9459a5d1f98c695a05ba63c032/gengine2/raw_000018_measurement_000000.csv",
+      "https://raw.githubusercontent.com/boschresearch/Bosch-Engine-Datasets/16d1bae048f5aa9459a5d1f98c695a05ba63c032/gengine2/raw_000019_measurement_000000.csv",
+      "https://raw.githubusercontent.com/boschresearch/Bosch-Engine-Datasets/16d1bae048f5aa9459a5d1f98c695a05ba63c032/gengine2/raw_000020_measurement_000000.csv",
+      "https://raw.githubusercontent.com/boschresearch/Bosch-Engine-Datasets/16d1bae048f5aa9459a5d1f98c695a05ba63c032/gengine2/raw_000021_measurement_000000.csv"
+    ],
+    "sha256": {
+      "raw_000000_measurement_000000.csv": "257413263afb00f16b00c58cbed4c0a8f7c89ce85b017cdde9d3418fe6e3c503",
+      "raw_000001_measurement_000000.csv": "49386a210d2ffc8c7e91605840f3f965d35ac05f52e82e1d557e520163e05dc4",
+      "raw_000002_measurement_000000.csv": "8eb73bd03538f6efd6b15c794210d00ec9ee507275b975ad35efb839151163fb",
+      "raw_000003_measurement_000000.csv": "19dd105780dfc7ea8a8ef96a3d600b991b64f146f853e8c5ba65da3cd50c32f7",
+      "raw_000004_measurement_000000.csv": "279fbc4c32764833b9bf368b1b2c7f9a9a935d7d6774fc3810c296c38db07723",
+      "raw_000005_measurement_000000.csv": "1ce5b394102584d768d26a3a146019eb9bd61414731f6a70769b874fbdfaa025",
+      "raw_000006_measurement_000000.csv": "ad1766bb36587c1fe1fce2509255c5dfb1e4412412b69ea6334945fa0200334b",
+      "raw_000007_measurement_000000.csv": "2618d9bc0fdb3e12e87d32e3a91a9983dfc1b1836d49eeb3e0f1b862ac677720",
+      "raw_000008_measurement_000000.csv": "0cc8794f503eea2f560baa102b2857620bba74e63990a1e59f75e5299d188584",
+      "raw_000009_measurement_000000.csv": "723c90642c98b7d5a9cb1f1f5e6f991d8e5ac97f603e2e3195fca0a7eca6ff1f",
+      "raw_000010_measurement_000000.csv": "c9133e9e48fdf0ddd1c848ecb996f12a16a5adad08d5a407fce6bd949834e111",
+      "raw_000011_measurement_000000.csv": "ec4fe43da4f5d9064ce273466c4ac87826e155bb17fef799d73aaf859f167b27",
+      "raw_000012_measurement_000000.csv": "f1f54edfc4ab6f9be03baf6165e0a0874753b842fa53b45ec1614bdba1b8fed7",
+      "raw_000013_measurement_000000.csv": "d48514640967548c47afcbb380c2f5fc2e7bada2433491ac56033d02fa1834a7",
+      "raw_000014_measurement_000000.csv": "81e578e285f533dd3ad63bdee6fdf73cd41fcb4a4d2b6969d3f8377ba4610fdf",
+      "raw_000015_measurement_000000.csv": "bacd1d34671aafccd4761d05757da477b934aab1488464a3baf61e33dc374a93",
+      "raw_000016_measurement_000000.csv": "189321068cceca40e69cef1d15b41b020b9c4a6a529f92a90729d2221a9f67f2",
+      "raw_000017_measurement_000000.csv": "c638ce3764d40528846014c2f8cdf329d927324645f4b38a520f004f89d556ef",
+      "raw_000018_measurement_000000.csv": "8bf519dba7f29ca00e02f0b2c53d961be135dd0dcf819c1bd0533377b129dd2b",
+      "raw_000019_measurement_000000.csv": "5e8b4925f649dbdb02f9fd945831d6787294f820a40c3616113107bd4433dd7d",
+      "raw_000020_measurement_000000.csv": "ffebf8e802627b3c310dd4dc147ac4c6b54288635fce459a91f3904cbf74b382",
+      "raw_000021_measurement_000000.csv": "b0831c0277c1866ab4eb21addac26e14bd09ff31e28fe01f237e7afff33247f5"
+    },
+    "archive_member": null,
+    "file_format": "csv (one headerless file per measurement)",
+    "parse_steps": [
+      "Read the 22 measurement files raw_<id>_measurement_000000.csv (no header) in the order of the README's train list then test list, and concatenate them.",
+      "Name the columns with the README's lists of inputs (X) and outputs (Y), verbatim including its typos ('Temperatue (Exhaus Manifold)').",
+      "Record per row: split ('train' if the measurement id is in the README's training list, else 'test'), measurement (the id in the file name) and t (0-based time step within the measurement, 10 Hz).",
+      "Drop rows where all targets are NaN; cast targets to float; rename to target_0..target_{d-1} in target_cols order; more than 100000 rows: random subsample of 100000 rows (numpy default_rng(0), sorted), applied to X, Y, split.parquet and groups.parquet alike."
+    ]
+  },
+  "license": "CC BY-SA 4.0",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "CC BY-SA 4.0",
+    "url": "https://github.com/boschresearch/Bosch-Engine-Datasets/blob/16d1bae048f5aa9459a5d1f98c695a05ba63c032/LICENSE.txt",
+    "retrieved": "2026-12-21"
+  },
+  "source_papers": [
+    {
+      "title": "Bosch Engine Datasets (GitHub repository)",
+      "authors": "K. Longi, J. Lindinger, O. Duennbier, M. Kandemir, A. Klami, B. Rakitsch",
+      "year": 2022,
+      "arxiv_id": null,
+      "doi": null,
+      "url": "https://github.com/boschresearch/Bosch-Engine-Datasets"
+    },
+    {
+      "title": "Beyond Accuracy: Toward Trustworthy Tabular Foundation Models in Industrial Applications (2nd ICML Workshop on Foundation Models for Structured Data)",
+      "authors": "J. von Keler, J. Achterhold, L. R. Douat, M. Lyssenko, M. Schillinger, M. Woehrle",
+      "year": 2026,
+      "arxiv_id": null,
+      "doi": null,
+      "url": null
+    }
+  ],
+  "target_provenance": {
+    "quote": "Each dataset consists of _N_ measurements of the gasoline engine D = {d<sub>1</sub>,...,d<sub>N</sub>}. Each measurement d = {(u<sub>1</sub>, y<sub>1</sub>),...,(u<sub>T</sub>, y<sub>T</sub>)} contains a trajectory of length _T_ where the inputs are denoted as u<sub>t</sub> and the outputs as y<sub>t</sub>. [...] The data points are recorded every _10 Hz_. Each measurement is saved as a separate csv-file. The data is standardized to mean-zero and unit-variance on the training data set. The dataset _gengine2_ contains in total _22_ measurements. We used the measurements _[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]_ for training and the measurements _[16,17,18,19,20,21]_ for testing. The first 4 columns correspond to the inputs u<sub>t</sub>: - Speed - Load - Lambda - Ignition Angle The last 5 columns correspond to the outputs y<sub>t</sub>: - Particle Numbers - HC - Nox - Temperatue (Exhaus Manifold) - Temperature (Catalyst 1)",
+    "location": "https://github.com/boschresearch/Bosch-Engine-Datasets/blob/16d1bae048f5aa9459a5d1f98c695a05ba63c032/README.md (sections 'pengines' / 'gengine1 and gengine2')",
+    "verbatim": true
+  },
+  "provenance_tier": "A",
+  "notes": "Rows are time steps of continuous engine runs, so neighbouring rows are strongly autocorrelated: never split rows at random; use the creators' split (split.parquet) or group by measurement (groups.parquet). The outputs depend on the input history (the source is a dynamical-system benchmark); a static row-wise model only sees the current inputs. Standardized by the source on the training measurements; original units are not published. 569628 time steps in total, randomly subsampled to 100000 rows (the size cap); groups.parquet column t gives each kept row's time step, so the original order within a measurement can be restored.",
+  "found_via": {
+    "route": "paper using the data",
+    "paper": "Beyond Accuracy: Toward Trustworthy Tabular Foundation Models in Industrial Applications (2nd ICML Workshop on Foundation Models for Structured Data)",
+    "query": null
+  },
+  "split": {
+    "file": "split.parquet",
+    "column": "split",
+    "protocol": "column split = the creators' train / test measurements (train: measurements [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], 71206 rows; test: measurements [16, 17, 18, 19, 20, 21], 28794 rows after the size cap); constant within a measurement",
+    "quote": "The dataset _gengine2_ contains in total _22_ measurements. We used the measurements _[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]_ for training and the measurements _[16,17,18,19,20,21]_ for testing.",
+    "location": "https://github.com/boschresearch/Bosch-Engine-Datasets/blob/16d1bae048f5aa9459a5d1f98c695a05ba63c032/README.md (section 'gengine2')"
+  },
+  "groups": {
+    "file": "groups.parquet",
+    "column": "measurement",
+    "basis": "source",
+    "n_groups": 22,
+    "meaning": "measurement id from the source file name raw_<id>_measurement_000000.csv: one continuous 10 Hz run of the engine; column t is the 0-based time step within the run",
+    "quote": "Each measurement d = {(u<sub>1</sub>, y<sub>1</sub>),...,(u<sub>T</sub>, y<sub>T</sub>)} contains a trajectory of length _T_ [...] Each measurement is saved as a separate csv-file.",
+    "location": "https://github.com/boschresearch/Bosch-Engine-Datasets/blob/16d1bae048f5aa9459a5d1f98c695a05ba63c032/README.md (section 'gengine1 and gengine2')"
+  },
+  "verification": {
+    "timestamp": "2026-12-21T20:20:00+00:00",
+    "verifier": "scripts/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 5,
+      "max_abs_target_corr": 0.97626,
+      "y_fingerprint": "ea8bc9f926011208",
+      "n_rows": 100000,
+      "d_x": 4,
+      "d_y": 5,
+      "per_target": {
+        "target_0": {
+          "nunique": 20221,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 11657,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 19767,
+          "finite_share": 1.0
+        },
+        "target_3": {
+          "nunique": 16094,
+          "finite_share": 1.0
+        },
+        "target_4": {
+          "nunique": 22535,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64",
+        "target_3": "float64",
+        "target_4": "float64"
+      },
+      "shape_fingerprint": "100000x4+5",
+      "content_hash_X": "d52e889963f93ef2",
+      "content_hash_Y": "5226c84b4cd49943"
+    }
+  },
+  "has_conditional_multitarget_dependence": true,
+  "kci_screen": {
+    "protocol": "kci_continuous_audited_v4 (all targets, max pairwise residual dcor)",
+    "target_dim": 5,
+    "targets": [
+      "Particle Numbers",
+      "HC",
+      "Nox",
+      "Temperatue (Exhaus Manifold)",
+      "Temperature (Catalyst 1)"
+    ],
+    "decision": "selected",
+    "kci_p": 0.0,
+    "holm_p": 0.0,
+    "residual_dcor": 0.8499886362221803,
+    "scale_ratio": 1.0220557799450978,
+    "n_curation": 1000,
+    "thresholds": {
+      "alpha": 0.05,
+      "effect_min": 0.18,
+      "scale_ratio_max": 500.0
+    },
+    "results_file": "metadata/kci_screen_dependent.csv"
+  }
+}

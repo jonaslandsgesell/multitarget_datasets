@@ -262,7 +262,8 @@
       "year": 2026,
       "arxiv_id": "2606.11508",
       "doi": "10.48550/arXiv.2606.11508",
-      "url": "https://arxiv.org/abs/2606.11508"    },
+      "url": "https://arxiv.org/abs/2606.11508"
+    },
     {
       "title": "Prospective Validation of Machine Learning Algorithms for ADME Prediction: An Industrial Perspective",
       "authors": "Fang et al.",
@@ -339,18 +340,19 @@
       "content_hash_Y": "0764fb55124de397"
     }
   },
-  "has_conditional_multitarget_dependence": true,
+  "has_conditional_multitarget_dependence": false,
   "kci_screen": {
-    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
-    "target_dim": 2,
+    "protocol": "kci_continuous_audited_v4 (all targets, max pairwise residual dcor)",
+    "target_dim": 3,
     "targets": [
       "LOG HLM_CLint (mL/min/kg)",
-      "LOG RLM_CLint (mL/min/kg)"
+      "LOG RLM_CLint (mL/min/kg)",
+      "LOG MDR1-MDCK ER (B-A/A-B)"
     ],
-    "decision": "selected",
+    "decision": "small_effect",
     "kci_p": 0.0,
     "holm_p": 0.0,
-    "residual_dcor": 0.25787539398783,
+    "residual_dcor": 0.10752804618860516,
     "scale_ratio": 1.222275166672148,
     "n_curation": 486,
     "thresholds": {
@@ -358,6 +360,6 @@
       "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
-    "results_file": "metadata/kci_screen_d2.csv"
+    "results_file": "metadata/kci_screen.csv"
   }
 }

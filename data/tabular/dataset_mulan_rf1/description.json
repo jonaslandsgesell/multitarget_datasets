@@ -212,16 +212,22 @@
   },
   "has_conditional_multitarget_dependence": true,
   "kci_screen": {
-    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
-    "target_dim": 2,
+    "protocol": "kci_continuous_audited_v4 (all targets, max pairwise residual dcor)",
+    "target_dim": 8,
     "targets": [
       "CHSI2_48H__0",
-      "NASI2_48H__0"
+      "NASI2_48H__0",
+      "EADM7_48H__0",
+      "SCLM7_48H__0",
+      "CLKM7_48H__0",
+      "VALI2_48H__0",
+      "NAPM7_48H__0",
+      "DLDI4_48H__0"
     ],
     "decision": "selected",
-    "kci_p": 9.422585633966919e-08,
-    "holm_p": 9.328359777627249e-06,
-    "residual_dcor": 0.3643953565818869,
+    "kci_p": 2.9039694127153126e-07,
+    "holm_p": 1.9456595065192595e-05,
+    "residual_dcor": 0.7552569464964053,
     "scale_ratio": 148.48357304425366,
     "n_curation": 1000,
     "thresholds": {
@@ -229,6 +235,6 @@
       "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
-    "results_file": "metadata/kci_screen_d2.csv"
+    "results_file": "metadata/kci_screen.csv"
   }
 }
