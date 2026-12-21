@@ -1,6 +1,6 @@
 # multitarget_datasets
 
-102 real-world **multi-target regression datasets** (`dim(y) > 1`, tabular, i.i.d.), each with
+104 real-world **multi-target regression datasets** (`dim(y) > 1`, tabular, i.i.d.), each with
 - **where it comes from**: download URL, sha256 of the source file, the papers, and the sentence of the source that
   declares the target columns (`description.json`),
 - **its licence**: the source's own statement, copied word for word (`LICENSE.txt`),
@@ -29,7 +29,7 @@ Command line: `mtd-show [--family tabular] [--no-stats]`.
 
 | family | datasets | | provenance tier | datasets |
 |---|---|---|---|---|
-| `tabular` | 56 | | A (declared by the data creators) | 80 |
+| `tabular` | 58 | | A (declared by the data creators) | 82 |
 | `multi_property` | 16 | | B (defined by a paper on this table) | 22 |
 | `multi_output_sim` | 29 | | C (weaker, see below) | 0 |
 | `multi_horizon` | 1 | | | |
@@ -70,7 +70,7 @@ plus single targets with more values on a coarse grid (e.g. `Sepal.Width` in `op
 as the NLL can be gamed on such targets (sharp peaks on the grid points) and become unstable; dequantize them
 (add uniform noise of width `grid_step`) or score them with CRPS / energy score only.
 
-The collection was assembled through a systematic literature search and benchmark review, followed by manual audits of every source (verifying target declarations in the original papers, reproducibility of download/build recipes, and license terms). Datasets with extreme feature counts (>1000 features) were removed, and datasets requiring grouped splits or creator-prescribed partitions are maintained separately in [`dependent_datasets/`](dependent_datasets/README.md): **102 clean, i.i.d. datasets** remain in `data/`. Datasets identified during auditing that require specialized group splits are documented in `provenance/dropped_needs_group_split.txt`.
+The collection was assembled through a systematic literature search and benchmark review, followed by manual audits of every source (verifying target declarations in the original papers, reproducibility of download/build recipes, and license terms). Datasets with extreme feature counts (>1000 features) were removed, and datasets requiring grouped splits or creator-prescribed partitions are maintained separately in [`dependent_datasets/`](dependent_datasets/README.md): **104 clean, i.i.d. datasets** remain in `data/`. Datasets identified during auditing that require specialized group splits are documented in `provenance/dropped_needs_group_split.txt`.
 
 ## Licences - read this
 - **Code and docs: MIT** (`LICENSE`).
@@ -99,31 +99,38 @@ A few loaders need extra packages, listed in `description.json` -> `requires` (`
 
 ## Conditional-dependence screen (KCI) and the flag `has_conditional_multitarget_dependence`
 Do the targets stay dependent *after conditioning on X*? `multitarget_datasets/kci_screen.py` runs a model-free screen
-(kernel conditional-independence test KCI, block chain `Y_j ⊥ Y_<j | X`, Bonferroni-combined; residual
-distance-correlation >= 0.20; scale ratio <= 500; quality gates for ordinal targets, feature leakage and redundant
-targets; Holm recorded). It needs no ScoringBench code; it is the protocol (`kci_continuous_audited_v3`) of
-Multivariate ScoringBench, whose default `scoringbench` source reads the flag below.
+over **all targets** of a dataset (kernel conditional-independence test KCI, block chain `Y_j ⊥ Y_<j | X` for
+j = 2..d_y, Bonferroni-combined; largest pairwise residual distance correlation >= 0.18; scale ratio <= 500; quality
+gates for ordinal targets, feature leakage and redundant targets; Holm recorded). It needs no ScoringBench code; it is
+the protocol (`kci_continuous_audited_v4`) of Multivariate ScoringBench, whose default `scoringbench` source reads the
+flag below. (v3 screened only the first two targets and gated on their residual dcor.)
 ```bash
 pip install -e ".[screen]"        # adds causal-learn, scikit-learn
-mtd-kci-screen                    # d=2 on all datasets -> metadata/kci_screen_d2.csv + flag in every description.json
-mtd-kci-screen --apply_csv metadata/kci_screen_d2.csv   # only (re)write the flags from the committed result
-mtd-kci-screen --target_dims 2 3 5 --workers 8 --only uci_tetouan_power   # ad-hoc; does not touch description.json
+mtd-kci-screen                    # all datasets in data/ -> metadata/kci_screen.csv + flag in every description.json
+mtd-kci-screen --dependent        # dependent_datasets/ as its own family -> metadata/kci_screen_dependent.csv + flags
+mtd-kci-screen --apply_csv metadata/kci_screen.csv   # only (re)write the flags from the committed result
+mtd-kci-screen --workers 8 --only uci_tetouan_power   # ad-hoc; does not touch description.json
 ```
-The screen uses the first `d` targets in column order (`target_0, ...`) on a fixed 20% curation split (<= 1000 rows).
+The screen uses a fixed curation split of the rows where all targets are present: max(20% of the rows, min(n, 200))
+rows, capped at 1000. Datasets with n <= 200 are therefore screened on all their rows; below 200 rows a 20% split
+leaves KCI too little power.
 
-**The flag.** Every `description.json` carries the d=2 result:
+**The flag.** Every `description.json` carries the result:
 
 - `has_conditional_multitarget_dependence`: `true` when the decision is `selected` or `scale_ratio`, i.e. the KCI test
-  rejects conditional independence at alpha = 0.05, the residual distance correlation is >= 0.18 and the targets are
-  continuous. (`scale_ratio`: dependent, but the two targets' standard deviations differ by more than 500x.)
-- `kci_screen`: protocol, `target_dim`, the two target names, `decision`, `kci_p`, `holm_p`, `residual_dcor`,
-  `scale_ratio`, `n_curation`, thresholds.
+  rejects conditional independence at alpha = 0.05, the residual distance correlation of at least one target pair is
+  >= 0.18 and the targets are continuous. (`scale_ratio`: dependent, but the targets' standard deviations differ by
+  more than 500x.)
+- `kci_screen`: protocol, `target_dim` (= d_y), the target names, `decision`, `kci_p`, `holm_p`, `residual_dcor` (the
+  largest pair), `scale_ratio`, `n_curation`, thresholds.
 
 `mtd.list_datasets(conditionally_dependent=True)` lists the flagged datasets; `show_datasets()` shows the column `cond_dep`.
 
-Committed result at d=2 (`metadata/kci_screen_d2.csv`): **49 of 102 (48%) conditionally dependent** (45 selected + 4 with scale
-ratio > 500), 29 KCI not significant, 10 significant but residual dcor < 0.18, 14 rejected as non-continuous
-(ordinal/count-like) targets. A new dataset gets its flag by rerunning `mtd-kci-screen` (all datasets: Holm is over the family).
+Committed result (`metadata/kci_screen.csv`): **64 of 104 (62%) conditionally dependent** (44 selected + 20 with
+scale ratio > 500), 12 KCI not significant, 11 significant but residual dcor < 0.18, 16 rejected as non-continuous
+(ordinal/count-like) targets, 1 rejected for target leakage. A new dataset gets its flag by rerunning `mtd-kci-screen`
+(all datasets: Holm is over the family). `dependent_datasets/`, screened as its own family
+(`metadata/kci_screen_dependent.csv`): 15 of 20 conditionally dependent.
 
 ## Layout
 ```
@@ -135,7 +142,7 @@ scripts/                        verify_dataset.py, verify_all.py, check_target_r
 templates/dataset_template/     starting point for a new dataset (see CONTRIBUTING.md)
 docs/collection_method.md       admission rules, provenance tiers, checks
 index/                          INDEX.csv|md (host, found-via paper, original source, tier), target_relation_report.csv
-metadata/                       licenses.csv, redistribution_assessment.csv, dataset_stats.csv, kci_screen_d2.csv
+metadata/                       licenses.csv, redistribution_assessment.csv, dataset_stats.csv, kci_screen.csv, kci_screen_dependent.csv
 provenance/                     audit.jsonl, ledger/, relation_check_drops.jsonl, license_drops.jsonl,
                                 reproducibility_drops.jsonl (original collection),
                                 import_drops.jsonl (datasets not imported during review, and why)

@@ -146,25 +146,27 @@
     "url": "https://zenodo.org/records/7405335",
     "retrieved": "2026-11-27"
   },
-  "has_conditional_multitarget_dependence": false,
+  "has_conditional_multitarget_dependence": true,
   "kci_screen": {
-    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
-    "target_dim": 2,
+    "protocol": "kci_continuous_audited_v4 (all targets, max pairwise residual dcor)",
+    "target_dim": 4,
     "targets": [
       "Ca_diast",
-      "Ca_ampl"
+      "Ca_ampl",
+      "TTP_Ca",
+      "RT90_Ca"
     ],
-    "decision": "small_effect",
-    "kci_p": 5.28941377364589e-07,
-    "holm_p": 5.183625498172973e-05,
-    "residual_dcor": 0.0750932962474463,
-    "scale_ratio": 24.11149941183268,
+    "decision": "scale_ratio",
+    "kci_p": 0.0,
+    "holm_p": 0.0,
+    "residual_dcor": 0.5515854791605365,
+    "scale_ratio": 10419.539348336093,
     "n_curation": 435,
     "thresholds": {
       "alpha": 0.05,
       "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
-    "results_file": "metadata/kci_screen_d2.csv"
+    "results_file": "metadata/kci_screen.csv"
   }
 }

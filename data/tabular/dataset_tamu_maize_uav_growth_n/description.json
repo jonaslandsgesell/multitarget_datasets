@@ -134,25 +134,28 @@
     "url": "https://zenodo.org/records/19176737",
     "retrieved": "2026-11-27"
   },
-  "has_conditional_multitarget_dependence": false,
+  "has_conditional_multitarget_dependence": true,
   "kci_screen": {
-    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
-    "target_dim": 2,
+    "protocol": "kci_continuous_audited_v4 (all targets, max pairwise residual dcor)",
+    "target_dim": 5,
     "targets": [
       "Height (cm)",
-      "LAI"
+      "LAI",
+      "Biomass (Mg/ha)",
+      "SPAD",
+      "N Uptake (kg/ha)"
     ],
-    "decision": "kci_not_significant",
-    "kci_p": 0.051503487294812,
-    "holm_p": 1.0,
-    "residual_dcor": null,
-    "scale_ratio": 54.87252405794849,
-    "n_curation": 51,
+    "decision": "selected",
+    "kci_p": 5.495159882684675e-12,
+    "holm_p": 4.176321510840353e-10,
+    "residual_dcor": 0.6932201572758557,
+    "scale_ratio": 50.8696385526212,
+    "n_curation": 200,
     "thresholds": {
       "alpha": 0.05,
       "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
-    "results_file": "metadata/kci_screen_d2.csv"
+    "results_file": "metadata/kci_screen.csv"
   }
 }

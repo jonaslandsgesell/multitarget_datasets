@@ -131,7 +131,7 @@
   },
   "has_conditional_multitarget_dependence": true,
   "kci_screen": {
-    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "protocol": "kci_continuous_audited_v4 (all targets, max pairwise residual dcor)",
     "target_dim": 2,
     "targets": [
       "dropoff_lat",
@@ -139,8 +139,8 @@
     ],
     "decision": "selected",
     "kci_p": 1.63202784619898e-14,
-    "holm_p": 1.7136292385089293e-12,
-    "residual_dcor": 0.2803260971576244,
+    "holm_p": 1.2729817200352045e-12,
+    "residual_dcor": 0.27461388024532074,
     "scale_ratio": 1.1274339688220174,
     "n_curation": 1000,
     "thresholds": {
@@ -148,6 +148,6 @@
       "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
-    "results_file": "metadata/kci_screen_d2.csv"
+    "results_file": "metadata/kci_screen.csv"
   }
 }

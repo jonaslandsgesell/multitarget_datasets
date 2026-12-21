@@ -112,23 +112,24 @@
   },
   "has_conditional_multitarget_dependence": false,
   "kci_screen": {
-    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
-    "target_dim": 2,
+    "protocol": "kci_continuous_audited_v4 (all targets, max pairwise residual dcor)",
+    "target_dim": 3,
     "targets": [
       "FEM Pressure (MPa)",
-      "FEM Radius (mm)"
+      "FEM Radius (mm)",
+      "FEM deform (micron)"
     ],
     "decision": "small_effect",
     "kci_p": 0.0,
     "holm_p": 0.0,
-    "residual_dcor": 0.110803529027341,
-    "scale_ratio": 36.20968714341225,
+    "residual_dcor": 0.11080352902734109,
+    "scale_ratio": 109.67816908893708,
     "n_curation": 994,
     "thresholds": {
       "alpha": 0.05,
       "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
-    "results_file": "metadata/kci_screen_d2.csv"
+    "results_file": "metadata/kci_screen.csv"
   }
 }

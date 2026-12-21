@@ -101,3 +101,5 @@ dataset_uci_student_performance,tabular,VERIFIED,CC BY 4.0
 dataset_feldman_meps_panel19,tabular,VERIFIED,US federal government data (AHRQ MEPS public use file); MEPS Data Use Agreement applies
 dataset_feldman_meps_panel20,tabular,VERIFIED,US federal government data (AHRQ MEPS public use file); MEPS Data Use Agreement applies
 dataset_feldman_meps_panel21,tabular,VERIFIED,US federal government data (AHRQ MEPS public use file); MEPS Data Use Agreement applies
+dataset_bosch_engine1_steady_state,tabular,VERIFIED,CC-BY-SA-4.0
+dataset_bosch_engine2_steady_state,tabular,VERIFIED,CC-BY-SA-4.0

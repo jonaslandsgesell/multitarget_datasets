@@ -117,25 +117,25 @@
     "url": "https://cran.r-project.org/web/packages/systemfit/index.html",
     "retrieved": "2026-11-27"
   },
-  "has_conditional_multitarget_dependence": false,
+  "has_conditional_multitarget_dependence": true,
   "kci_screen": {
-    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
+    "protocol": "kci_continuous_audited_v4 (all targets, max pairwise residual dcor)",
     "target_dim": 2,
     "targets": [
       "dg",
       "hg"
     ],
-    "decision": "kci_not_significant",
-    "kci_p": 0.1389033010303647,
-    "holm_p": 1.0,
-    "residual_dcor": null,
-    "scale_ratio": 2.633315782251512,
-    "n_curation": 33,
+    "decision": "selected",
+    "kci_p": 7.496999931766446e-05,
+    "holm_p": 0.00419831996178921,
+    "residual_dcor": 0.22255717102880232,
+    "scale_ratio": 3.0308973419267375,
+    "n_curation": 166,
     "thresholds": {
       "alpha": 0.05,
       "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
-    "results_file": "metadata/kci_screen_d2.csv"
+    "results_file": "metadata/kci_screen.csv"
   }
 }

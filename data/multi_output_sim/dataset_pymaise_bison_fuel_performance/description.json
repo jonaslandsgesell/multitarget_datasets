@@ -130,25 +130,27 @@
     "url": "Zenodo",
     "retrieved": "2026-11-27"
   },
-  "has_conditional_multitarget_dependence": false,
+  "has_conditional_multitarget_dependence": true,
   "kci_screen": {
-    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
-    "target_dim": 2,
+    "protocol": "kci_continuous_audited_v4 (all targets, max pairwise residual dcor)",
+    "target_dim": 4,
     "targets": [
       "fis_gas_produced",
-      "max_fuel_centerline_temp"
+      "max_fuel_centerline_temp",
+      "max_fuel_surface_temp",
+      "radial_clad_dia"
     ],
-    "decision": "kci_not_significant",
-    "kci_p": 0.1047046573565072,
-    "holm_p": 1.0,
-    "residual_dcor": null,
-    "scale_ratio": 23579556.96002598,
-    "n_curation": 80,
+    "decision": "scale_ratio",
+    "kci_p": 1.976918628798785e-10,
+    "holm_p": 1.443150599023113e-08,
+    "residual_dcor": 0.6731416008139236,
+    "scale_ratio": 46754040.07992261,
+    "n_curation": 200,
     "thresholds": {
       "alpha": 0.05,
       "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
-    "results_file": "metadata/kci_screen_d2.csv"
+    "results_file": "metadata/kci_screen.csv"
   }
 }

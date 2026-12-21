@@ -111,25 +111,27 @@
     "url": "Mendeley",
     "retrieved": "2026-11-27"
   },
-  "has_conditional_multitarget_dependence": false,
+  "has_conditional_multitarget_dependence": true,
   "kci_screen": {
-    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
-    "target_dim": 2,
+    "protocol": "kci_continuous_audited_v4 (all targets, max pairwise residual dcor)",
+    "target_dim": 4,
     "targets": [
       "Compressive Strength  (MPa)",
-      "Split Tensile Strength (MPa)"
+      "Split Tensile Strength (MPa)",
+      "Flexural Strength (MPa)",
+      "Modulus of Elasticity (MPa)"
     ],
-    "decision": "kci_not_significant",
-    "kci_p": 0.1321695633060863,
-    "holm_p": 1.0,
-    "residual_dcor": null,
-    "scale_ratio": 24.43382357352433,
-    "n_curation": 22,
+    "decision": "scale_ratio",
+    "kci_p": 0.012989987249183432,
+    "holm_p": 0.5066095027181539,
+    "residual_dcor": 0.36687140225827763,
+    "scale_ratio": 8665.634025918245,
+    "n_curation": 112,
     "thresholds": {
       "alpha": 0.05,
       "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
-    "results_file": "metadata/kci_screen_d2.csv"
+    "results_file": "metadata/kci_screen.csv"
   }
 }

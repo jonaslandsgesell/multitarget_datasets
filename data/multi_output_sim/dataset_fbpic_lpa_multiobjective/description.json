@@ -109,23 +109,24 @@
   },
   "has_conditional_multitarget_dependence": true,
   "kci_screen": {
-    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
-    "target_dim": 2,
+    "protocol": "kci_continuous_audited_v4 (all targets, max pairwise residual dcor)",
+    "target_dim": 3,
     "targets": [
       "total_charge",
-      "neg_distance_median_to_target_energy"
+      "neg_distance_median_to_target_energy",
+      "neg_bandwidth"
     ],
     "decision": "selected",
-    "kci_p": 1.1570500113577964e-10,
-    "holm_p": 1.1801910115849525e-08,
-    "residual_dcor": 0.3888938525383011,
-    "scale_ratio": 2.1089596283777503,
+    "kci_p": 4.987121826616203e-13,
+    "holm_p": 3.8400838064944764e-11,
+    "residual_dcor": 0.661649550254085,
+    "scale_ratio": 3.1194576658635658,
     "n_curation": 489,
     "thresholds": {
       "alpha": 0.05,
       "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
-    "results_file": "metadata/kci_screen_d2.csv"
+    "results_file": "metadata/kci_screen.csv"
   }
 }

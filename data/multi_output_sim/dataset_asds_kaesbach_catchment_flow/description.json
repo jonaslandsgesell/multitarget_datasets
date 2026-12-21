@@ -181,23 +181,30 @@
   },
   "has_conditional_multitarget_dependence": true,
   "kci_screen": {
-    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
-    "target_dim": 2,
+    "protocol": "kci_continuous_audited_v4 (all targets, max pairwise residual dcor)",
+    "target_dim": 9,
     "targets": [
       "flooding",
-      "discharge_gauge_C"
+      "discharge_gauge_C",
+      "flow_stream_A",
+      "flow_stream_B",
+      "ratio_stream_to_recharge",
+      "net_boundary_outflow",
+      "residence_time_ku",
+      "residence_time_km1",
+      "residence_time_km1w"
     ],
-    "decision": "selected",
+    "decision": "scale_ratio",
     "kci_p": 0.0,
     "holm_p": 0.0,
-    "residual_dcor": 0.2120946261603259,
-    "scale_ratio": 1.0624869752592587,
+    "residual_dcor": 0.7105551718979424,
+    "scale_ratio": 2794477286.5286326,
     "n_curation": 1000,
     "thresholds": {
       "alpha": 0.05,
       "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
-    "results_file": "metadata/kci_screen_d2.csv"
+    "results_file": "metadata/kci_screen.csv"
   }
 }

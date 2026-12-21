@@ -139,23 +139,25 @@
   },
   "has_conditional_multitarget_dependence": true,
   "kci_screen": {
-    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
-    "target_dim": 2,
+    "protocol": "kci_continuous_audited_v4 (all targets, max pairwise residual dcor)",
+    "target_dim": 4,
     "targets": [
       "cadmium",
-      "copper"
+      "copper",
+      "lead",
+      "zinc"
     ],
     "decision": "selected",
-    "kci_p": 0.0086662425294673,
-    "holm_p": 0.6239694621216492,
-    "residual_dcor": 0.9086071555593662,
-    "scale_ratio": 6.390915420006718,
-    "n_curation": 31,
+    "kci_p": 6.175834810218106e-08,
+    "holm_p": 4.384842715254855e-06,
+    "residual_dcor": 0.8652976110989634,
+    "scale_ratio": 104.1714731295599,
+    "n_curation": 155,
     "thresholds": {
       "alpha": 0.05,
       "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
-    "results_file": "metadata/kci_screen_d2.csv"
+    "results_file": "metadata/kci_screen.csv"
   }
 }

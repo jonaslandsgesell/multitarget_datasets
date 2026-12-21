@@ -191,23 +191,32 @@
   },
   "has_conditional_multitarget_dependence": true,
   "kci_screen": {
-    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
-    "target_dim": 2,
+    "protocol": "kci_continuous_audited_v4 (all targets, max pairwise residual dcor)",
+    "target_dim": 11,
     "targets": [
       "dVdt_max",
-      "Vmax"
+      "Vmax",
+      "V20",
+      "V40",
+      "V60",
+      "V80",
+      "APD50",
+      "APD90",
+      "RestVm",
+      "Ca_min",
+      "Ca_max"
     ],
-    "decision": "selected",
-    "kci_p": 0.0001008358383596,
-    "holm_p": 0.0090752254523662,
-    "residual_dcor": 0.6642436968282995,
-    "scale_ratio": 8.185528927244185,
-    "n_curation": 57,
+    "decision": "scale_ratio",
+    "kci_p": 0.0,
+    "holm_p": 0.0,
+    "residual_dcor": 0.7444140727199388,
+    "scale_ratio": 3488826.5119690904,
+    "n_curation": 200,
     "thresholds": {
       "alpha": 0.05,
       "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
-    "results_file": "metadata/kci_screen_d2.csv"
+    "results_file": "metadata/kci_screen.csv"
   }
 }

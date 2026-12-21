@@ -1,6 +1,6 @@
 # Experimental: Dependent and Grouped Multi-Target Datasets
 
-This directory contains **18 experimental multi-target regression datasets** with structured dependencies across observations (non-i.i.d. rows) or fixed train/validation/test splits defined by the original data creators or source literature.
+This directory contains **20 experimental multi-target regression datasets** with structured dependencies across observations (non-i.i.d. rows) or fixed train/validation/test splits defined by the original data creators or source literature.
 
 These datasets are separated from the main i.i.d. collection in `data/` and should **not** be processed with standard random row-level cross-validation or unconstrained train/test splits. Naive random splits on grouped or sequential data cause substantial data leakage (e.g. measuring test performance on trials or days from the same subject, cow, buoy, or article that was present in the training set).
 
@@ -20,6 +20,8 @@ These datasets are separated from the main i.i.d. collection in `data/` and shou
 | `statlib_tecator_meat_nir` | `multi_property` | 215 | 100 | 3 | Fixed Split | `split` | Original Tecator C/M/T sets (train: 129, val: 43, test: 43) |
 | `tomato_nir_taste_compounds` | `multi_property` | 650 | 179 | 6 | Fixed Split | `split` | Calibration/validation sets across 5 varieties (488 / 162) |
 | `aisi12l14_turning_roughness_descriptors` | `tabular` | 2,448 | 6 | 6 | Grouped | `specimen_id` | 68 machining specimens (36 readings each; basis: structure) |
+| `bosch_gengine1_transient` | `tabular` | 100,000 | 5 | 8 | Split + Groups | `split`, `measurement` | 33 engine runs (10 Hz time series); creators' split (20 train / 13 test runs) |
+| `bosch_gengine2_transient` | `tabular` | 100,000 | 4 | 5 | Split + Groups | `split`, `measurement` | 22 engine runs (10 Hz time series); creators' split (16 train / 6 test runs) |
 | `avonet_bird_morphology` | `tabular` | 11,009 | 37 | 3 | Grouped | `family` | 243 taxonomic bird families (basis: structure) |
 | `knee_contact_force` | `tabular` | 2,914 | 9 | 4 | Grouped | `subject` | 166 human walking subjects (basis: structure) |
 | `maison_llf_recovery` | `tabular` | 1,008 | 46 | 5 | Grouped | `participant` | 18 clinical participants (56 days each; basis: source) |
@@ -62,7 +64,7 @@ df = pd.concat([X, Y, groups], axis=1)
 
 ## Description of `split.parquet`
 
-Where data creators prescribe a specific train/validation/test split or non-random cross-validation folds (8 datasets), the directory provides a `split.parquet` table.
+Where data creators prescribe a specific train/validation/test split or non-random cross-validation folds (10 datasets), the directory provides a `split.parquet` table.
 
 - **`split` column:** Holds categorical string labels:
   - `train`: Calibration or training set.
@@ -76,7 +78,7 @@ Where data creators prescribe a specific train/validation/test split or non-rand
 
 ## Description of `groups.parquet`
 
-Where observations cluster by natural entities (11 datasets), `groups.parquet` provides group identifiers to enforce grouped cross-validation (e.g. `sklearn.model_selection.GroupKFold` or `LeaveOneGroupOut`).
+Where observations cluster by natural entities (13 datasets), `groups.parquet` provides group identifiers to enforce grouped cross-validation (e.g. `sklearn.model_selection.GroupKFold` or `LeaveOneGroupOut`).
 
 - **`groups.column`:** The primary group id column (integer or string; never `NaN`). Rows sharing the same group ID must remain together in either train or test to prevent data leakage.
 - **`basis = "source"`:** The original dataset paper or source protocol explicitly performed cross-validation or testing grouped by this variable (e.g. grouped by cow, drifter buoy, participant, or reactor condition).

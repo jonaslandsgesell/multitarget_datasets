@@ -252,23 +252,26 @@
   },
   "has_conditional_multitarget_dependence": false,
   "kci_screen": {
-    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
-    "target_dim": 2,
+    "protocol": "kci_continuous_audited_v4 (all targets, max pairwise residual dcor)",
+    "target_dim": 5,
     "targets": [
       "sis",
-      "ohs"
+      "ohs",
+      "oks",
+      "tug",
+      "chairstand"
     ],
     "decision": "noncontinuous_target",
     "kci_p": null,
     "holm_p": 1.0,
     "residual_dcor": null,
     "scale_ratio": null,
-    "n_curation": 202,
+    "n_curation": 200,
     "thresholds": {
       "alpha": 0.05,
-      "effect_min": 0.2,
+      "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
-    "results_file": "metadata/kci_screen_d2.csv"
+    "results_file": "metadata/kci_screen_dependent.csv"
   }
 }

@@ -133,25 +133,29 @@
     "url": "https://data.mendeley.com/datasets/zd6td6svd6/2",
     "retrieved": "2026-11-27"
   },
-  "has_conditional_multitarget_dependence": false,
+  "has_conditional_multitarget_dependence": true,
   "kci_screen": {
-    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
-    "target_dim": 2,
+    "protocol": "kci_continuous_audited_v4 (all targets, max pairwise residual dcor)",
+    "target_dim": 6,
     "targets": [
       "Roughness AVG",
-      "Hardness AVG"
+      "Hardness AVG",
+      "Peak Load (N)",
+      "Peak Stress (kPa)",
+      "Strain at Break (mm/mm)",
+      "Modulus (MPa)"
     ],
-    "decision": "kci_not_significant",
-    "kci_p": 0.2374051165784561,
-    "holm_p": 1.0,
-    "residual_dcor": null,
-    "scale_ratio": 7.615266510962989,
-    "n_curation": 100,
+    "decision": "scale_ratio",
+    "kci_p": 4.538373946094687e-06,
+    "holm_p": 0.0002859175586039653,
+    "residual_dcor": 0.8959626076198542,
+    "scale_ratio": 12096.017645952204,
+    "n_curation": 200,
     "thresholds": {
       "alpha": 0.05,
       "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
-    "results_file": "metadata/kci_screen_d2.csv"
+    "results_file": "metadata/kci_screen.csv"
   }
 }

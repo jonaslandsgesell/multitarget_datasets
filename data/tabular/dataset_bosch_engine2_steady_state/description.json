@@ -1,0 +1,180 @@
+{
+  "dataset_id": "dataset_bosch_engine2_steady_state",
+  "source_id": "github:boschresearch/Bosch-Engine-Datasets@16d1bae/pengines/engine2_normalized.xlsx",
+  "name": "Bosch gasoline engine, steady-state operating points (pengines Engine 2): engine speed, load, intake valve opening, air-fuel ratio -> fuel consumption, exhaust/catalyst temperature, roughness, HC, NOx",
+  "task_family": "tabular",
+  "n_observations": 785,
+  "n_rows": 785,
+  "d_x": 4,
+  "d_y": 7,
+  "target_cols": [
+    "specific_fuel_consumption",
+    "temperature_exhaust_manifold",
+    "temperature_in_catalyst",
+    "engine_roughness_v",
+    "engine_roughness_s",
+    "HC",
+    "NOx"
+  ],
+  "feature_cols": [
+    "engine_speed",
+    "engine_load",
+    "intake_valve_opening",
+    "air_fuel_ratio"
+  ],
+  "drop_cols": [
+    "Unnamed: 0"
+  ],
+  "size_capped": false,
+  "subsample_n_rows": null,
+  "subsample_seed": null,
+  "redistribution": "full",
+  "download_recipe": {
+    "urls": [
+      "https://raw.githubusercontent.com/boschresearch/Bosch-Engine-Datasets/16d1bae048f5aa9459a5d1f98c695a05ba63c032/pengines/engine2_normalized.xlsx"
+    ],
+    "sha256": {
+      "engine2_normalized.xlsx": "85bd5b1b9f0da361d931adb59450834036c3b637482991da92bd61744a172692"
+    },
+    "archive_member": null,
+    "file_format": "xlsx",
+    "parse_steps": [
+      "Read sheet 'data' of engine2_normalized.xlsx (pandas.read_excel, openpyxl); the second sheet 'normalized_quantile' holds summary quantiles and is not used.",
+      "Drop all-NaN rows (the first row below the header is empty).",
+      "X = engine_speed, engine_load, intake_valve_opening, air_fuel_ratio; Y = the 7 outputs in source order.",
+      "Dropped column 'Unnamed: 0': row number of the source's measurement table (an id, not an input).",
+      "Drop rows where all targets are NaN; cast targets to float; rename to target_0..target_{d-1} in target_cols order; more than 100000 rows: random subsample of 100000 rows (numpy default_rng(0), sorted)."
+    ]
+  },
+  "license": "CC BY-SA 4.0",
+  "license_verified": {
+    "status": "VERIFIED",
+    "license": "CC BY-SA 4.0",
+    "url": "https://github.com/boschresearch/Bosch-Engine-Datasets/blob/16d1bae048f5aa9459a5d1f98c695a05ba63c032/LICENSE.txt",
+    "retrieved": "2026-12-21"
+  },
+  "source_papers": [
+    {
+      "title": "Bosch Engine Datasets (GitHub repository)",
+      "authors": "K. Longi, J. Lindinger, O. Duennbier, M. Kandemir, A. Klami, B. Rakitsch",
+      "year": 2022,
+      "arxiv_id": null,
+      "doi": null,
+      "url": "https://github.com/boschresearch/Bosch-Engine-Datasets"
+    },
+    {
+      "title": "Safe Active Learning for Multi-Output Gaussian Processes (AISTATS 2022)",
+      "authors": "C.-Y. Li, B. Rakitsch, C. Zimmer",
+      "year": 2022,
+      "arxiv_id": null,
+      "doi": null,
+      "url": null
+    },
+    {
+      "title": "Beyond Accuracy: Toward Trustworthy Tabular Foundation Models in Industrial Applications (2nd ICML Workshop on Foundation Models for Structured Data)",
+      "authors": "J. von Keler, J. Achterhold, L. R. Douat, M. Lyssenko, M. Schillinger, M. Woehrle",
+      "year": 2026,
+      "arxiv_id": null,
+      "doi": null,
+      "url": null
+    }
+  ],
+  "target_provenance": {
+    "quote": "In the folder _./pengines_, we provide two datasets _pengines/engine1.xlsx_ and _pengines/engine2.xlsx_. These two files are measurements of the same system under different conditions. Each dataset consists of _N_ measurements of data pair (**x**<sub>n</sub>, **y**<sub>n</sub>). [...] In these files, the first 4 columns correspond to the inputs **x**<sub>n</sub>: - engine_speed - engine_load - intake_valve_opening - air_fuel_ratio The last 7 columns correspond to the outputs **y**<sub>n</sub>: - specific_fuel_consumption - temperature_exhaust_manifold - temperature_in_catalyst - engine_roughness_v (variance of indicated cylinder pressure) - engine_roughness_s (standard deviation of indicated cylinder pressure, we mainly use this one) - HC - NOx",
+    "location": "https://github.com/boschresearch/Bosch-Engine-Datasets/blob/16d1bae048f5aa9459a5d1f98c695a05ba63c032/README.md (sections 'pengines' / 'gengine1 and gengine2')",
+    "verbatim": true
+  },
+  "provenance_tier": "A",
+  "notes": "Every column is standardized by the source (zero mean, unit variance); original units are not published. Engine 1 and Engine 2 are 'measurements of the same system under different conditions' (README): two datasets, same schema, do not pool them. engine_roughness_v (variance) and engine_roughness_s (standard deviation of the indicated cylinder pressure) are both kept: each is standardized separately and they are not a monotone function of each other row by row (Spearman 0.73 in Engine 1, 0.80 in Engine 2), so neither is derivable from the other. temperature_exhaust_manifold and temperature_in_catalyst are strongly related (Spearman 0.98-0.99) but distinct measurements. pengines/safety_constraint.xlsx (suggested safety limits for active learning) is not used.",
+  "found_via": {
+    "route": "paper using the data",
+    "paper": "Beyond Accuracy: Toward Trustworthy Tabular Foundation Models in Industrial Applications (2nd ICML Workshop on Foundation Models for Structured Data)",
+    "query": null
+  },
+  "requires": [
+    "openpyxl"
+  ],
+  "verification": {
+    "timestamp": "2026-12-21T20:19:02+00:00",
+    "verifier": "scripts/verify_dataset.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "checks": {
+      "y_rank": 7,
+      "max_abs_target_corr": 0.98058,
+      "y_fingerprint": "89de875cbf4d1242",
+      "n_rows": 785,
+      "d_x": 4,
+      "d_y": 7,
+      "per_target": {
+        "target_0": {
+          "nunique": 785,
+          "finite_share": 1.0
+        },
+        "target_1": {
+          "nunique": 785,
+          "finite_share": 1.0
+        },
+        "target_2": {
+          "nunique": 784,
+          "finite_share": 1.0
+        },
+        "target_3": {
+          "nunique": 785,
+          "finite_share": 1.0
+        },
+        "target_4": {
+          "nunique": 785,
+          "finite_share": 1.0
+        },
+        "target_5": {
+          "nunique": 785,
+          "finite_share": 1.0
+        },
+        "target_6": {
+          "nunique": 785,
+          "finite_share": 1.0
+        }
+      },
+      "y_dtypes": {
+        "target_0": "float64",
+        "target_1": "float64",
+        "target_2": "float64",
+        "target_3": "float64",
+        "target_4": "float64",
+        "target_5": "float64",
+        "target_6": "float64"
+      },
+      "shape_fingerprint": "785x4+7",
+      "content_hash_X": "b42e58e2567f791e",
+      "content_hash_Y": "992c560164d2ec77"
+    }
+  },
+  "has_conditional_multitarget_dependence": true,
+  "kci_screen": {
+    "protocol": "kci_continuous_audited_v4 (all targets, max pairwise residual dcor)",
+    "target_dim": 7,
+    "targets": [
+      "specific_fuel_consumption",
+      "temperature_exhaust_manifold",
+      "temperature_in_catalyst",
+      "engine_roughness_v",
+      "engine_roughness_s",
+      "HC",
+      "NOx"
+    ],
+    "decision": "selected",
+    "kci_p": 9.945824164248052e-08,
+    "holm_p": 6.962076914973636e-06,
+    "residual_dcor": 0.7664158829316123,
+    "scale_ratio": 1.0889100119116977,
+    "n_curation": 200,
+    "thresholds": {
+      "alpha": 0.05,
+      "effect_min": 0.18,
+      "scale_ratio_max": 500.0
+    },
+    "results_file": "metadata/kci_screen.csv"
+  }
+}

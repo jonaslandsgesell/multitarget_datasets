@@ -155,23 +155,26 @@
   },
   "has_conditional_multitarget_dependence": true,
   "kci_screen": {
-    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
-    "target_dim": 2,
+    "protocol": "kci_continuous_audited_v4 (all targets, max pairwise residual dcor)",
+    "target_dim": 5,
     "targets": [
       "EM",
-      "PR"
+      "PR",
+      "DF",
+      "EB",
+      "AR"
     ],
     "decision": "scale_ratio",
-    "kci_p": 0.011378416417006543,
-    "holm_p": 0.796489149190458,
-    "residual_dcor": 0.9241334833054398,
-    "scale_ratio": 1909.0669928969228,
-    "n_curation": 48,
+    "kci_p": 7.308421512419727e-08,
+    "holm_p": 4.3850529074518363e-07,
+    "residual_dcor": 0.6607100528889421,
+    "scale_ratio": 2348.3282904126954,
+    "n_curation": 200,
     "thresholds": {
       "alpha": 0.05,
-      "effect_min": 0.2,
+      "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
-    "results_file": "metadata/kci_screen_d2.csv"
+    "results_file": "metadata/kci_screen_dependent.csv"
   }
 }

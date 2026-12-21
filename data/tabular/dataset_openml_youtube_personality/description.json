@@ -155,25 +155,28 @@
       "content_hash_Y": "e29c93932a93be3e"
     }
   },
-  "has_conditional_multitarget_dependence": false,
+  "has_conditional_multitarget_dependence": true,
   "kci_screen": {
-    "protocol": "kci_continuous_audited_v3 (standalone re-implementation)",
-    "target_dim": 2,
+    "protocol": "kci_continuous_audited_v4 (all targets, max pairwise residual dcor)",
+    "target_dim": 5,
     "targets": [
       "Extr",
-      "Agr"
+      "Agr",
+      "Cons",
+      "Emot",
+      "Open"
     ],
-    "decision": "kci_not_significant",
-    "kci_p": 0.0836192225606229,
-    "holm_p": 1.0,
-    "residual_dcor": null,
-    "scale_ratio": 1.126432224197432,
-    "n_curation": 81,
+    "decision": "selected",
+    "kci_p": 2.3639428325950007e-07,
+    "holm_p": 1.6074811261646005e-05,
+    "residual_dcor": 0.5963611795259176,
+    "scale_ratio": 1.3568801551580225,
+    "n_curation": 200,
     "thresholds": {
       "alpha": 0.05,
       "effect_min": 0.18,
       "scale_ratio_max": 500.0
     },
-    "results_file": "metadata/kci_screen_d2.csv"
+    "results_file": "metadata/kci_screen.csv"
   }
 }
